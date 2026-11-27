@@ -1542,36 +1542,37 @@ html, body {
 }
 
 .prose-title-group {
-  margin-top: 14px;
-  margin-bottom: 10px;
+  margin-top: 10px;
+  margin-bottom: 8px;
   flex-shrink: 0;
 }
 
 .prose-chapter-label {
   display: block;
   font-family: var(--font-meta);
-  font-size: 0.58rem;
+  font-size: 0.56rem;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--ink-terracotta);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .prose-chapter-heading {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(1.38rem, 1.95vw, 1.68rem);
-  line-height: 1.15;
+  font-size: clamp(1.32rem, 1.85vw, 1.62rem);
+  line-height: 1.14;
   color: var(--ink-primary);
   font-variant-ligatures: common-ligatures;
 }
 
 .prose-chapter-song-sub {
-  margin-top: 5px;
+  margin-top: 4px;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 0.96rem;
+  font-size: 0.92rem;
+  line-height: 1.25;
   color: var(--ink-terracotta);
 }
 
@@ -1579,7 +1580,7 @@ html, body {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 8px;
   width: 64px;
 }
 
@@ -1599,19 +1600,26 @@ html, body {
 }
 
 .prose-body-columns {
-  flex: 1;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 12px;
+  justify-content: safe center;
+  gap: 10px;
   min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+
+.prose-body-columns::-webkit-scrollbar {
+  display: none;
 }
 
 .prose-paragraph {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: clamp(0.87rem, 1.02vw, 0.96rem);
-  line-height: 1.66;
+  font-size: clamp(0.82rem, 0.95vw, 0.93rem);
+  line-height: 1.56;
   color: var(--ink-primary);
   text-align: left;
   font-variant-ligatures: common-ligatures;
@@ -1622,10 +1630,10 @@ html, body {
   float: left;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 2.95em;
+  font-size: 2.75em;
   line-height: 0.8;
   padding-top: 3px;
-  padding-right: 9px;
+  padding-right: 8px;
   color: var(--ink-terracotta);
 }
 
@@ -1633,15 +1641,16 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding-top: 8px;
+  gap: 4px;
+  padding-top: 6px;
   flex-shrink: 0;
 }
 
 .prose-closing-signature {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
+  line-height: 1.3;
   color: var(--ink-secondary);
   text-align: center;
 }
@@ -2826,13 +2835,37 @@ html, body {
 }
 
 .wc-spot-art.is-tailpiece-art {
-  max-height: 132px;
-  max-width: 64%;
+  max-height: clamp(82px, 14vh, 126px);
+  max-width: 62%;
 }
 
 .wc-spot-art.is-fore-edge-art {
-  max-height: 128px;
-  max-width: 60%;
+  max-height: clamp(82px, 14vh, 122px);
+  max-width: 58%;
+}
+
+@media (max-height: 790px) and (min-width: 861px) {
+  .page-verso .editorial-sheet {
+    padding: 18px 34px 12px 24px;
+  }
+
+  .page-recto .editorial-sheet {
+    padding: 18px 24px 12px 34px;
+  }
+
+  .prose-paragraph {
+    font-size: 0.81rem;
+    line-height: 1.5;
+  }
+
+  .prose-body-columns {
+    gap: 8px;
+  }
+
+  .wc-spot-art.is-tailpiece-art,
+  .wc-spot-art.is-fore-edge-art {
+    max-height: 92px;
+  }
 }
 
 /* Pág. 11: Hoja de arce prensada real en acuarela sobre la esquina superior derecha del paspartú */
