@@ -1,9 +1,9 @@
 /**
- * ChaptersModal.js - Libro Mari
- * Modal interactivo con el índice de capítulos.
+ * ChaptersModal.js
+ * Cajón editorial minimalista para saltar directamente a cualquiera de los 7 capítulos.
  */
 
-import { chapters } from '../chapters/chaptersData.js';
+import { chapters, bookMetadata } from '../chapters/chaptersData.js';
 
 export class ChaptersModal {
   constructor(onSelectPage) {
@@ -14,26 +14,29 @@ export class ChaptersModal {
   createDom() {
     this.overlay = document.createElement('div');
     this.overlay.className = 'chapters-modal-overlay';
-    
-    let chaptersHtml = '';
-    chapters.forEach(ch => {
-      chaptersHtml += `
-        <div class="modal-chapter-item ${ch.isUpcoming ? 'upcoming' : ''}" data-target-page="${ch.targetPage}">
-          <div class="modal-ch-roman">${ch.numberRoman}</div>
-          <div class="modal-ch-info">
-            <h4 class="modal-ch-title">${ch.title}</h4>
-            <p class="modal-ch-desc">${ch.description}</p>
-          </div>
-          <div class="modal-ch-page">${ch.isUpcoming ? 'Pronto' : 'Pág. ' + ch.targetPage}</div>
-        </div>
+
+    const chaptersHtml = chapters.map((ch) => {
+      const pageStr = String(ch.targetPage).padStart(2, '0');
+      return `
+        <button class="modal-chapter-item" type="button" data-target-page="${ch.targetPage}">
+          <span class="modal-ch-roman">${ch.numberRoman}</span>
+          <span class="modal-ch-info">
+            <span class="modal-ch-title">${ch.title}</span>
+            <span class="modal-ch-desc">${ch.description}</span>
+          </span>
+          <span class="modal-ch-page">Pág. ${pageStr}</span>
+        </button>
       `;
-    });
+    }).join('');
 
     this.overlay.innerHTML = `
-      <div class="chapters-modal-container">
+      <div class="chapters-modal-container" role="dialog" aria-modal="true" aria-label="Índice de capítulos">
         <div class="modal-header">
-          <h3>Índice de Capítulos</h3>
-          <button class="modal-close-btn" title="Cerrar">&times;</button>
+          <div>
+            <span class="modal-kicker">${bookMetadata.editionLabel}</span>
+            <h3>Índice de Capítulos</h3>
+          </div>
+          <button class="modal-close-btn" type="button" title="Cerrar">&times;</button>
         </div>
         <div class="modal-list">
           ${chaptersHtml}
@@ -49,7 +52,13 @@ export class ChaptersModal {
       if (e.target === this.overlay) this.close();
     });
 
-    this.overlay.querySelectorAll('.modal-chapter-item').forEach(item => {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.overlay.classList.contains('active')) {
+        this.close();
+      }
+    });
+
+    this.overlay.querySelectorAll('.modal-chapter-item').forEach((item) => {
       item.addEventListener('click', () => {
         const targetPage = parseInt(item.getAttribute('data-target-page'), 10);
         if (!isNaN(targetPage)) {

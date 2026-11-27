@@ -1,12 +1,12 @@
 /**
  * main.js
- * Orquestador principal del libro interactivo.
+ * Orquestador principal de la edición conmemorativa: doble página abierta en escritorio,
+ * lectura vertical adaptable en móvil, reflejos táctiles de luz y sincronización musical.
  */
 
 import './styles/book.css';
 import { PageFlip } from 'page-flip';
-import confetti from 'canvas-confetti';
-import { bookMetadata } from './chapters/chaptersData.js';
+import { bookMetadata, chapters } from './chapters/chaptersData.js';
 import { CosmicAlchemyEffect } from './components/CosmicAlchemyEffect.js';
 import { AudioController } from './components/AudioController.js';
 import { BookRenderer } from './components/BookRenderer.js';
@@ -14,143 +14,123 @@ import { Lightbox } from './components/Lightbox.js';
 import { ChaptersModal } from './components/ChaptersModal.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-  if (bookMetadata.title) {
-    document.title = `${bookMetadata.title} · ${bookMetadata.subtitle}`;
-  }
+  new CosmicAlchemyEffect('petals-canvas');
 
-  // 1. Inicializar efecto cósmico de fondo
-  const cosmicEffect = new CosmicAlchemyEffect('petals-canvas');
+  const audioController = new AudioController(bookMetadata.songDetails);
+  const lightbox = new Lightbox();
+  const renderer = new BookRenderer('flipbook');
+  renderer.render();
 
-  // 2. Inicializar libro directamente
-  initBook();
+  const bookEl = document.getElementById('flipbook');
+  const bookStageEl = document.getElementById('book-stage');
+  const isMobileViewport = () => window.innerWidth <= 860;
+  const mobileInit = isMobileViewport();
 
-  function initBook() {
-    const audioController = new AudioController(bookMetadata.songDetails);
-    const lightbox = new Lightbox();
+  const pageFlip = new PageFlip(bookEl, {
+    width: mobileInit ? 355 : 460,
+    height: mobileInit ? 525 : 640,
+    size: 'stretch',
+    minWidth: mobileInit ? 290 : 340,
+    maxWidth: mobileInit ? 460 : 540,
+    minHeight: mobileInit ? 430 : 480,
+    maxHeight: mobileInit ? Math.min(680, window.innerHeight - 84) : Math.min(730, window.innerHeight - 92),
+    maxShadowOpacity: 0.42,
+    showCover: true,
+    mobileScrollSupport: false,
+    usePortrait: mobileInit,
+    autoSize: true,
+    drawShadow: true,
+    flippingTime: mobileInit ? 620 : 820,
+    useMouseEvents: false,
+    disableFlipByClick: true
+  });
 
-    // Renderizar libro
-    const renderer = new BookRenderer('flipbook');
-    renderer.render();
+  pageFlip.loadFromHTML(document.querySelectorAll('#flipbook .page'));
+  const totalPages = pageFlip.getPageCount(); // 18 (0 cover, 1..16 interior, 17 back)
 
-    // Inicializar PageFlip 3D con proporción armónica 11:12 (coincidente con el manuscrito original)
-    const bookEl = document.getElementById('flipbook');
-    const isMobile = window.innerWidth <= 768;
-    const baseWidth = isMobile ? 340 : 490;
-    const baseHeight = isMobile ? 470 : 680;
+  // Reflejo especular sutil sobre el lino, el oro y las emulsiones fotográficas
+  window.addEventListener('pointermove', (e) => {
+    const xPct = ((e.clientX / window.innerWidth) * 100).toFixed(1);
+    const yPct = ((e.clientY / window.innerHeight) * 100).toFixed(1);
+    document.documentElement.style.setProperty('--light-x', `${xPct}%`);
+    document.documentElement.style.setProperty('--light-y', `${yPct}%`);
+  }, { passive: true });
 
-    const pageFlip = new PageFlip(bookEl, {
-      width: baseWidth,
-      height: baseHeight,
-      size: 'stretch',
-      minWidth: isMobile ? 300 : 360,
-      maxWidth: isMobile ? 480 : 580,
-      minHeight: isMobile ? 415 : 500,
-      maxHeight: isMobile ? Math.min(680, window.innerHeight - 80) : 780,
-      maxShadowOpacity: isMobile ? 0.3 : 0.45,
-      showCover: true,
-      mobileScrollSupport: false,
-      usePortrait: true,
-      autoSize: true,
-      drawShadow: true,
-      flippingTime: isMobile ? 600 : 750,
-      useMouseEvents: false,
-      disableFlipByClick: true
-    });
+  let isFlipping = false;
+  let flipLockUntil = 0;
+  let lastTouchTime = 0;
 
-    pageFlip.loadFromHTML(document.querySelectorAll('#flipbook .page'));
-    const totalPages = pageFlip.getPageCount();
+  pageFlip.on('changeState', (e) => {
+    isFlipping = (e.data === 'flipping');
+  });
 
-    let isFlipping = false;
-    let flipLockUntil = 0;
-    let lastTouchTime = 0;
+  const canFlip = () => {
+    if (isFlipping) return false;
+    if (pageFlip.getState() === 'flipping') return false;
+    if (Date.now() < flipLockUntil) return false;
+    return true;
+  };
 
-    pageFlip.on('changeState', (e) => {
-      isFlipping = (e.data === 'flipping');
-    });
+  const safeFlipNext = () => {
+    if (!canFlip()) return;
+    const current = pageFlip.getCurrentPageIndex();
+    if (current >= totalPages - 1) return;
+    isFlipping = true;
+    flipLockUntil = Date.now() + (isMobileViewport() ? 640 : 840);
+    pageFlip.flipNext();
+  };
 
-    const canFlip = () => {
-      if (isFlipping) return false;
-      if (pageFlip.getState() === 'flipping') return false;
-      if (Date.now() < flipLockUntil) return false;
-      return true;
-    };
+  const safeFlipPrev = () => {
+    if (!canFlip()) return;
+    const current = pageFlip.getCurrentPageIndex();
+    if (current <= 0) return;
+    isFlipping = true;
+    flipLockUntil = Date.now() + (isMobileViewport() ? 640 : 840);
+    pageFlip.flipPrev();
+  };
 
-    const safeFlipNext = () => {
-      if (!canFlip()) return;
-      const current = pageFlip.getCurrentPageIndex();
-      if (current >= totalPages - 1) return;
-      isFlipping = true;
-      flipLockUntil = Date.now() + (isMobile ? 650 : 800);
-      pageFlip.flipNext();
-    };
+  const safeFlipTo = (targetIndex) => {
+    if (!canFlip()) return;
+    const current = pageFlip.getCurrentPageIndex();
+    if (targetIndex === current) return;
+    isFlipping = true;
+    flipLockUntil = Date.now() + (isMobileViewport() ? 680 : 880);
+    pageFlip.flip(targetIndex);
+  };
 
-    const safeFlipPrev = () => {
-      if (!canFlip()) return;
-      const current = pageFlip.getCurrentPageIndex();
-      if (current <= 0) return;
-      isFlipping = true;
-      flipLockUntil = Date.now() + (isMobile ? 650 : 800);
-      pageFlip.flipPrev();
-    };
+  const INTERACTIVE_SELECTOR = 'button, a, [data-full-img], .chapter-item-btn, #vinyl-progress-bar';
 
-    const safeFlipTo = (target) => {
-      if (!canFlip()) return;
-      const current = pageFlip.getCurrentPageIndex();
-      if (target === current) return;
-      isFlipping = true;
-      flipLockUntil = Date.now() + (isMobile ? 700 : 850);
-      pageFlip.flip(target);
-    };
+  // Gestos táctiles limpios
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchStartTime = 0;
 
-    // Gestos táctiles
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let touchStartTime = 0;
+  bookEl.addEventListener('touchstart', (e) => {
+    if (e.touches && e.touches.length === 1) {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchStartTime = Date.now();
+    }
+  }, { passive: true });
 
-    bookEl.addEventListener('touchstart', (e) => {
-      if (e.touches && e.touches.length === 1) {
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-        touchStartTime = Date.now();
-      }
-    }, { passive: true });
+  bookEl.addEventListener('touchend', (e) => {
+    if (!e.changedTouches || e.changedTouches.length !== 1) return;
+    const touchEndX = e.changedTouches[0].clientX;
+    const touchEndY = e.changedTouches[0].clientY;
+    const diffX = touchEndX - touchStartX;
+    const diffY = touchEndY - touchStartY;
+    const duration = Date.now() - touchStartTime;
 
-    bookEl.addEventListener('touchend', (e) => {
-      if (e.changedTouches && e.changedTouches.length === 1) {
-        const touchEndX = e.changedTouches[0].clientX;
-        const touchEndY = e.changedTouches[0].clientY;
-        const diffX = touchEndX - touchStartX;
-        const diffY = touchEndY - touchStartY;
-        const duration = Date.now() - touchStartTime;
+    if (Math.abs(diffX) > 42 && Math.abs(diffX) > Math.abs(diffY) * 1.3 && duration < 650) {
+      lastTouchTime = Date.now();
+      if (diffX < 0) safeFlipNext();
+      else safeFlipPrev();
+      return;
+    }
 
-        if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY) * 1.3 && duration < 600) {
-          lastTouchTime = Date.now();
-          if (diffX < 0) safeFlipNext();
-          else safeFlipPrev();
-          return;
-        }
-
-        if (Math.abs(diffX) < 15 && Math.abs(diffY) < 15 && duration < 350) {
-          const target = e.target;
-          if (target.closest('button, a, .clean-photo-frame, .chapter-item-btn, input, select')) return;
-
-          lastTouchTime = Date.now();
-          if (pageFlip.getCurrentPageIndex() === 0) {
-            safeFlipTo(1);
-            return;
-          }
-
-          const rect = bookEl.getBoundingClientRect();
-          const tapX = touchEndX - rect.left;
-          if (tapX > rect.width * 0.55) safeFlipNext();
-          else if (tapX < rect.width * 0.45) safeFlipPrev();
-        }
-      }
-    }, { passive: true });
-
-    bookEl.addEventListener('click', (e) => {
-      if (Date.now() - lastTouchTime < 500) return;
-      if (e.target.closest('button, a, .clean-photo-frame, .chapter-item-btn, input, select')) return;
+    if (Math.abs(diffX) < 14 && Math.abs(diffY) < 14 && duration < 350) {
+      if (e.target.closest(INTERACTIVE_SELECTOR)) return;
+      lastTouchTime = Date.now();
 
       if (pageFlip.getCurrentPageIndex() === 0) {
         safeFlipTo(1);
@@ -158,101 +138,169 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       const rect = bookEl.getBoundingClientRect();
-      const clickX = e.clientX - rect.left;
-      if (clickX > rect.width * 0.55) safeFlipNext();
-      else if (clickX < rect.width * 0.45) safeFlipPrev();
-    });
+      const tapX = touchEndX - rect.left;
+      if (tapX > rect.width * 0.58) safeFlipNext();
+      else if (tapX < rect.width * 0.42) safeFlipPrev();
+    }
+  }, { passive: true });
 
-    window.addEventListener('resize', () => { if (pageFlip) pageFlip.update(); });
-
-    // Componentes de control
-    const chaptersModal = new ChaptersModal((targetPage) => safeFlipTo(targetPage));
-    const prevBtn = document.getElementById('btn-prev-page');
-    const nextBtn = document.getElementById('btn-next-page');
-    const pageIndicator = document.getElementById('page-indicator');
-    const toggleMusicBtn = document.getElementById('btn-toggle-music');
-    const openTocBtn = document.getElementById('btn-open-toc');
-    const fullscreenBtn = document.getElementById('btn-toggle-fullscreen');
-    const bookStageEl = document.querySelector('.book-stage');
-
-    const updateNav = (pageIndex) => {
-      const isOpen = pageIndex > 0 && pageIndex < totalPages - 1;
-      if (bookStageEl) bookStageEl.classList.toggle('is-open', isOpen);
-
-      if (pageIndicator) {
-        if (pageIndex === 0) pageIndicator.textContent = "Portada";
-        else if (pageIndex >= totalPages - 1) pageIndicator.textContent = "Contratapa";
-        else pageIndicator.textContent = `Pág. ${pageIndex} de ${totalPages - 2}`;
-      }
-      if (prevBtn) prevBtn.disabled = pageIndex === 0;
-      if (nextBtn) nextBtn.disabled = pageIndex >= totalPages - 1;
-    };
-
-    updateNav(0);
-
-    pageFlip.on('flip', (e) => {
-      const pageIndex = e.data;
-      isFlipping = false;
-      flipLockUntil = Date.now() + 150;
-      audioController.playFlipSound();
-      updateNav(pageIndex);
-
-      if (pageIndex === 3) {
-        confetti({
-          particleCount: 25,
-          spread: 60,
-          origin: { y: 0.6 },
-          colors: ['#d4af37', '#ffd700', '#ffffff', '#1e3a8a']
-        });
-      }
-    });
-
-    // Botón abrir en portada
-    const startBtn = document.getElementById('btn-start-book');
+  // Delegación de eventos dentro del libro (fotos Lightbox, TOC, portada, reproductor vinilo)
+  bookEl.addEventListener('click', (e) => {
+    const startBtn = e.target.closest('#btn-start-book');
     if (startBtn) {
-      startBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        safeFlipTo(1);
-      });
+      e.preventDefault();
+      e.stopPropagation();
+      safeFlipTo(1);
+      return;
     }
 
-    // Botones de navegación
-    if (prevBtn) prevBtn.addEventListener('click', () => safeFlipPrev());
-    if (nextBtn) nextBtn.addEventListener('click', () => safeFlipNext());
-    if (openTocBtn) openTocBtn.addEventListener('click', () => chaptersModal.open());
-    if (pageIndicator) pageIndicator.addEventListener('click', () => chaptersModal.open());
+    const tocBtn = e.target.closest('.chapter-item-btn');
+    if (tocBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const target = parseInt(tocBtn.getAttribute('data-target-page'), 10);
+      if (!isNaN(target)) safeFlipTo(target);
+      return;
+    }
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') safeFlipNext();
-      if (e.key === 'ArrowLeft') safeFlipPrev();
+    const vinylPlayBtn = e.target.closest('#btn-vinyl-play');
+    if (vinylPlayBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      audioController.toggleMusic();
+      return;
+    }
+
+    const progressBar = e.target.closest('#vinyl-progress-bar');
+    if (progressBar) {
+      e.preventDefault();
+      e.stopPropagation();
+      const rect = progressBar.getBoundingClientRect();
+      const ratio = (e.clientX - rect.left) / rect.width;
+      audioController.seekPercent(ratio);
+      if (!audioController.isPlaying) audioController.playMusic();
+      return;
+    }
+
+    if (e.target.closest('a.external-music-link')) {
+      e.stopPropagation();
+      return;
+    }
+
+    const photoTrigger = e.target.closest('[data-full-img]');
+    if (photoTrigger) {
+      e.preventDefault();
+      e.stopPropagation();
+      const src = photoTrigger.getAttribute('data-full-img');
+      const cap = photoTrigger.getAttribute('data-caption') || '';
+      if (src) lightbox.open(src, cap);
+      return;
+    }
+
+    if (Date.now() - lastTouchTime < 500) return;
+
+    if (pageFlip.getCurrentPageIndex() === 0) {
+      safeFlipTo(1);
+      return;
+    }
+
+    const rect = bookEl.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    if (clickX > rect.width * 0.62) safeFlipNext();
+    else if (clickX < rect.width * 0.38) safeFlipPrev();
+  });
+
+  window.addEventListener('resize', () => {
+    if (pageFlip) pageFlip.update();
+  });
+
+  const chaptersModal = new ChaptersModal((targetPage) => safeFlipTo(targetPage));
+  const prevBtn = document.getElementById('btn-prev-page');
+  const nextBtn = document.getElementById('btn-next-page');
+  const pageIndicator = document.getElementById('page-indicator');
+  const toggleMusicBtn = document.getElementById('btn-toggle-music');
+  const musicBtnLabel = document.getElementById('music-btn-label');
+  const openTocBtn = document.getElementById('btn-open-toc');
+  const fullscreenBtn = document.getElementById('btn-toggle-fullscreen');
+
+  const formatSpreadLabel = (pageIndex) => {
+    if (pageIndex === 0) return 'Cubierta';
+    if (pageIndex >= totalPages - 1) return 'Colofón';
+    const orientation = pageFlip.getOrientation();
+    if (orientation === 'landscape') {
+      const left = pageIndex % 2 === 1 ? pageIndex : pageIndex - 1;
+      const right = Math.min(left + 1, totalPages - 2);
+      if (left === 1) return 'Págs. 01–02 · Índice';
+      const ch = chapters.find((c) => c.targetPage === left);
+      return ch ? `Págs. ${String(left).padStart(2, '0')}–${String(right).padStart(2, '0')} · Cap. ${ch.numberRoman}` : `Págs. ${left}–${right}`;
+    }
+    return `Pág. ${String(pageIndex).padStart(2, '0')} de ${totalPages - 2}`;
+  };
+
+  const updateNav = (pageIndex) => {
+    const isOpen = pageIndex > 0 && pageIndex < totalPages - 1;
+    if (bookStageEl) bookStageEl.classList.toggle('is-open', isOpen);
+    if (pageIndicator) pageIndicator.textContent = formatSpreadLabel(pageIndex);
+    if (prevBtn) prevBtn.disabled = pageIndex === 0;
+    if (nextBtn) nextBtn.disabled = pageIndex >= totalPages - 1;
+
+    // Si llegamos al Capítulo VII (págs. 15 o 16), iniciar suavemente la banda sonora si el navegador lo permite
+    if (pageIndex === 15 || pageIndex === 16) {
+      audioController.triggerSongFadeIn();
+    }
+  };
+
+  updateNav(0);
+
+  pageFlip.on('flip', (e) => {
+    const pageIndex = e.data;
+    isFlipping = false;
+    flipLockUntil = Date.now() + 140;
+    audioController.playFlipSound();
+    updateNav(pageIndex);
+  });
+
+  // Sincronización visual del reproductor de vinilo y la barra inferior
+  audioController.onStateChange(({ isPlaying }) => {
+    if (toggleMusicBtn) toggleMusicBtn.classList.toggle('is-playing', isPlaying);
+    if (musicBtnLabel) musicBtnLabel.textContent = isPlaying ? 'Sonando' : 'Audio';
+
+    document.querySelectorAll('#vinyl-record-disc').forEach((disc) => {
+      disc.classList.toggle('is-spinning', isPlaying);
     });
-
-    // Lightbox en fotos y láminas de alta resolución
-    document.querySelectorAll('[data-full-img]').forEach(trigger => {
-      trigger.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const src = trigger.getAttribute('data-full-img');
-        const cap = trigger.getAttribute('data-caption') || '';
-        if (src) lightbox.open(src, cap);
-      });
+    document.querySelectorAll('#vinyl-play-glyph').forEach((g) => {
+      g.textContent = isPlaying ? '❚❚' : '▶';
     });
+  });
 
-    // Música
-    if (toggleMusicBtn) {
-      toggleMusicBtn.addEventListener('click', () => {
-        audioController.toggleMusic();
-      });
-    }
+  audioController.onTimeUpdate(({ percent, formattedCurrent }) => {
+    document.querySelectorAll('#vinyl-progress-fill').forEach((bar) => {
+      bar.style.width = `${percent}%`;
+    });
+    document.querySelectorAll('#vinyl-time-display').forEach((lbl) => {
+      lbl.textContent = formattedCurrent;
+    });
+  });
 
-    // Pantalla completa
-    if (fullscreenBtn) {
-      fullscreenBtn.addEventListener('click', () => {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen().catch(() => {});
-        } else {
-          if (document.exitFullscreen) document.exitFullscreen();
-        }
-      });
-    }
+  if (prevBtn) prevBtn.addEventListener('click', () => safeFlipPrev());
+  if (nextBtn) nextBtn.addEventListener('click', () => safeFlipNext());
+  if (openTocBtn) openTocBtn.addEventListener('click', () => chaptersModal.open());
+  if (pageIndicator) pageIndicator.addEventListener('click', () => chaptersModal.open());
+  if (toggleMusicBtn) toggleMusicBtn.addEventListener('click', () => audioController.toggleMusic());
+
+  document.addEventListener('keydown', (e) => {
+    if (document.querySelector('.lightbox-overlay.active, .chapters-modal-overlay.active')) return;
+    if (e.key === 'ArrowRight') safeFlipNext();
+    if (e.key === 'ArrowLeft') safeFlipPrev();
+  });
+
+  if (fullscreenBtn) {
+    fullscreenBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen();
+      }
+    });
   }
 });
