@@ -1,23 +1,26 @@
 /**
  * main.js
  * Orquestador principal de la edición conmemorativa: doble página abierta en escritorio,
- * lectura vertical adaptable en móvil, reflejos táctiles de luz y sincronización musical.
+ * lectura vertical adaptable en móvil, reflejos táctiles de luz, sincronización musical
+ * y mesa de luz interactiva para las cartas pasadas y sus mensajes moleculares ocultos.
  */
 
 import './styles/book.css';
 import { PageFlip } from 'page-flip';
-import { bookMetadata, chapters } from './chapters/chaptersData.js';
+import { bookMetadata, pastLetters, chapters } from './chapters/chaptersData.js';
 import { CosmicAlchemyEffect } from './components/CosmicAlchemyEffect.js';
 import { AudioController } from './components/AudioController.js';
 import { BookRenderer } from './components/BookRenderer.js';
 import { Lightbox } from './components/Lightbox.js';
 import { ChaptersModal } from './components/ChaptersModal.js';
+import { ManuscriptExplorer } from './components/ManuscriptExplorer.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   new CosmicAlchemyEffect('petals-canvas');
 
   const audioController = new AudioController(bookMetadata.songDetails);
   const lightbox = new Lightbox();
+  const manuscriptExplorer = new ManuscriptExplorer(pastLetters);
   const renderer = new BookRenderer('flipbook');
   renderer.render();
 
@@ -46,9 +49,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   pageFlip.loadFromHTML(document.querySelectorAll('#flipbook .page'));
-  const totalPages = pageFlip.getPageCount(); // 18 (0 cover, 1..16 interior, 17 back)
+  const totalPages = pageFlip.getPageCount(); // 20 (0 cover, 1..18 interior, 19 back)
 
-  // Reflejo especular sutil sobre el lino, el oro y las emulsiones fotográficas
   window.addEventListener('pointermove', (e) => {
     const xPct = ((e.clientX / window.innerWidth) * 100).toFixed(1);
     const yPct = ((e.clientY / window.innerHeight) * 100).toFixed(1);
@@ -98,9 +100,8 @@ document.addEventListener('DOMContentLoaded', () => {
     pageFlip.flip(targetIndex);
   };
 
-  const INTERACTIVE_SELECTOR = 'button, a, [data-full-img], .chapter-item-btn, #vinyl-progress-bar';
+  const INTERACTIVE_SELECTOR = 'button, a, [data-full-img], [data-open-codex], [data-inline-hs], .chapter-item-btn, #vinyl-progress-bar';
 
-  // Gestos táctiles limpios
   let touchStartX = 0;
   let touchStartY = 0;
   let touchStartTime = 0;
@@ -144,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, { passive: true });
 
-  // Delegación de eventos dentro del libro (fotos Lightbox, TOC, portada, reproductor vinilo)
+  // Delegación central de eventos interactivos dentro de las páginas
   bookEl.addEventListener('click', (e) => {
     const startBtn = e.target.closest('#btn-start-book');
     if (startBtn) {
@@ -160,6 +161,39 @@ document.addEventListener('DOMContentLoaded', () => {
       e.stopPropagation();
       const target = parseInt(tocBtn.getAttribute('data-target-page'), 10);
       if (!isNaN(target)) safeFlipTo(target);
+      return;
+    }
+
+    // Pin en miniatura de la página 17: actualiza la tarjeta en vivo sin salir de la página
+    const inlinePin = e.target.closest('[data-inline-hs]');
+    if (inlinePin) {
+      e.preventDefault();
+      e.stopPropagation();
+      const hsId = inlinePin.getAttribute('data-inline-hs');
+      const letterIdx = parseInt(inlinePin.getAttribute('data-letter-idx'), 10) || 0;
+      const letter = pastLetters[letterIdx];
+      const hs = letter?.hotspots.find((h) => h.id === hsId);
+      if (hs) {
+        document.querySelectorAll('.inline-codex-pin').forEach((p) => {
+          p.classList.toggle('is-selected', p.getAttribute('data-inline-hs') === hsId);
+        });
+        document.querySelectorAll('#isp-tag').forEach((el) => { el.textContent = hs.tag; });
+        document.querySelectorAll('#isp-title').forEach((el) => { el.textContent = hs.title; });
+        document.querySelectorAll('#isp-desc').forEach((el) => { el.textContent = hs.hiddenQuote || hs.description; });
+        document.querySelectorAll('#isp-zoom-btn').forEach((el) => { el.setAttribute('data-codex-hs', hs.id); });
+      }
+      return;
+    }
+
+    // Abrir la Mesa de Luz Interactiva (en nodo específico, modo secretos o modo lupa)
+    const codexTrigger = e.target.closest('[data-open-codex]');
+    if (codexTrigger) {
+      e.preventDefault();
+      e.stopPropagation();
+      const letterIdx = parseInt(codexTrigger.getAttribute('data-open-codex'), 10) || 0;
+      const hsId = codexTrigger.getAttribute('data-codex-hs') || null;
+      const mode = codexTrigger.getAttribute('data-codex-mode') || 'secrets';
+      manuscriptExplorer.open(letterIdx, hsId, mode);
       return;
     }
 
@@ -244,7 +278,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (prevBtn) prevBtn.disabled = pageIndex === 0;
     if (nextBtn) nextBtn.disabled = pageIndex >= totalPages - 1;
 
-    // Si llegamos al Capítulo VII (págs. 15 o 16), iniciar suavemente la banda sonora si el navegador lo permite
     if (pageIndex === 15 || pageIndex === 16) {
       audioController.triggerSongFadeIn();
     }
@@ -260,7 +293,6 @@ document.addEventListener('DOMContentLoaded', () => {
     updateNav(pageIndex);
   });
 
-  // Sincronización visual del reproductor de vinilo y la barra inferior
   audioController.onStateChange(({ isPlaying }) => {
     if (toggleMusicBtn) toggleMusicBtn.classList.toggle('is-playing', isPlaying);
     if (musicBtnLabel) musicBtnLabel.textContent = isPlaying ? 'Sonando' : 'Audio';
@@ -289,7 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (toggleMusicBtn) toggleMusicBtn.addEventListener('click', () => audioController.toggleMusic());
 
   document.addEventListener('keydown', (e) => {
-    if (document.querySelector('.lightbox-overlay.active, .chapters-modal-overlay.active')) return;
+    if (document.querySelector('.lightbox-overlay.active, .chapters-modal-overlay.active, .codex-explorer-overlay.active')) return;
     if (e.key === 'ArrowRight') safeFlipNext();
     if (e.key === 'ArrowLeft') safeFlipPrev();
   });

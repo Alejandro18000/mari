@@ -5,7 +5,7 @@
  * de archivo, acuarela botánica a línea fina y tarjeta musical con vinilo y código QR vectorial.
  */
 
-import { bookMetadata, chapters, bookPages } from '../chapters/chaptersData.js';
+import { bookMetadata, pastLetters, chapters, bookPages } from '../chapters/chaptersData.js';
 
 export class BookRenderer {
   constructor(containerId) {
@@ -142,6 +142,12 @@ export class BookRenderer {
         break;
       case 'soundtrack_vinyl_qr':
         bodyHtml = this.renderSoundtrackVinylQr(data);
+        break;
+      case 'past_letters_codex_plate':
+        bodyHtml = this.renderPastLettersCodexPlate(data);
+        break;
+      case 'past_letters_guide':
+        bodyHtml = this.renderPastLettersGuide(data);
         break;
       case 'chapter_prose':
         bodyHtml = this.renderChapterProse(data);
@@ -532,6 +538,119 @@ export class BookRenderer {
           </div>
         </div>
       </div>
+    `;
+  }
+
+  renderPastLettersCodexPlate(data) {
+    const letter = pastLetters[data.letterIndex || 0];
+    if (!letter) return '';
+    const firstHs = letter.hotspots[0];
+
+    const inlinePins = letter.hotspots.map((hs, idx) => `
+      <button
+        type="button"
+        class="inline-codex-pin ${idx === 0 ? 'is-selected' : ''} ${hs.isMolecular ? 'is-mol' : ''}"
+        style="left: ${hs.x}%; top: ${hs.y}%;"
+        data-inline-hs="${hs.id}"
+        data-letter-idx="${data.letterIndex || 0}"
+        title="${hs.title}"
+      >
+        <span>${idx + 1}</span>
+      </button>
+    `).join('');
+
+    return `
+      <div class="plate-layout plate-codex-archive">
+        <header class="plate-top-meta">
+          <span class="plate-ch-tag">${data.chapterRoman}</span>
+          <span class="plate-archive-id">${data.archiveCode}</span>
+        </header>
+
+        <div class="codex-miniature-stage">
+          <div class="codex-parchment-mount">
+            <div class="codex-miniature-viewport">
+              <img src="${letter.image}" alt="${letter.title}" class="codex-miniature-img" data-open-codex="${data.letterIndex || 0}" data-codex-mode="secrets" />
+              <div class="codex-inline-pins-layer">
+                ${inlinePins}
+              </div>
+            </div>
+            <div class="codex-mount-caption-bar">
+              <span class="codex-date-label">${letter.dateLabel}</span>
+              <span class="codex-pin-count">${letter.hotspots.length} nodos interactivos</span>
+            </div>
+          </div>
+
+          <!-- Tarjeta viva en página que muestra el secreto seleccionado al instante -->
+          <div class="inline-secret-preview" id="inline-secret-preview">
+            <div class="isp-head">
+              <span class="isp-tag" id="isp-tag">${firstHs.tag}</span>
+              <button type="button" class="isp-zoom-link" data-open-codex="${data.letterIndex || 0}" data-codex-hs="${firstHs.id}" id="isp-zoom-btn">
+                Ver de cerca →
+              </button>
+            </div>
+            <strong class="isp-title" id="isp-title">${firstHs.title}</strong>
+            <p class="isp-desc" id="isp-desc">${firstHs.hiddenQuote || firstHs.description}</p>
+          </div>
+
+          <div class="codex-cta-row">
+            <button type="button" class="btn-open-codex-primary" data-open-codex="${data.letterIndex || 0}" data-codex-mode="secrets">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
+              </svg>
+              <span>${data.ctaPrimary}</span>
+            </button>
+            <button type="button" class="btn-open-codex-secondary" data-open-codex="${data.letterIndex || 0}" data-codex-mode="loupe">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span>${data.ctaLoupe}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderPastLettersGuide(data) {
+    const letter = pastLetters[data.letterIndex || 0];
+    if (!letter) return '';
+
+    const secretsGrid = letter.hotspots.map((hs, idx) => `
+      <button
+        type="button"
+        class="guide-secret-card ${hs.isMolecular ? 'is-featured-molecule' : ''}"
+        data-open-codex="${data.letterIndex || 0}"
+        data-codex-hs="${hs.id}"
+      >
+        <span class="gsc-num">0${idx + 1}</span>
+        <span class="gsc-body">
+          <strong class="gsc-title">${hs.shortLabel}</strong>
+          <span class="gsc-sub">${hs.isMolecular ? '4 enlaces químicos decodificables · Toca para abrir' : hs.tag.split('·')[1]?.trim() || 'Explorar símbolo'}</span>
+        </span>
+        <span class="gsc-arrow">↗</span>
+      </button>
+    `).join('');
+
+    return `
+      <article class="prose-editorial-layout guide-archive-layout">
+        <header class="prose-running-head">
+          <span>${data.runningHead}</span>
+        </header>
+
+        <div class="prose-title-group is-compact">
+          <span class="prose-chapter-label">${data.roman}</span>
+          <h2 class="prose-chapter-heading">${data.title}</h2>
+          <p class="prose-chapter-song-sub">${data.subtitle}</p>
+        </div>
+
+        <p class="guide-intro-text">${data.intro}</p>
+
+        <div class="guide-secrets-list">
+          ${secretsGrid}
+        </div>
+      </article>
     `;
   }
 
