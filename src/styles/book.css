@@ -2765,3 +2765,106 @@ html, body {
   }
 }
 
+/* ============================================================
+   INTEGRACIÓN EDITORIAL DE ACUARELAS (PRE-PRENSA MULTIPLY)
+   ============================================================ */
+.wc-spot-art {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  filter: contrast(1.02) saturate(0.95);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Pág. 01 Ex-Libris: Frontispicio botánico */
+.wc-frontispiece-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2px 0 -4px;
+}
+
+.wc-spot-art.is-frontispiece {
+  max-height: 150px;
+  max-width: 82%;
+}
+
+.ex-libris-monogram-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 22px;
+  border-top: 1px solid rgba(206, 194, 176, 0.7);
+  border-bottom: 1px solid rgba(206, 194, 176, 0.7);
+}
+
+/* Pág. 02 Índice: Remate sutil de pluma y tintero */
+.wc-toc-tailpiece {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 2px;
+  margin-top: -2px;
+}
+
+.wc-spot-art.is-toc-quill {
+  max-height: 54px;
+  opacity: 0.92;
+}
+
+/* Capítulos de prosa: Cul-de-lampe centrado vs. Diagonal Edith Holden */
+.prose-footer-vignette.is-cul-de-lampe {
+  align-items: center;
+  padding-top: 10px;
+}
+
+.prose-footer-vignette.is-fore-edge {
+  align-items: flex-end;
+  padding-top: 8px;
+  padding-right: 4px;
+}
+
+.wc-spot-art.is-tailpiece-art {
+  max-height: 132px;
+  max-width: 64%;
+}
+
+.wc-spot-art.is-fore-edge-art {
+  max-height: 128px;
+  max-width: 60%;
+}
+
+/* Pág. 11: Hoja de arce prensada real en acuarela sobre la esquina superior derecha del paspartú */
+.pressed-maple-specimen {
+  top: -20px;
+  right: -22px;
+  bottom: auto;
+  width: 64px;
+  height: 72px;
+  transform: rotate(16deg);
+  filter: drop-shadow(0 3px 5px rgba(72, 34, 22, 0.16));
+}
+
+.wc-spot-art.is-pressed-maple {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 860px) {
+  .wc-spot-art.is-frontispiece {
+    max-height: 118px;
+  }
+
+  .wc-spot-art.is-toc-quill {
+    max-height: 44px;
+  }
+
+  .wc-spot-art.is-tailpiece-art,
+  .wc-spot-art.is-fore-edge-art {
+    max-height: 86px;
+  }
+}
+
+

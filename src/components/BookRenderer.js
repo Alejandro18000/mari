@@ -177,20 +177,16 @@ export class BookRenderer {
       <div class="ex-libris-layout">
         <span class="editorial-kicker">${data.kicker}</span>
 
-        <div class="blind-emboss-seal" aria-hidden="true">
-          <svg viewBox="0 0 140 140" class="emboss-seal-svg">
-            <circle cx="70" cy="70" r="60" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.45"/>
-            <circle cx="70" cy="70" r="53" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 2.5" opacity="0.45"/>
-            <path d="M45 86 C52 70, 62 60, 70 46 C78 60, 88 70, 95 86" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.55"/>
-            <path d="M70 42 L70 96" stroke="currentColor" stroke-width="0.75" opacity="0.45"/>
-            <path d="M56 70 C50 64, 55 58, 62 62 C60 67, 58 69, 56 70 Z" fill="currentColor" fill-opacity="0.16"/>
-            <path d="M84 70 C90 64, 85 58, 78 62 C80 67, 82 69, 84 70 Z" fill="currentColor" fill-opacity="0.16"/>
-          </svg>
-          <div class="emboss-seal-text">
-            <span class="seal-top">${data.stampTop}</span>
-            <strong class="seal-monogram">${bookMetadata.monogram}</strong>
-            <span class="seal-bottom">${data.stampBottom}</span>
+        ${data.watercolorArt ? `
+          <div class="wc-frontispiece-wrap">
+            <img src="${data.watercolorArt}" alt="" class="wc-spot-art is-frontispiece" loading="eager" />
           </div>
+        ` : ''}
+
+        <div class="ex-libris-monogram-line">
+          <span class="seal-top">${data.stampTop}</span>
+          <strong class="seal-monogram">${bookMetadata.monogram}</strong>
+          <span class="seal-bottom">${data.stampBottom}</span>
         </div>
 
         <blockquote class="ex-libris-epigraph">
@@ -227,6 +223,12 @@ export class BookRenderer {
         <nav class="toc-items-stack" aria-label="Capítulos del libro">
           ${listHtml}
         </nav>
+
+        ${data.watercolorArt ? `
+          <div class="wc-toc-tailpiece">
+            <img src="${data.watercolorArt}" alt="" class="wc-spot-art is-toc-quill" loading="eager" />
+          </div>
+        ` : ''}
       </div>
     `;
   }
@@ -405,13 +407,9 @@ export class BookRenderer {
               <span class="photo-magnify-pill" aria-hidden="true">Ampliar</span>
             </div>
 
-            <!-- Hoja de arce prensada en acuarela terracota como guiño sutil al norte / Canadá -->
+            <!-- Hoja de arce prensada en acuarela real sobre el paspartú -->
             <div class="pressed-maple-specimen" aria-hidden="true">
-              <svg viewBox="0 0 64 64" fill="none">
-                <path d="M32 6 L36 18 L47 14 L42 25 L54 28 L43 36 L47 44 L35 42 L32 57 L29 42 L17 44 L21 36 L10 28 L22 25 L17 14 L28 18 Z"
-                      fill="#b85d43" fill-opacity="0.22" stroke="#9e4731" stroke-width="0.95" stroke-linejoin="round"/>
-                <path d="M32 16 L32 57 M32 34 L20 26 M32 34 L44 26" stroke="#8c3f2b" stroke-width="0.75" opacity="0.65"/>
-              </svg>
+              ${data.mapleArt ? `<img src="${data.mapleArt}" alt="" class="wc-spot-art is-pressed-maple" loading="lazy" />` : ''}
             </div>
 
             <figcaption class="passepartout-caption-row">
@@ -679,9 +677,11 @@ export class BookRenderer {
           ${paragraphsHtml}
         </div>
 
-        <div class="prose-footer-vignette">
+        <div class="prose-footer-vignette ${data.artPlacement === 'fore_edge' ? 'is-fore-edge' : 'is-cul-de-lampe'}">
           ${data.closingSign ? `<p class="prose-closing-signature">${data.closingSign}</p>` : ''}
-          ${this.renderFineLineOrnament(data.ornament)}
+          ${data.watercolorArt
+            ? `<img src="${data.watercolorArt}" alt="" class="wc-spot-art ${data.artPlacement === 'fore_edge' ? 'is-fore-edge-art' : 'is-tailpiece-art'}" loading="lazy" />`
+            : this.renderFineLineOrnament(data.ornament)}
         </div>
       </article>
     `;
