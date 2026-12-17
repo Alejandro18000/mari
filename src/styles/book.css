@@ -581,10 +581,42 @@ html, body {
   overflow: hidden;
 }
 
-.kaguya-scene-svg {
+.kaguya-painted-scene {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  display: block;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  filter: contrast(1.03) saturate(0.97);
+}
+
+.kaguya-painted-scene.is-prose-frame {
+  opacity: 0.78;
+}
+
+.kaguya-painted-scene.is-plate-frame {
+  opacity: 0.84;
+}
+
+.kaguya-painted-scene.is-verso-mirror {
+  transform: scaleX(-1);
+}
+
+/* Velo orgánico "Ma" sin bordes para que la tinta manuscrita sobre el centro sea 100 % legible */
+.page-recto .editorial-sheet::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse 64% 58% at 44% 42%,
+    rgba(239, 226, 198, 0.68) 0%,
+    rgba(239, 226, 198, 0.38) 54%,
+    transparent 86%
+  );
 }
 
 /* Lavados atmosféricos de acuarela estilo "La princesa Kaguya" (Suisaiga sobre papel) */
@@ -807,8 +839,11 @@ html, body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 11px;
+  justify-content: flex-start;
+  gap: 8px;
+  padding-top: 6px;
+  padding-right: 16px;
+  padding-bottom: 92px;
 }
 
 .toc-header-block {
@@ -844,7 +879,7 @@ html, body {
   width: 100%;
   background: transparent;
   border: none;
-  padding: 4.5px 6px;
+  padding: 3px 6px;
   border-radius: 3px;
   text-align: left;
   cursor: pointer;
@@ -1166,7 +1201,7 @@ html, body {
   justify-content: center;
   gap: 8px;
   width: 100%;
-  padding: 12px 2px;
+  padding: 4px 2px 64px;
 }
 
 .instant-polaroid {
@@ -1236,7 +1271,8 @@ html, body {
    CAPÍTULO III: EPHEMERA POSTAL & RUTA A MILES DE KILÓMETROS
    ============================================================ */
 .ephemera-stage {
-  gap: 10px;
+  gap: 8px;
+  padding-bottom: 58px;
 }
 
 .ephemera-postmark {
@@ -1942,7 +1978,7 @@ html, body {
   min-height: 0;
   overflow-y: auto;
   scrollbar-width: none;
-  padding: 6px 2px 6px;
+  padding: 6px 18px 6px 2px;
 }
 
 .prose-body-columns::-webkit-scrollbar {
@@ -1991,23 +2027,28 @@ html, body {
 }
 
 .prose-editorial-layout.is-compact-prose .prose-body-columns {
-  gap: 7px;
-  padding: 3px 2px 4px;
+  gap: 6px;
+  padding: 2px 2px 4px;
 }
 
 .prose-editorial-layout.is-compact-prose .prose-paragraph {
-  font-size: clamp(0.96rem, 1.1vw, 1.05rem);
-  line-height: 1.33;
+  font-size: clamp(0.89rem, 0.98vw, 0.97rem);
+  line-height: 1.28;
 }
 
 .prose-editorial-layout.is-compact-prose .prose-paragraph.has-dropcap::first-letter {
-  font-size: 2.1em;
+  font-size: 2em;
   padding-top: 2px;
-  padding-right: 7px;
+  padding-right: 6px;
 }
 
-.prose-editorial-layout.is-compact-prose .wc-spot-art.is-tailpiece-art {
-  max-height: clamp(66px, 10.5vh, 92px);
+.prose-footer-vignette.has-painted-scene {
+  min-height: 112px;
+  padding-top: 0;
+}
+
+.prose-editorial-layout.is-compact-prose .prose-footer-vignette.has-painted-scene {
+  min-height: 98px;
 }
 
 /* Capitular manuscrita en tinta carmín de rúbrica */
@@ -3602,12 +3643,16 @@ html, body {
   }
 
   .prose-editorial-layout.is-compact-prose .prose-paragraph {
-    font-size: 0.94rem;
-    line-height: 1.32;
+    font-size: 0.87rem;
+    line-height: 1.24;
   }
 
-  .prose-editorial-layout.is-compact-prose .wc-spot-art.is-tailpiece-art {
-    max-height: 64px;
+  .prose-footer-vignette.has-painted-scene {
+    min-height: 92px;
+  }
+
+  .prose-editorial-layout.is-compact-prose .prose-footer-vignette.has-painted-scene {
+    min-height: 88px;
   }
 
   .img-reunion-dual {

@@ -310,11 +310,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const isOpen = !isCoverFront && !isCoverBack;
     const landscape = pageFlip.getOrientation() === 'landscape';
 
-    // Coordenadas exactas del bloque de libro dentro de .book-physical-chassis (sin depender de inline-flex)
-    const bx = bookEl.offsetLeft;
-    const by = bookEl.offsetTop;
-    const bw = bookEl.offsetWidth;
-    const bh = bookEl.offsetHeight;
+    // Coordenadas exactas del bloque visible de páginas (.stf__block) dentro de .book-physical-chassis
+    const blockEl = bookEl.querySelector('.stf__block') || bookEl;
+    const chassisRect = bookChassisEl.getBoundingClientRect();
+    const blockRect = blockEl.getBoundingClientRect();
+    const bx = blockRect.left - chassisRect.left;
+    const by = blockRect.top - chassisRect.top;
+    const bw = blockRect.width;
+    const bh = blockRect.height;
     if (!bw || !bh) return;
 
     // Centrar cinematográficamente la cubierta cerrada bajo la lámpara en escritorio
