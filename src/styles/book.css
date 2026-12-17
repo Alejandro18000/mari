@@ -552,6 +552,63 @@ html, body {
     inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
+/* Lavados atmosféricos de acuarela estilo "La princesa Kaguya" (Suisaiga sobre papel) */
+.kaguya-suisaiga-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.92;
+}
+
+.kaguya-theme-dawn .kaguya-suisaiga-wash {
+  background:
+    radial-gradient(ellipse 68% 42% at 82% 16%, rgba(236, 186, 146, 0.24) 0%, transparent 72%),
+    radial-gradient(ellipse 75% 48% at 18% 88%, rgba(222, 194, 138, 0.22) 0%, transparent 74%);
+}
+
+.kaguya-theme-courtyard .kaguya-suisaiga-wash {
+  background:
+    radial-gradient(ellipse 65% 44% at 88% 18%, rgba(164, 181, 146, 0.24) 0%, transparent 72%),
+    radial-gradient(ellipse 84% 46% at 30% 90%, rgba(218, 174, 128, 0.22) 0%, transparent 74%);
+}
+
+.kaguya-theme-recess .kaguya-suisaiga-wash {
+  background:
+    radial-gradient(ellipse 70% 45% at 14% 20%, rgba(228, 166, 132, 0.22) 0%, transparent 72%),
+    radial-gradient(ellipse 76% 52% at 86% 86%, rgba(226, 188, 126, 0.24) 0%, transparent 72%);
+}
+
+.kaguya-theme-sky .kaguya-suisaiga-wash {
+  background:
+    radial-gradient(ellipse 80% 44% at 72% 14%, rgba(154, 184, 204, 0.24) 0%, transparent 72%),
+    radial-gradient(ellipse 72% 46% at 24% 86%, rgba(224, 202, 174, 0.18) 0%, transparent 72%);
+}
+
+.kaguya-theme-reunion .kaguya-suisaiga-wash {
+  background:
+    radial-gradient(ellipse 68% 42% at 84% 20%, rgba(224, 168, 164, 0.24) 0%, transparent 72%),
+    radial-gradient(ellipse 76% 48% at 22% 88%, rgba(196, 166, 136, 0.2) 0%, transparent 72%);
+}
+
+.kaguya-theme-parchment .kaguya-suisaiga-wash {
+  background:
+    radial-gradient(ellipse 72% 44% at 16% 18%, rgba(146, 164, 192, 0.18) 0%, transparent 72%),
+    radial-gradient(ellipse 82% 46% at 84% 88%, rgba(214, 184, 126, 0.22) 0%, transparent 74%);
+}
+
+.kaguya-theme-autumn .kaguya-suisaiga-wash {
+  background:
+    radial-gradient(ellipse 72% 46% at 84% 18%, rgba(212, 136, 98, 0.24) 0%, transparent 72%),
+    radial-gradient(ellipse 76% 48% at 20% 88%, rgba(222, 178, 108, 0.24) 0%, transparent 72%);
+}
+
+.kaguya-theme-winter .kaguya-suisaiga-wash {
+  background:
+    radial-gradient(ellipse 74% 44% at 80% 16%, rgba(146, 170, 158, 0.22) 0%, transparent 72%),
+    radial-gradient(ellipse 80% 48% at 28% 88%, rgba(228, 196, 134, 0.24) 0%, transparent 74%);
+}
+
 /* Curvatura luminosa realista del pliegue central del lomo (Gutter Curve & Highlight) */
 .spine-gutter-shadow {
   position: absolute;
@@ -1259,6 +1316,90 @@ html, body {
 }
 
 /* ============================================================
+   CAPÍTULO IV: LÁMINA DOBLE REENCUENTRO + ESPACIO RESERVADO
+   ============================================================ */
+.reunion-dual-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 0 2px;
+  min-height: 0;
+}
+
+.archival-passepartout.is-compact-dual {
+  width: min(88%, 296px);
+  padding: 8px 8px 9px;
+}
+
+.img-reunion-dual {
+  aspect-ratio: 16 / 9.4;
+  max-height: 166px;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.passepartout-caption-row.is-compact {
+  margin-top: 6px;
+  gap: 1px;
+}
+
+.passepartout-caption-row.is-compact .caption-serif {
+  font-size: 0.56rem;
+}
+
+.passepartout-caption-row.is-compact .caption-hand {
+  font-size: 0.94rem;
+}
+
+.reserved-photo-slot.is-dual {
+  width: min(88%, 296px);
+  background: rgba(251, 248, 243, 0.86);
+  padding: 8px 9px 9px;
+  border: 1px solid rgba(208, 198, 182, 0.82);
+  box-shadow: 0 6px 18px rgba(42, 32, 24, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.reserved-empty-well.is-dual {
+  aspect-ratio: 16 / 7.8;
+  max-height: 118px;
+}
+
+.reserved-center-emblem.is-dual {
+  gap: 4px;
+}
+
+.reserved-center-emblem.is-dual svg {
+  width: 30px;
+  height: 30px;
+}
+
+.reserved-official-caption.is-dual {
+  margin-top: 7px;
+  font-size: 0.84rem;
+  line-height: 1.25;
+}
+
+/* ============================================================
+   CAPÍTULO VII: LÁMINA INVERNAL DE CIERRE
+   ============================================================ */
+.whisper-winter-stars {
+  top: 2px;
+  right: -8px;
+  width: 118px;
+  height: 118px;
+}
+
+.archival-passepartout.is-winter-frame {
+  border-color: rgba(196, 174, 138, 0.86);
+}
+
+/* ============================================================
    CAPÍTULO V: ESPÉCIMEN BOTÁNICO DE HOJA DE ARCE PRENSADA
    ============================================================ */
 .pressed-maple-specimen {
@@ -1330,9 +1471,12 @@ html, body {
 
 .reserved-plus-hint {
   font-family: var(--font-meta);
-  font-size: 0.52rem;
+  font-size: 0.5rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
+  text-align: center;
+  line-height: 1.4;
+  padding: 0 12px;
 }
 
 .reserved-official-caption {
@@ -1705,8 +1849,8 @@ html, body {
 }
 
 .prose-title-group {
-  margin-top: 10px;
-  margin-bottom: 8px;
+  margin-top: 8px;
+  margin-bottom: 10px;
   flex-shrink: 0;
 }
 
@@ -1724,54 +1868,46 @@ html, body {
 .prose-chapter-heading {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(1.32rem, 1.85vw, 1.62rem);
+  font-size: clamp(1.28rem, 1.8vw, 1.56rem);
   line-height: 1.14;
   color: var(--ink-primary);
   font-variant-ligatures: common-ligatures;
 }
 
 .prose-chapter-song-sub {
-  margin-top: 4px;
+  position: static;
+  margin-top: 5px;
+  margin-bottom: 2px;
   font-family: var(--font-display);
   font-style: italic;
   font-size: 0.92rem;
-  line-height: 1.25;
+  line-height: 1.3;
   color: var(--ink-terracotta);
 }
 
-.prose-hairline-divider {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 8px;
-  width: 64px;
+.kaguya-charcoal-divider {
+  width: 108px;
+  height: 12px;
+  margin-top: 7px;
+  color: var(--ink-terracotta);
 }
 
-.prose-hairline-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--cotton-border);
-}
-
-.divider-diamond {
-  width: 4px;
-  height: 4px;
-  background: var(--ink-terracotta);
-  transform: rotate(45deg);
-  opacity: 0.75;
+.kaguya-charcoal-divider svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .prose-body-columns {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  justify-content: safe center;
+  justify-content: flex-start;
   gap: 10px;
   min-height: 0;
   overflow-y: auto;
   scrollbar-width: none;
-  padding: 2px 0;
+  padding: 4px 0 6px;
 }
 
 .prose-body-columns::-webkit-scrollbar {
@@ -1781,13 +1917,47 @@ html, body {
 .prose-paragraph {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: clamp(0.82rem, 0.95vw, 0.93rem);
-  line-height: 1.56;
+  font-size: clamp(0.81rem, 0.94vw, 0.91rem);
+  line-height: 1.55;
   color: var(--ink-primary);
   text-align: left;
   font-variant-ligatures: common-ligatures;
   font-feature-settings: "liga" 1, "kern" 1, "onum" 1;
   text-rendering: optimizeLegibility;
+}
+
+/* Ajuste editorial para capítulos de 3 párrafos (Cap. VII Navidad) sin desbordar jamás */
+.prose-editorial-layout.is-compact-prose .prose-title-group {
+  margin-top: 4px;
+  margin-bottom: 6px;
+}
+
+.prose-editorial-layout.is-compact-prose .prose-chapter-heading {
+  font-size: clamp(1.18rem, 1.55vw, 1.42rem);
+}
+
+.prose-editorial-layout.is-compact-prose .kaguya-charcoal-divider {
+  margin-top: 5px;
+}
+
+.prose-editorial-layout.is-compact-prose .prose-body-columns {
+  gap: 8px;
+  padding: 3px 0 6px;
+}
+
+.prose-editorial-layout.is-compact-prose .prose-paragraph {
+  font-size: clamp(0.77rem, 0.88vw, 0.85rem);
+  line-height: 1.5;
+}
+
+.prose-editorial-layout.is-compact-prose .prose-paragraph.has-dropcap::first-letter {
+  font-size: 2.5em;
+  padding-top: 2px;
+  padding-right: 7px;
+}
+
+.prose-editorial-layout.is-compact-prose .wc-spot-art.is-tailpiece-art {
+  max-height: clamp(70px, 11vh, 98px);
 }
 
 /* Capitular clásica limpia */
@@ -2180,8 +2350,16 @@ html, body {
     max-height: 225px;
   }
 
+  .img-reunion-dual {
+    max-height: 132px;
+  }
+
   .reserved-empty-well {
     max-height: 195px;
+  }
+
+  .reserved-empty-well.is-dual {
+    max-height: 92px;
   }
 
   .vinyl-assembly {
@@ -2246,10 +2424,10 @@ html, body {
 
 .codex-parchment-mount {
   background: var(--cotton-mat);
-  padding: 9px 9px 7px;
+  padding: 8px 8px 6px;
   border: 1px solid rgba(196, 182, 160, 0.9);
   box-shadow:
-    0 10px 24px rgba(36, 26, 18, 0.1),
+    0 12px 26px rgba(36, 26, 18, 0.12),
     inset 0 0 0 1px rgba(255, 255, 255, 0.7);
 }
 
@@ -3361,17 +3539,39 @@ html, body {
   }
 
   .prose-paragraph {
-    font-size: 0.81rem;
-    line-height: 1.5;
+    font-size: 0.79rem;
+    line-height: 1.48;
   }
 
   .prose-body-columns {
     gap: 8px;
   }
 
+  .prose-editorial-layout.is-compact-prose .prose-title-group {
+    margin-top: 2px;
+    margin-bottom: 4px;
+  }
+
+  .prose-editorial-layout.is-compact-prose .prose-paragraph {
+    font-size: 0.76rem;
+    line-height: 1.46;
+  }
+
+  .prose-editorial-layout.is-compact-prose .wc-spot-art.is-tailpiece-art {
+    max-height: 68px;
+  }
+
+  .img-reunion-dual {
+    max-height: 138px;
+  }
+
+  .reserved-empty-well.is-dual {
+    max-height: 98px;
+  }
+
   .wc-spot-art.is-tailpiece-art,
   .wc-spot-art.is-fore-edge-art {
-    max-height: 92px;
+    max-height: 86px;
   }
 }
 

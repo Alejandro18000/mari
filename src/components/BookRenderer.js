@@ -89,7 +89,8 @@ export class BookRenderer {
   createPageElement(data) {
     const page = document.createElement('div');
     const sideClass = data.side === 'verso' ? 'page-verso' : 'page-recto';
-    page.className = `page page-cotton ${sideClass} page-num-${data.pageNumber} tpl-${data.type}`;
+    const kaguyaClass = `kaguya-theme-${data.kaguyaTheme || 'dawn'}`;
+    page.className = `page page-cotton ${sideClass} ${kaguyaClass} page-num-${data.pageNumber} tpl-${data.type}`;
     page.setAttribute('data-page-num', data.pageNumber);
     if (data.hasMusicTrigger) {
       page.setAttribute('data-music-trigger', 'true');
@@ -111,6 +112,12 @@ export class BookRenderer {
         break;
       case 'photo_plate_ephemera':
         bodyHtml = this.renderPhotoPlateEphemera(data);
+        break;
+      case 'photo_plate_reunion_dual':
+        bodyHtml = this.renderPhotoPlateReunionDual(data);
+        break;
+      case 'photo_plate_winter_closing':
+        bodyHtml = this.renderPhotoPlateWinterClosing(data);
         break;
       case 'photo_plate_gallery':
         bodyHtml = this.renderPhotoPlateGallery(data);
@@ -141,6 +148,7 @@ export class BookRenderer {
 
     page.innerHTML = `
       <div class="cotton-paper-grain" aria-hidden="true"></div>
+      <div class="kaguya-suisaiga-wash" aria-hidden="true"></div>
       <div class="spine-gutter-shadow" aria-hidden="true"></div>
       <div class="editorial-sheet">
         ${bodyHtml}
@@ -329,6 +337,95 @@ export class BookRenderer {
             </svg>
             <span class="flight-node">${data.routeTo}</span>
           </div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderPhotoPlateReunionDual(data) {
+    return `
+      <div class="plate-layout plate-reunion-dual">
+        <header class="plate-top-meta">
+          <span class="plate-ch-tag">${data.chapterRoman}</span>
+          <span class="plate-archive-id">${data.archiveCode}</span>
+        </header>
+
+        <div class="reunion-dual-stage">
+          <figure class="archival-passepartout is-compact-dual clean-photo-frame" data-full-img="${data.photo.src}" data-caption="${data.photo.caption}">
+            <span class="washi-strip washi-warm" aria-hidden="true"></span>
+            <div class="photo-mount-inner">
+              <img src="${data.photo.src}" alt="${data.photo.caption}" class="archival-img img-reunion-dual" loading="lazy" />
+              <div class="photo-emulsion-sheen"></div>
+              <span class="photo-magnify-pill" aria-hidden="true">Ampliar</span>
+            </div>
+            <figcaption class="passepartout-caption-row is-compact">
+              <span class="caption-serif">${data.photo.caption}</span>
+              <span class="caption-hand">${data.photo.handNote}</span>
+            </figcaption>
+          </figure>
+
+          <div class="reserved-photo-slot is-dual">
+            <div class="reserved-empty-well is-dual">
+              <span class="archival-corner ac-tl is-empty"></span>
+              <span class="archival-corner ac-tr is-empty"></span>
+              <span class="archival-corner ac-bl is-empty"></span>
+              <span class="archival-corner ac-br is-empty"></span>
+
+              <div class="reserved-center-emblem is-dual" aria-hidden="true">
+                <svg viewBox="0 0 56 56" fill="none">
+                  <rect x="8" y="14" width="40" height="28" rx="3" stroke="currentColor" stroke-width="1.15" stroke-dasharray="3 3"/>
+                  <circle cx="28" cy="28" r="6.5" stroke="currentColor" stroke-width="1"/>
+                  <path d="M21 14 L24 10 H32 L35 14" stroke="currentColor" stroke-width="1"/>
+                </svg>
+                <span class="reserved-plus-hint">${data.ticketTop} · ${data.ticketBottom}</span>
+              </div>
+            </div>
+            <p class="reserved-official-caption is-dual">«${data.reservedCaption}»</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderPhotoPlateWinterClosing(data) {
+    return `
+      <div class="plate-layout plate-winter-closing">
+        <header class="plate-top-meta">
+          <span class="plate-ch-tag">${data.chapterRoman}</span>
+          <span class="plate-archive-id">${data.archiveCode}</span>
+        </header>
+
+        <div class="plate-stage winter-stage">
+          <!-- Detalle invernal sutil estilo sumi-e / suisaiga en esquina -->
+          <svg class="plate-watercolor-whisper whisper-winter-stars" viewBox="0 0 130 130" fill="none" aria-hidden="true">
+            <path d="M98 16 L101 25 L110 28 L101 31 L98 40 L95 31 L86 28 L95 25 Z" fill="#c99e5c" fill-opacity="0.34"/>
+            <path d="M62 24 L64 30 L70 32 L64 34 L62 40 L60 34 L54 32 L60 30 Z" fill="#c99e5c" fill-opacity="0.24"/>
+            <path d="M112 58 Q96 76, 86 106" stroke="#6f806d" stroke-width="1.1" stroke-linecap="round" opacity="0.32"/>
+            <path d="M96 78 L86 73 M92 88 L81 84 M102 68 L112 64" stroke="#6f806d" stroke-width="0.95" stroke-linecap="round" opacity="0.32"/>
+          </svg>
+
+          <figure class="archival-passepartout is-square is-winter-frame clean-photo-frame" data-full-img="${data.image}" data-caption="${data.caption}">
+            <div class="photo-mount-inner">
+              <span class="archival-corner ac-tl"></span>
+              <span class="archival-corner ac-tr"></span>
+              <span class="archival-corner ac-bl"></span>
+              <span class="archival-corner ac-br"></span>
+              <img src="${data.image}" alt="${data.caption}" class="archival-img img-square" loading="lazy" />
+              <div class="photo-emulsion-sheen"></div>
+              <span class="photo-magnify-pill" aria-hidden="true">Ampliar</span>
+            </div>
+
+            ${data.winterArt ? `
+              <div class="pressed-maple-specimen" aria-hidden="true">
+                <img src="${data.winterArt}" alt="" class="wc-spot-art is-pressed-maple" loading="lazy" />
+              </div>
+            ` : ''}
+
+            <figcaption class="passepartout-caption-row">
+              <span class="caption-serif">${data.caption}</span>
+              <span class="caption-hand">${data.handNote}</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     `;
@@ -646,8 +743,10 @@ export class BookRenderer {
       return `<p class="${cls}">${text}</p>`;
     }).join('');
 
+    const compactClass = data.isCompactProse ? 'is-compact-prose' : '';
+
     return `
-      <article class="prose-editorial-layout">
+      <article class="prose-editorial-layout ${compactClass}">
         <header class="prose-running-head">
           <span>${data.runningHead}</span>
         </header>
@@ -656,8 +755,11 @@ export class BookRenderer {
           <span class="prose-chapter-label">${data.roman}</span>
           <h2 class="prose-chapter-heading">${data.title}</h2>
           ${data.subtitle ? `<p class="prose-chapter-song-sub">${data.subtitle}</p>` : ''}
-          <div class="prose-hairline-divider">
-            <span class="divider-diamond"></span>
+          <div class="kaguya-charcoal-divider" aria-hidden="true">
+            <svg viewBox="0 0 110 12" fill="none" preserveAspectRatio="none">
+              <path d="M2 7.5 Q24 3.8, 48 6.4 T94 5.2 Q103 4.8, 108 6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" opacity="0.65"/>
+              <path d="M12 9.2 Q36 7.8, 66 8.4" stroke="currentColor" stroke-width="0.65" stroke-linecap="round" opacity="0.32"/>
+            </svg>
           </div>
         </div>
 

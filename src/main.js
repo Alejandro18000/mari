@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   pageFlip.loadFromHTML(document.querySelectorAll('#flipbook .page'));
-  const totalPages = pageFlip.getPageCount(); // 20 (0 cover, 1..18 interior, 19 back)
+  const totalPages = pageFlip.getPageCount(); // 18 (0 cover, 1..16 interior, 17 back)
 
   window.addEventListener('pointermove', (e) => {
     const xPct = ((e.clientX / window.innerWidth) * 100).toFixed(1);
@@ -456,7 +456,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (prevBtn) prevBtn.disabled = isCoverFront;
     if (nextBtn) nextBtn.disabled = isCoverBack;
 
-    if (pageIndex === 15 || pageIndex === 16) {
+    if (pageIndex === 13 || pageIndex === 14) {
       audioController.triggerSongFadeIn();
     }
   };
