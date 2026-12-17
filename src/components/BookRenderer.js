@@ -648,38 +648,31 @@ export class BookRenderer {
             </div>
             <div class="codex-mount-caption-bar">
               <span class="codex-date-label">${letter.dateLabel}</span>
-              <button type="button" class="codex-toggle-hints-btn" id="btn-toggle-inline-hints" aria-pressed="false">
+              <button type="button" class="codex-toggle-hints-link" id="btn-toggle-inline-hints" aria-pressed="false">
                 <span class="hints-glyph" aria-hidden="true">✦</span>
                 <span class="hints-text">Mostrar guías</span>
               </button>
             </div>
           </div>
 
-          <!-- Tarjeta viva en página que muestra el secreto seleccionado al instante -->
-          <div class="inline-secret-preview" id="inline-secret-preview">
+          <!-- Nota caligráfica sutil sincronizada con los secretos del manuscrito -->
+          <div class="codex-ink-whisper" id="inline-secret-preview">
             <div class="isp-head">
               <span class="isp-tag" id="isp-tag">${firstHs.tag}</span>
               <button type="button" class="isp-zoom-link" data-open-codex="${data.letterIndex || 0}" data-codex-hs="${firstHs.id}" id="isp-zoom-btn">
-                Ver de cerca →
+                Acercar detalle →
               </button>
             </div>
             <strong class="isp-title" id="isp-title">${firstHs.title}</strong>
             <p class="isp-desc" id="isp-desc">${firstHs.hiddenQuote || firstHs.description}</p>
           </div>
 
-          <div class="codex-cta-row">
-            <button type="button" class="btn-open-codex-primary" data-open-codex="${data.letterIndex || 0}" data-codex-mode="secrets">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="3"></circle>
-                <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
-              </svg>
-              <span>${data.ctaPrimary}</span>
+          <div class="codex-ink-actions">
+            <button type="button" class="ink-action-link is-primary" data-open-codex="${data.letterIndex || 0}" data-codex-mode="secrets">
+              <span>✦ ${data.ctaPrimary}</span>
             </button>
-            <button type="button" class="btn-open-codex-secondary" data-open-codex="${data.letterIndex || 0}" data-codex-mode="loupe">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
+            <span class="ink-action-sep" aria-hidden="true">·</span>
+            <button type="button" class="ink-action-link" data-open-codex="${data.letterIndex || 0}" data-codex-mode="loupe">
               <span>${data.ctaLoupe}</span>
             </button>
           </div>
@@ -692,22 +685,22 @@ export class BookRenderer {
     const letter = pastLetters[data.letterIndex || 0];
     if (!letter) return '';
 
-    const secretsGrid = letter.hotspots.map((hs, idx) => `
-      <button
-        type="button"
-        class="guide-secret-card ${hs.isMolecular ? 'is-featured-molecule' : ''}"
-        data-open-codex="${data.letterIndex || 0}"
-        data-codex-hs="${hs.id}"
-        data-spotlight-hs="${hs.id}"
-        data-letter-idx="${data.letterIndex || 0}"
-      >
-        <span class="gsc-num">0${idx + 1}</span>
-        <span class="gsc-body">
-          <strong class="gsc-title">${hs.shortLabel}</strong>
-          <span class="gsc-sub">${hs.isMolecular ? '4 enlaces químicos decodificables · Toca para abrir' : hs.tag.split('·')[1]?.trim() || 'Explorar símbolo'}</span>
-        </span>
-        <span class="gsc-arrow">↗</span>
-      </button>
+    const romans = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii'];
+    const secretsLedger = letter.hotspots.map((hs, idx) => `
+      <li class="ink-secret-item ${hs.isMolecular ? 'is-featured-molecule' : ''}">
+        <button
+          type="button"
+          class="ink-secret-line"
+          data-open-codex="${data.letterIndex || 0}"
+          data-codex-hs="${hs.id}"
+          data-spotlight-hs="${hs.id}"
+          data-letter-idx="${data.letterIndex || 0}"
+        >
+          <span class="isl-roman">${romans[idx] || idx + 1}.</span>
+          <span class="isl-title">${hs.shortLabel}</span>
+          ${hs.isMolecular ? `<span class="isl-note">— 4 enlaces ocultos</span>` : ''}
+        </button>
+      </li>
     `).join('');
 
     return `
@@ -716,24 +709,41 @@ export class BookRenderer {
           <span>${data.runningHead}</span>
         </header>
 
-        <div class="prose-title-group is-compact">
-          <span class="prose-chapter-label">${data.roman}</span>
-          <h2 class="prose-chapter-heading">${data.title}</h2>
-          <p class="prose-chapter-song-sub">${data.subtitle}</p>
+        <div class="prose-flow-wrap">
+          <div class="kaguya-corner-wrap" aria-hidden="true"></div>
+
+          <div class="prose-title-group is-compact">
+            <span class="prose-chapter-label">${data.roman}</span>
+            <h2 class="prose-chapter-heading">${data.title}</h2>
+            <p class="prose-chapter-song-sub">${data.subtitle}</p>
+            <div class="kaguya-charcoal-divider" aria-hidden="true">
+              <svg viewBox="0 0 110 12" fill="none" preserveAspectRatio="none">
+                <path d="M2 7.5 Q24 3.8, 48 6.4 T94 5.2 Q103 4.8, 108 6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" opacity="0.65"/>
+                <path d="M12 9.2 Q36 7.8, 66 8.4" stroke="currentColor" stroke-width="0.65" stroke-linecap="round" opacity="0.32"/>
+              </svg>
+            </div>
+          </div>
+
+          <p class="prose-paragraph has-dropcap guide-intro-text">${data.intro}</p>
+
+          <div class="ink-secrets-ledger">
+            <p class="ledger-kicker">✦ Secretos en el pergamino (toca uno para revelarlo):</p>
+            <ol class="ink-secrets-list">
+              ${secretsLedger}
+            </ol>
+          </div>
         </div>
 
-        <p class="guide-intro-text">${data.intro}</p>
-
-        <div class="guide-secrets-list">
-          ${secretsGrid}
-        </div>
+        <div class="prose-footer-vignette ${data.kaguyaScene ? 'has-painted-scene' : ''}"></div>
       </article>
     `;
   }
 
   renderChapterProse(data) {
     const paragraphsHtml = data.paragraphs.map((text, idx) => {
-      const cls = idx === 0 ? 'prose-paragraph has-dropcap' : 'prose-paragraph';
+      const cls = idx === 0
+        ? 'prose-paragraph has-dropcap'
+        : `prose-paragraph${idx === 1 ? ' is-second-para' : ''}`;
       return `<p class="${cls}">${text}</p>`;
     }).join('');
 
@@ -745,19 +755,21 @@ export class BookRenderer {
           <span>${data.runningHead}</span>
         </header>
 
-        <div class="prose-title-group">
-          <span class="prose-chapter-label">${data.roman}</span>
-          <h2 class="prose-chapter-heading">${data.title}</h2>
-          ${data.subtitle ? `<p class="prose-chapter-song-sub">${data.subtitle}</p>` : ''}
-          <div class="kaguya-charcoal-divider" aria-hidden="true">
-            <svg viewBox="0 0 110 12" fill="none" preserveAspectRatio="none">
-              <path d="M2 7.5 Q24 3.8, 48 6.4 T94 5.2 Q103 4.8, 108 6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" opacity="0.65"/>
-              <path d="M12 9.2 Q36 7.8, 66 8.4" stroke="currentColor" stroke-width="0.65" stroke-linecap="round" opacity="0.32"/>
-            </svg>
-          </div>
-        </div>
+        <div class="prose-flow-wrap">
+          <div class="kaguya-corner-wrap" aria-hidden="true"></div>
 
-        <div class="prose-body-columns">
+          <div class="prose-title-group">
+            <span class="prose-chapter-label">${data.roman}</span>
+            <h2 class="prose-chapter-heading">${data.title}</h2>
+            ${data.subtitle ? `<p class="prose-chapter-song-sub">${data.subtitle}</p>` : ''}
+            <div class="kaguya-charcoal-divider" aria-hidden="true">
+              <svg viewBox="0 0 110 12" fill="none" preserveAspectRatio="none">
+                <path d="M2 7.5 Q24 3.8, 48 6.4 T94 5.2 Q103 4.8, 108 6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" opacity="0.65"/>
+                <path d="M12 9.2 Q36 7.8, 66 8.4" stroke="currentColor" stroke-width="0.65" stroke-linecap="round" opacity="0.32"/>
+              </svg>
+            </div>
+          </div>
+
           ${paragraphsHtml}
         </div>
 

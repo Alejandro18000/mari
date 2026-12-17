@@ -12,7 +12,6 @@ import { CosmicAlchemyEffect } from './components/CosmicAlchemyEffect.js';
 import { AudioController } from './components/AudioController.js';
 import { BookRenderer } from './components/BookRenderer.js';
 import { Lightbox } from './components/Lightbox.js';
-import { ChaptersModal } from './components/ChaptersModal.js';
 import { ManuscriptExplorer } from './components/ManuscriptExplorer.js';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -383,7 +382,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  const chaptersModal = new ChaptersModal((targetPage) => safeFlipTo(targetPage));
   const prevBtn = document.getElementById('btn-prev-page');
   const nextBtn = document.getElementById('btn-next-page');
   const pageIndicator = document.getElementById('page-indicator');
@@ -460,6 +458,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (pageIndicator) pageIndicator.textContent = formatSpreadLabel(pageIndex);
+    if (openTocBtn) openTocBtn.classList.toggle('is-active', pageIndex === 1 || pageIndex === 2);
     if (prevBtn) prevBtn.disabled = isCoverFront;
     if (nextBtn) nextBtn.disabled = isCoverBack;
 
@@ -518,8 +517,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (prevBtn) prevBtn.addEventListener('click', () => safeFlipPrev());
   if (nextBtn) nextBtn.addEventListener('click', () => safeFlipNext());
-  if (openTocBtn) openTocBtn.addEventListener('click', () => chaptersModal.open());
-  if (pageIndicator) pageIndicator.addEventListener('click', () => chaptersModal.open());
+  if (openTocBtn) openTocBtn.addEventListener('click', () => safeFlipTo(1));
+  if (pageIndicator) pageIndicator.addEventListener('click', () => safeFlipTo(1));
   if (toggleMusicBtn) toggleMusicBtn.addEventListener('click', () => audioController.toggleMusic());
 
   document.addEventListener('keydown', (e) => {

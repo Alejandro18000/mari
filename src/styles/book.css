@@ -593,30 +593,15 @@ html, body {
 }
 
 .kaguya-painted-scene.is-prose-frame {
-  opacity: 0.78;
+  opacity: 0.94;
 }
 
 .kaguya-painted-scene.is-plate-frame {
-  opacity: 0.84;
+  opacity: 0.88;
 }
 
 .kaguya-painted-scene.is-verso-mirror {
   transform: scaleX(-1);
-}
-
-/* Velo orgánico "Ma" sin bordes para que la tinta manuscrita sobre el centro sea 100 % legible */
-.page-recto .editorial-sheet::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background: radial-gradient(
-    ellipse 64% 58% at 44% 42%,
-    rgba(239, 226, 198, 0.68) 0%,
-    rgba(239, 226, 198, 0.38) 54%,
-    transparent 86%
-  );
 }
 
 /* Lavados atmosféricos de acuarela estilo "La princesa Kaguya" (Suisaiga sobre papel) */
@@ -840,15 +825,23 @@ html, body {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 8px;
-  padding-top: 6px;
-  padding-right: 16px;
-  padding-bottom: 92px;
+  gap: 5px;
+  padding-top: 86px;
+  padding-bottom: 108px;
 }
 
 .toc-header-block {
+  max-width: 54%;
   border-bottom: 1px solid var(--cotton-border);
-  padding-bottom: 8px;
+  padding-bottom: 6px;
+}
+
+.toc-editorial-item:nth-child(-n+2) {
+  padding-right: 125px;
+}
+
+.toc-editorial-item:nth-child(3) {
+  padding-right: 84px;
 }
 
 .toc-display-title {
@@ -1908,21 +1901,91 @@ html, body {
 }
 
 .prose-running-head {
-  border-bottom: 1px solid rgba(212, 201, 184, 0.7);
-  padding-bottom: 7px;
-  text-align: right;
+  border-bottom: 1px solid rgba(212, 201, 184, 0.55);
+  padding-bottom: 6px;
+  text-align: left;
   font-family: var(--font-meta);
   font-size: 0.53rem;
   font-weight: 500;
   letter-spacing: 0.18em;
   color: var(--ink-muted);
   flex-shrink: 0;
+  max-width: 68%;
+}
+
+.prose-flow-wrap {
+  flex: 1 1 auto;
+  display: block;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 6px 4px 4px;
+}
+
+.prose-flow-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+/* Espaciador diagonal orgánico: hace que títulos y primeras líneas fluyan alrededor del arte en acuarela */
+.kaguya-corner-wrap {
+  float: right;
+  width: 48%;
+  height: 34%;
+  margin-left: 10px;
+  margin-bottom: 6px;
+  shape-margin: 10px;
+  pointer-events: none;
+}
+
+.layout-courtyard_asymmetric .kaguya-corner-wrap {
+  width: 54%;
+  height: 46%;
+  shape-outside: polygon(0 0, 100% 0, 100% 100%, 74% 100%, 52% 64%, 22% 28%);
+}
+
+.layout-recess_stepped .kaguya-corner-wrap {
+  width: 50%;
+  height: 40%;
+  shape-outside: polygon(0 0, 100% 0, 100% 100%, 70% 100%, 40% 56%, 12% 20%);
+}
+
+.layout-sky_horizon .kaguya-corner-wrap {
+  width: 48%;
+  height: 32%;
+  shape-outside: polygon(0 0, 100% 0, 100% 100%, 66% 100%, 34% 58%, 8% 18%);
+}
+
+.layout-reunion_trail .kaguya-corner-wrap {
+  width: 52%;
+  height: 34%;
+  shape-outside: polygon(0 0, 100% 0, 100% 100%, 68% 100%, 40% 54%, 10% 18%);
+}
+
+.layout-alchemical_codex .kaguya-corner-wrap {
+  width: 56%;
+  height: 36%;
+  shape-outside: polygon(0 0, 100% 0, 100% 100%, 76% 100%, 48% 58%, 12% 20%);
+}
+
+.guide-archive-layout .prose-title-group {
+  max-width: 54%;
+}
+
+.layout-autumn_evermore .kaguya-corner-wrap {
+  width: 50%;
+  height: 40%;
+  shape-outside: polygon(0 0, 100% 0, 100% 100%, 72% 100%, 46% 62%, 14% 22%);
+}
+
+.layout-winter_starlight .kaguya-corner-wrap {
+  width: 50%;
+  height: 38%;
+  shape-outside: polygon(0 0, 100% 0, 100% 100%, 74% 100%, 44% 62%, 12% 22%);
 }
 
 .prose-title-group {
-  margin-top: 8px;
+  margin-top: 2px;
   margin-bottom: 10px;
-  flex-shrink: 0;
 }
 
 .prose-chapter-label {
@@ -1939,7 +2002,7 @@ html, body {
 .prose-chapter-heading {
   font-family: var(--font-hand-title);
   font-weight: 400;
-  font-size: clamp(1.06rem, 1.44vw, 1.32rem);
+  font-size: clamp(1.04rem, 1.38vw, 1.28rem);
   line-height: 1.32;
   color: var(--ink-gall-dark);
   text-shadow: 0 0 0.4px rgba(42, 29, 21, 0.24);
@@ -1947,17 +2010,17 @@ html, body {
 
 .prose-chapter-song-sub {
   position: static;
-  margin-top: 6px;
+  margin-top: 5px;
   margin-bottom: 2px;
   font-family: var(--font-hand-body);
   font-weight: 600;
-  font-size: 1.12rem;
+  font-size: 1.08rem;
   line-height: 1.22;
   color: var(--ink-carmine);
 }
 
 .kaguya-charcoal-divider {
-  width: 118px;
+  width: 112px;
   height: 12px;
   margin-top: 6px;
   color: var(--ink-carmine);
@@ -1969,75 +2032,52 @@ html, body {
   display: block;
 }
 
-.prose-body-columns {
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 10px;
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: none;
-  padding: 6px 18px 6px 2px;
-}
-
-.prose-body-columns::-webkit-scrollbar {
-  display: none;
-}
-
 /* Escritura manual en tinta ferrogálica sobre pergamino antiguo */
 .prose-paragraph {
   font-family: var(--font-hand-body);
   font-weight: 500;
-  font-size: clamp(1.06rem, 1.24vw, 1.18rem);
-  line-height: 1.4;
+  font-size: clamp(1.03rem, 1.2vw, 1.15rem);
+  line-height: 1.38;
   letter-spacing: 0.01em;
   color: var(--ink-gall-dark);
   text-align: left;
+  margin-bottom: 10px;
   text-shadow: 0 0 0.45px rgba(42, 29, 21, 0.26);
   text-rendering: optimizeLegibility;
 }
 
 /* Personalidad espacial única para cada capítulo */
-.layout-recess_stepped .prose-paragraph:nth-child(2) {
+.layout-recess_stepped .prose-paragraph.is-second-para {
   padding-left: 14px;
   border-left: 1.5px solid rgba(126, 46, 36, 0.24);
-}
-
-.layout-sky_horizon .prose-body-columns {
-  padding-top: 10px;
 }
 
 .layout-reunion_trail .prose-chapter-label {
   color: var(--ink-carmine);
 }
 
-/* Ajuste caligráfico para capítulos de 3 párrafos (Cap. VII Navidad) con total holgura */
+/* Ajuste caligráfico para capítulos de 3 párrafos (Cap. VII Navidad) con total holgura sobre faroles */
 .prose-editorial-layout.is-compact-prose .prose-title-group {
-  margin-top: 4px;
+  margin-top: 0;
   margin-bottom: 5px;
 }
 
 .prose-editorial-layout.is-compact-prose .prose-chapter-heading {
-  font-size: clamp(1.0rem, 1.32vw, 1.18rem);
+  font-size: clamp(0.98rem, 1.26vw, 1.15rem);
 }
 
 .prose-editorial-layout.is-compact-prose .kaguya-charcoal-divider {
   margin-top: 4px;
 }
 
-.prose-editorial-layout.is-compact-prose .prose-body-columns {
-  gap: 6px;
-  padding: 2px 2px 4px;
-}
-
 .prose-editorial-layout.is-compact-prose .prose-paragraph {
-  font-size: clamp(0.89rem, 0.98vw, 0.97rem);
-  line-height: 1.28;
+  font-size: clamp(0.84rem, 0.94vw, 0.93rem);
+  line-height: 1.26;
+  margin-bottom: 6px;
 }
 
 .prose-editorial-layout.is-compact-prose .prose-paragraph.has-dropcap::first-letter {
-  font-size: 2em;
+  font-size: 1.9em;
   padding-top: 2px;
   padding-right: 6px;
 }
@@ -2154,6 +2194,7 @@ html, body {
   white-space: nowrap;
 }
 
+#btn-open-toc.is-active,
 #btn-toggle-music.is-playing {
   color: var(--foil-gold);
   background: rgba(156, 83, 63, 0.32);
@@ -2472,9 +2513,8 @@ html, body {
     height: 74px;
   }
 
-  .prose-body-columns {
+  .prose-flow-wrap {
     overflow-y: auto;
-    justify-content: flex-start;
     padding-right: 2px;
     scrollbar-width: thin;
   }
@@ -2506,9 +2546,9 @@ html, body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 10px;
-  padding: 6px 0 2px;
+  justify-content: flex-start;
+  gap: 7px;
+  padding: 26px 0 2px;
 }
 
 .codex-parchment-mount {
@@ -2624,44 +2664,35 @@ html, body {
   color: var(--ink-muted);
 }
 
-.codex-toggle-hints-btn {
+.codex-toggle-hints-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--cotton-border);
-  background: var(--cotton-mat);
-  color: var(--ink-secondary);
-  font-family: var(--font-meta);
-  font-size: 0.52rem;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+  color: var(--ink-gall-warm);
+  font-family: var(--font-hand-body);
+  font-size: 0.94rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  border-bottom: 1px dashed rgba(126, 46, 36, 0.35);
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.codex-toggle-hints-btn:hover,
-.codex-toggle-hints-btn.is-active {
-  background: rgba(156, 83, 63, 0.12);
-  border-color: rgba(156, 83, 63, 0.5);
-  color: var(--ink-terracotta);
+.codex-toggle-hints-link:hover,
+.codex-toggle-hints-link.is-active {
+  color: var(--ink-carmine);
+  border-bottom-color: var(--ink-carmine);
 }
 
-.codex-toggle-hints-btn .hints-glyph {
-  font-size: 0.62rem;
-  line-height: 1;
-}
-
-.inline-secret-preview {
-  background: var(--cotton-mat);
-  border: 1px solid var(--cotton-border);
-  border-left: 2.5px solid var(--ink-terracotta);
-  border-radius: 2px;
-  padding: 8px 11px;
+/* Susurro caligráfico en lugar de tarjeta UI */
+.codex-ink-whisper {
+  padding: 6px 2px 2px;
+  border-top: 1px solid rgba(145, 114, 76, 0.28);
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
 .isp-head {
@@ -2673,131 +2704,169 @@ html, body {
 
 .isp-tag {
   font-family: var(--font-meta);
-  font-size: 0.5rem;
+  font-size: 0.49rem;
   font-weight: 600;
   letter-spacing: 0.14em;
-  color: var(--ink-terracotta);
+  color: var(--ink-carmine);
 }
 
 .isp-zoom-link {
   background: none;
   border: none;
-  font-family: var(--font-meta);
-  font-size: 0.56rem;
+  font-family: var(--font-hand-body);
+  font-size: 0.95rem;
   font-weight: 600;
-  color: var(--ink-primary);
+  color: var(--ink-carmine);
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .isp-title {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.92rem;
-  line-height: 1.2;
-  color: var(--ink-primary);
+  font-family: var(--font-hand-body);
+  font-weight: 700;
+  font-size: 1.08rem;
+  line-height: 1.15;
+  color: var(--ink-gall-dark);
 }
 
 .isp-desc {
-  font-family: var(--font-body);
-  font-style: italic;
-  font-size: 0.78rem;
-  line-height: 1.38;
-  color: var(--ink-secondary);
+  font-family: var(--font-hand-body);
+  font-size: 0.96rem;
+  line-height: 1.25;
+  color: var(--ink-gall-warm);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.codex-cta-row {
+.codex-ink-actions {
   display: flex;
-  gap: 7px;
-}
-
-.btn-open-codex-primary,
-.btn-open-codex-secondary {
-  flex: 1;
-  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 8px 10px;
-  border-radius: 2px;
-  font-family: var(--font-meta);
-  font-size: 0.57rem;
+  justify-content: flex-end;
+  gap: 9px;
+  padding-top: 2px;
+  padding-left: 84px;
+}
+
+.ink-action-link {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(126, 46, 36, 0.34);
+  padding: 2px 3px;
+  font-family: var(--font-hand-body);
+  font-size: 0.94rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-gall-dark);
   cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-.btn-open-codex-primary {
-  background: var(--linen-base);
-  color: var(--foil-gold);
-  border: 1px solid var(--linen-base);
+.ink-action-link.is-primary {
+  color: var(--ink-carmine);
+  border-bottom-color: rgba(126, 46, 36, 0.65);
 }
 
-.btn-open-codex-primary:hover {
-  background: #4b282b;
+.ink-action-link:hover {
+  color: var(--ink-carmine);
+  border-bottom-color: var(--ink-carmine);
   transform: translateY(-1px);
 }
 
-.btn-open-codex-secondary {
-  background: var(--cotton-mat);
-  color: var(--ink-primary);
-  border: 1px solid var(--cotton-border);
+.ink-action-sep {
+  color: var(--ink-muted);
+  font-size: 0.9rem;
 }
 
-.btn-open-codex-secondary:hover {
-  background: #ede5d8;
-  transform: translateY(-1px);
-}
-
-/* Página 18: Guía Interactiva de Secretos Ocultos */
+/* Página 12: Índice caligráfico orgánico de secretos sobre el pergamino */
 .prose-title-group.is-compact {
-  margin-top: 8px;
+  margin-top: 2px;
   margin-bottom: 6px;
 }
 
 .guide-intro-text {
   font-family: var(--font-hand-body);
-  font-size: 1.06rem;
+  font-size: 0.98rem;
   font-weight: 500;
-  line-height: 1.32;
-  color: var(--ink-gall-warm);
-  margin-bottom: 6px;
+  line-height: 1.3;
+  color: var(--ink-gall-dark);
+  margin-bottom: 8px;
 }
 
-.guide-secrets-list {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7px;
-  align-content: start;
-  margin-top: 8px;
+.ink-secrets-ledger {
+  margin-top: 4px;
 }
 
-.guide-secret-card {
+.ledger-kicker {
+  font-family: var(--font-hand-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-carmine);
+  margin-bottom: 4px;
+}
+
+.ink-secrets-list {
+  list-style: none;
   display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 8px;
-  background: rgba(247, 238, 217, 0.86);
-  border: 1px solid var(--cotton-border);
-  border-radius: 3px;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 14px;
+}
+
+.ink-secret-item {
+  display: block;
+}
+
+.ink-secret-line {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  padding: 1.5px 2px;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+  color: var(--ink-gall-dark);
+  transition: color 0.18s ease, transform 0.18s ease;
 }
 
-.guide-secret-card.is-featured-molecule {
-  grid-column: 1 / -1;
-  background: linear-gradient(90deg, rgba(142, 62, 45, 0.1) 0%, rgba(247, 238, 217, 0.92) 100%);
-  border-color: rgba(142, 62, 45, 0.45);
-  padding: 8px 10px;
+.ink-secret-line:hover {
+  color: var(--ink-carmine);
+  transform: translateX(3px);
+}
+
+.ink-secret-line:hover .isl-title {
+  text-decoration: underline;
+  text-decoration-color: rgba(126, 46, 36, 0.55);
+  text-underline-offset: 2px;
+}
+
+.isl-roman {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.84rem;
+  color: var(--ink-carmine);
+  min-width: 18px;
+}
+
+.isl-title {
+  font-family: var(--font-hand-body);
+  font-size: 1.04rem;
+  font-weight: 600;
+  line-height: 1.18;
+}
+
+.isl-note {
+  font-family: var(--font-hand-body);
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--ink-carmine);
+}
+
+.ink-secret-item.is-featured-molecule .isl-title {
+  color: var(--ink-carmine);
 }
 
 .guide-secret-card:hover {
@@ -3628,23 +3697,31 @@ html, body {
     padding: 18px 24px 12px 34px;
   }
 
-  .prose-paragraph {
-    font-size: 1.02rem;
-    line-height: 1.38;
+  .toc-kinfolk-layout {
+    padding-top: 66px;
+    padding-bottom: 92px;
+    gap: 4px;
   }
 
-  .prose-body-columns {
-    gap: 8px;
+  .prose-paragraph {
+    font-size: 0.98rem;
+    line-height: 1.35;
+    margin-bottom: 8px;
   }
 
   .prose-editorial-layout.is-compact-prose .prose-title-group {
-    margin-top: 2px;
-    margin-bottom: 4px;
+    margin-top: 0;
+    margin-bottom: 3px;
   }
 
   .prose-editorial-layout.is-compact-prose .prose-paragraph {
-    font-size: 0.87rem;
-    line-height: 1.24;
+    font-size: 0.82rem;
+    line-height: 1.22;
+    margin-bottom: 5px;
+  }
+
+  .ink-secret-line .isl-title {
+    font-size: 0.96rem;
   }
 
   .prose-footer-vignette.has-painted-scene {
