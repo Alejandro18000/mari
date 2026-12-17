@@ -1,16 +1,15 @@
 /**
  * AudioController.js
- * Efectos físicos orgánicos de paso de hoja (multi-sample) y reproductor acústico sincronizado.
+ * Efecto orgánico y sedoso de paso de hoja sintetizado en Web Audio API
+ * (sincronizado al inicio real del giro, volumen íntimo) + reproductor acústico.
  */
-
-import { asset } from '../chapters/chaptersData.js';
 
 export class AudioController {
   constructor(songConfig = {}) {
     this.songConfig = songConfig;
     this.musicAudio = null;
-    this.flipSamples = [];
-    this.flipCursor = 0;
+    this.audioCtx = null;
+    this.noiseBuffer = null;
     this.isPlaying = false;
     this.hasTriggeredSong = false;
     this.stateListeners = [];
@@ -20,25 +19,11 @@ export class AudioController {
   }
 
   initAudio() {
-    const samplePaths = [
-      'audio/page_flip_real1.m4a',
-      'audio/page_flip_real2.m4a',
-      'audio/page_flip_real3.m4a',
-      'audio/page_flip_soft.m4a'
-    ];
-
-    this.flipSamples = samplePaths.map((p) => {
-      const a = new Audio(asset(p));
-      a.volume = 0.36;
-      a.preload = 'auto';
-      return a;
-    });
-
     if (this.songConfig.audioSrc) {
       this.musicAudio = new Audio(this.songConfig.audioSrc);
       this.musicAudio.preload = 'metadata';
       this.musicAudio.loop = true;
-      this.musicAudio.volume = 0.65;
+      this.musicAudio.volume = 0.62;
       this.musicAudio.addEventListener('timeupdate', () => this.handleTimeUpdate());
       this.musicAudio.addEventListener('ended', () => {
         this.isPlaying = false;
@@ -47,14 +32,67 @@ export class AudioController {
     }
   }
 
+  getAudioContext() {
+    if (!this.audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      this.audioCtx = new Ctx();
+    }
+    if (this.audioCtx.state === 'suspended') {
+      this.audioCtx.resume().catch(() => {});
+    }
+    return this.audioCtx;
+  }
+
+  getNoiseBuffer(ctx) {
+    if (this.noiseBuffer) return this.noiseBuffer;
+    const duration = 0.28;
+    const length = Math.floor(ctx.sampleRate * duration);
+    const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i++) {
+      // Envolvente suave de papel algodón 300g: ataque sedoso (65ms) y caída exponencial
+      const t = i / length;
+      const env = t < 0.23
+        ? Math.sin((t / 0.23) * (Math.PI * 0.5))
+        : Math.pow(1 - (t - 0.23) / 0.77, 1.85);
+      data[i] = (Math.random() * 2 - 1) * env;
+    }
+    this.noiseBuffer = buffer;
+    return buffer;
+  }
+
   playFlipSound() {
     try {
-      if (!this.flipSamples.length) return;
-      const sample = this.flipSamples[this.flipCursor % this.flipSamples.length];
-      this.flipCursor++;
-      sample.currentTime = 0;
-      sample.playbackRate = 0.96 + Math.random() * 0.08;
-      sample.play().catch(() => {});
+      const ctx = this.getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const src = ctx.createBufferSource();
+      src.buffer = this.getNoiseBuffer(ctx);
+      src.playbackRate.value = 0.94 + Math.random() * 0.12;
+
+      const bandpass = ctx.createBiquadFilter();
+      bandpass.type = 'bandpass';
+      bandpass.frequency.setValueAtTime(1120 + Math.random() * 340, now);
+      bandpass.Q.setValueAtTime(1.05, now);
+
+      const lowpass = ctx.createBiquadFilter();
+      lowpass.type = 'lowpass';
+      lowpass.frequency.setValueAtTime(2400, now);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.11, now + 0.065);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+
+      src.connect(bandpass);
+      bandpass.connect(lowpass);
+      lowpass.connect(gain);
+      gain.connect(ctx.destination);
+
+      src.start(now);
+      src.stop(now + 0.28);
     } catch (_) {}
   }
 

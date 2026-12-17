@@ -113,6 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (current >= totalPages - 1) return;
     isFlipping = true;
     flipLockUntil = Date.now() + (isMobileViewport() ? 640 : 840);
+    setTimeout(() => audioController.playFlipSound(), 50);
     pageFlip.flipNext();
   };
 
@@ -122,6 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (current <= 0) return;
     isFlipping = true;
     flipLockUntil = Date.now() + (isMobileViewport() ? 640 : 840);
+    setTimeout(() => audioController.playFlipSound(), 50);
     pageFlip.flipPrev();
   };
 
@@ -131,6 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (targetIndex === current) return;
     isFlipping = true;
     flipLockUntil = Date.now() + (isMobileViewport() ? 680 : 880);
+    setTimeout(() => audioController.playFlipSound(), 50);
     pageFlip.flip(targetIndex);
   };
 
@@ -466,7 +469,6 @@ document.addEventListener('DOMContentLoaded', () => {
     lastPageIndex = pageIndex;
     isFlipping = false;
     flipLockUntil = Date.now() + 140;
-    audioController.playFlipSound();
     updateNav(pageIndex);
 
     // Brisa mágica de polvo dorado desde el lomo/borde al pasar página

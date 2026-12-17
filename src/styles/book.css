@@ -1903,18 +1903,32 @@ html, body {
 }
 
 /* ============================================================
-   MODAL DE ÍNDICE Y VISOR LIGHTBOX MUSEOGRÁFICO
+   TARJETÓN MARCAPÁGINAS DE ÍNDICE Y VISOR LIGHTBOX MUSEOGRÁFICO
    ============================================================ */
-.chapters-modal-overlay,
 .lightbox-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(14, 11, 10, 0.82);
+  background: rgba(14, 11, 10, 0.84);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+  z-index: 100;
+}
+
+.chapters-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 11, 7, 0.26);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 16px 20px;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.28s ease;
@@ -1928,25 +1942,62 @@ html, body {
 }
 
 .chapters-modal-container {
+  position: relative;
   width: 100%;
-  max-width: 460px;
-  max-height: 84vh;
-  background: var(--cotton-paper);
+  max-width: 440px;
+  background-color: var(--cotton-paper);
+  background-image:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 253, 248, 0.42) 0%, rgba(232, 220, 200, 0.28) 100%),
+    var(--tex-paper, none);
+  background-size: cover, 320px 320px;
+  background-repeat: no-repeat, repeat;
   color: var(--ink-primary);
-  border: 1px solid var(--cotton-border);
-  border-radius: 4px;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(196, 178, 152, 0.92);
+  border-radius: 3px;
+  box-shadow:
+    0 24px 52px rgba(14, 8, 5, 0.44),
+    0 6px 14px rgba(14, 8, 5, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  overflow: visible;
+  transform: translateY(-20px);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chapters-modal-overlay.active .chapters-modal-container {
+  transform: translateY(0);
+}
+
+.bookmark-ribbon-tab {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 26px;
+  background: linear-gradient(90deg, #541c22 0%, #86333c 48%, #632229 82%, #44151a 100%);
+  border-radius: 2px 2px 0 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.38);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.bookmark-paper-frame {
+  margin: 7px;
+  border: 1px solid rgba(186, 158, 114, 0.45);
+  max-height: 78vh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  border-radius: 2px;
 }
 
 .modal-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  padding: 18px 22px 14px;
-  border-bottom: 1px solid var(--cotton-border);
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid rgba(196, 178, 152, 0.65);
 }
 
 .modal-kicker {

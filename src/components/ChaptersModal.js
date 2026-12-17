@@ -1,6 +1,7 @@
 /**
  * ChaptersModal.js
- * Cajón editorial minimalista para saltar directamente a cualquiera de los 7 capítulos.
+ * Tarjetón marcapáginas en papel algodón de 300 g con cinta de seda borgoña
+ * que se desliza suavemente sin oscurecer el escritorio.
  */
 
 import { chapters, bookMetadata } from '../chapters/chaptersData.js';
@@ -31,15 +32,18 @@ export class ChaptersModal {
 
     this.overlay.innerHTML = `
       <div class="chapters-modal-container" role="dialog" aria-modal="true" aria-label="Índice de capítulos">
-        <div class="modal-header">
-          <div>
-            <span class="modal-kicker">${bookMetadata.editionLabel}</span>
-            <h3>Índice de Capítulos</h3>
+        <div class="bookmark-ribbon-tab" aria-hidden="true"></div>
+        <div class="bookmark-paper-frame">
+          <div class="modal-header">
+            <div>
+              <span class="modal-kicker">${bookMetadata.editionLabel}</span>
+              <h3>Índice de Capítulos</h3>
+            </div>
+            <button class="modal-close-btn" type="button" title="Cerrar">&times;</button>
           </div>
-          <button class="modal-close-btn" type="button" title="Cerrar">&times;</button>
-        </div>
-        <div class="modal-list">
-          ${chaptersHtml}
+          <div class="modal-list">
+            ${chaptersHtml}
+          </div>
         </div>
       </div>
     `;
