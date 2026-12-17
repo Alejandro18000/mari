@@ -31,43 +31,31 @@ export class BookRenderer {
     div.setAttribute('data-density', 'hard');
 
     div.innerHTML = `
-      <div class="linen-cover-surface">
-        <div class="linen-spine-channel"></div>
-        <div class="linen-sheen-layer"></div>
+      <div class="cover-antique-bg"></div>
+      <div class="linen-sheen-layer"></div>
 
-        <div class="cover-deboss-well">
-          <div class="cover-foil-frame">
-            <span class="cover-edition-kicker">${bookMetadata.editionLabel}</span>
+      <div class="cover-medallion-content">
+        <span class="cover-edition-kicker">${bookMetadata.editionLabel}</span>
 
-            <div class="cover-botanical-crest" aria-hidden="true">
-              <svg viewBox="0 0 120 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M18 32 C36 28, 48 18, 60 8 C72 18, 84 28, 102 32" stroke="currentColor" stroke-width="0.9" opacity="0.75"/>
-                <path d="M60 6 L60 38" stroke="currentColor" stroke-width="0.8" opacity="0.6"/>
-                <path d="M46 23 C42 17, 47 12, 53 16 C51 21, 48 23, 46 23 Z" stroke="currentColor" stroke-width="0.85" fill="currentColor" fill-opacity="0.14"/>
-                <path d="M74 23 C78 17, 73 12, 67 16 C69 21, 72 23, 74 23 Z" stroke="currentColor" stroke-width="0.85" fill="currentColor" fill-opacity="0.14"/>
-                <path d="M34 29 C30 24, 34 19, 40 22 C39 26, 36 28, 34 29 Z" stroke="currentColor" stroke-width="0.8" opacity="0.75"/>
-                <path d="M86 29 C90 24, 86 19, 80 22 C81 26, 84 28, 86 29 Z" stroke="currentColor" stroke-width="0.8" opacity="0.75"/>
-                <circle cx="60" cy="6" r="2" fill="currentColor"/>
-              </svg>
-            </div>
+        <div class="cover-oval-medallion-slot">
+          <h1 class="cover-foil-title">${bookMetadata.title}</h1>
+          <div class="cover-foil-rule"></div>
+          <p class="cover-foil-subtitle">${bookMetadata.subtitle}</p>
+        </div>
 
-            <h1 class="cover-foil-title">${bookMetadata.title}</h1>
-            <div class="cover-foil-rule"></div>
-            <p class="cover-foil-subtitle">${bookMetadata.subtitle}</p>
-
-            <div class="cover-monogram-seal">
-              <span class="monogram-letters">${bookMetadata.monogram}</span>
-              <span class="monogram-years">${bookMetadata.coverYears}</span>
-            </div>
-
-            <button class="btn-open-edition" id="btn-start-book" type="button">
-              <span>Abrir el libro</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
+        <div class="cover-lower-action-slot">
+          <div class="cover-monogram-seal">
+            <span class="monogram-letters">${bookMetadata.monogram}</span>
+            <span class="monogram-years">${bookMetadata.coverYears}</span>
           </div>
+
+          <button class="btn-open-edition" id="btn-start-book" type="button">
+            <span>Abrir el libro</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
         </div>
       </div>
     `;
@@ -80,26 +68,19 @@ export class BookRenderer {
     div.setAttribute('data-density', 'hard');
 
     div.innerHTML = `
-      <div class="linen-cover-surface is-back">
-        <div class="linen-spine-channel is-right"></div>
-        <div class="linen-sheen-layer"></div>
+      <div class="cover-antique-bg back"></div>
+      <div class="linen-sheen-layer"></div>
 
-        <div class="cover-deboss-well is-back">
-          <div class="colophon-back-block">
-            <div class="colophon-emblem" aria-hidden="true">
-              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.65"/>
-                <circle cx="32" cy="32" r="19" stroke="currentColor" stroke-width="0.8" opacity="0.8"/>
-                <path d="M22 36 C27 26, 37 26, 42 36" stroke="currentColor" stroke-width="0.9" opacity="0.8"/>
-                <circle cx="32" cy="24" r="2" fill="currentColor"/>
-              </svg>
-            </div>
-            <span class="colophon-route">${bookMetadata.colophonPlace}</span>
-            <p class="colophon-dedication">«${bookMetadata.dedication}»</p>
-            <div class="cover-foil-rule is-short"></div>
-            <p class="colophon-credits">${bookMetadata.colophonNote}</p>
-          </div>
+      <div class="cover-medallion-content back">
+        <span class="colophon-route">${bookMetadata.colophonPlace}</span>
+
+        <div class="cover-oval-medallion-slot is-back">
+          <p class="colophon-dedication">«${bookMetadata.dedication}»</p>
+          <div class="cover-foil-rule is-short"></div>
+          <span class="monogram-letters">${bookMetadata.monogram}</span>
         </div>
+
+        <p class="colophon-credits">${bookMetadata.colophonNote}</p>
       </div>
     `;
     return div;
@@ -544,16 +525,18 @@ export class BookRenderer {
     if (!letter) return '';
     const firstHs = letter.hotspots[0];
 
-    const inlinePins = letter.hotspots.map((hs, idx) => `
+    // Anillos de luz huecos (centro 100% transparente): nunca tapan los trazos originales
+    const inlineHalos = letter.hotspots.map((hs) => `
       <button
         type="button"
-        class="inline-codex-pin ${idx === 0 ? 'is-selected' : ''} ${hs.isMolecular ? 'is-mol' : ''}"
+        class="inline-codex-halo ${hs.isMolecular ? 'is-mol' : ''}"
         style="left: ${hs.x}%; top: ${hs.y}%;"
         data-inline-hs="${hs.id}"
         data-letter-idx="${data.letterIndex || 0}"
         title="${hs.title}"
+        aria-label="${hs.title}"
       >
-        <span>${idx + 1}</span>
+        <span class="halo-ring" aria-hidden="true"></span>
       </button>
     `).join('');
 
@@ -566,15 +549,18 @@ export class BookRenderer {
 
         <div class="codex-miniature-stage">
           <div class="codex-parchment-mount">
-            <div class="codex-miniature-viewport">
+            <div class="codex-miniature-viewport" id="codex-miniature-viewport">
               <img src="${letter.image}" alt="${letter.title}" class="codex-miniature-img" data-open-codex="${data.letterIndex || 0}" data-codex-mode="secrets" />
-              <div class="codex-inline-pins-layer">
-                ${inlinePins}
+              <div class="codex-inline-pins-layer" id="codex-inline-pins-layer">
+                ${inlineHalos}
               </div>
             </div>
             <div class="codex-mount-caption-bar">
               <span class="codex-date-label">${letter.dateLabel}</span>
-              <span class="codex-pin-count">${letter.hotspots.length} nodos interactivos</span>
+              <button type="button" class="codex-toggle-hints-btn" id="btn-toggle-inline-hints" aria-pressed="false">
+                <span class="hints-glyph" aria-hidden="true">✦</span>
+                <span class="hints-text">Mostrar guías</span>
+              </button>
             </div>
           </div>
 
@@ -621,6 +607,8 @@ export class BookRenderer {
         class="guide-secret-card ${hs.isMolecular ? 'is-featured-molecule' : ''}"
         data-open-codex="${data.letterIndex || 0}"
         data-codex-hs="${hs.id}"
+        data-spotlight-hs="${hs.id}"
+        data-letter-idx="${data.letterIndex || 0}"
       >
         <span class="gsc-num">0${idx + 1}</span>
         <span class="gsc-body">

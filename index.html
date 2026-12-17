@@ -16,11 +16,21 @@
 </head>
 <body>
 
+  <div class="desk-surface-backdrop" aria-hidden="true"></div>
+  <div class="desk-lamp-glow" aria-hidden="true"></div>
   <canvas id="petals-canvas" aria-hidden="true"></canvas>
 
   <div class="app-wrapper">
     <main class="book-stage" id="book-stage">
-      <div id="flipbook"></div>
+      <div class="book-physical-chassis is-cover-front" id="book-chassis">
+        <div class="book-desk-shadow" aria-hidden="true"></div>
+        <div class="book-page-stack is-left" id="stack-left" aria-hidden="true"></div>
+        <div id="flipbook"></div>
+        <div class="book-page-stack is-right" id="stack-right" aria-hidden="true"></div>
+        <div class="book-silk-ribbon" id="silk-ribbon" aria-hidden="true">
+          <span class="silk-ribbon-sheen"></span>
+        </div>
+      </div>
     </main>
 
     <footer class="bottom-control-bar" aria-label="Controles de lectura">

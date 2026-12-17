@@ -1,10 +1,11 @@
 /**
  * ManuscriptExplorer.js
- * Mesa de luz museográfica interactiva para explorar las cartas pasadas en su versión original:
- * - Modo Códice (Nodos interactivos con zoom cinematográfico a cada secreto oculto)
- * - Sub-inspector atómico exclusivo para la Cadena Molecular (4 enlaces químicos decodificables)
- * - Modo Lupa Óptica 2.6x (lente de aumento en tiempo real sobre el pergamino original)
- * - Modo Facsímil Limpio (lectura íntegra sin marcadores)
+ * Mesa de luz museográfica interactiva (estándar IIIF / Google Arts & Culture):
+ * - Cero números opacos tapando el arte: anillos de enfoque huecos (centro 100% transparente)
+ *   con etiquetas externas desplazadas solo al enfocar.
+ * - Toggle instantáneo "Ocultar / Mostrar guías" (botón o tecla H).
+ * - Modo Lupa Óptica 2.6× Reveladora: detecta secretos por proximidad sobre el pergamino limpio.
+ * - Sub-inspector atómico de la Cadena Molecular con líneas guía desplazadas arriba/abajo.
  */
 
 export class ManuscriptExplorer {
@@ -13,7 +14,9 @@ export class ManuscriptExplorer {
     this.activeLetterIndex = 0;
     this.activeHotspotId = null;
     this.activeBondIndex = 0;
+    this.detectedLoupeHotspotId = null;
     this.mode = 'secrets'; // 'secrets' | 'loupe' | 'clean'
+    this.guidesVisible = true;
     this.isZoomed = false;
 
     if (this.letters.length > 0) {
@@ -49,6 +52,10 @@ export class ManuscriptExplorer {
           </div>
 
           <div class="codex-topbar-actions">
+            <button type="button" class="codex-guides-toggle-btn is-active" id="codex-toggle-guides" title="Mostrar u ocultar anillos guía (tecla H)">
+              <span class="guides-dot" aria-hidden="true"></span>
+              <span id="codex-guides-label">Ocultar guías</span>
+            </button>
             <button type="button" class="codex-reset-zoom-btn" id="codex-reset-zoom" hidden>
               Vista completa
             </button>
@@ -57,7 +64,7 @@ export class ManuscriptExplorer {
         </header>
 
         <div class="codex-workspace">
-          <!-- Lienzo del manuscrito original con zoom focal y marcadores -->
+          <!-- Lienzo del manuscrito original con zoom focal y anillos huecos no intrusivos -->
           <div class="codex-stage-viewport" id="codex-viewport">
             <div class="codex-canvas-wrap" id="codex-canvas-wrap">
               <img class="codex-manuscript-img" id="codex-img" src="" alt="Manuscrito original" draggable="false" />
@@ -65,8 +72,10 @@ export class ManuscriptExplorer {
               <div class="codex-bonds-layer" id="codex-bonds-layer" hidden></div>
             </div>
 
-            <!-- Lente de aumento óptico 2.6x -->
-            <div class="codex-optical-loupe" id="codex-loupe" hidden></div>
+            <!-- Lente de aumento óptico 2.6x revelador -->
+            <div class="codex-optical-loupe" id="codex-loupe" hidden>
+              <span class="loupe-secret-pill" id="loupe-secret-pill" hidden></span>
+            </div>
           </div>
 
           <!-- Panel lateral de decodificación científica y simbólica -->
@@ -87,9 +96,12 @@ export class ManuscriptExplorer {
     this.hotspotsLayer = this.overlay.querySelector('#codex-hotspots-layer');
     this.bondsLayer = this.overlay.querySelector('#codex-bonds-layer');
     this.loupeEl = this.overlay.querySelector('#codex-loupe');
+    this.loupePillEl = this.overlay.querySelector('#loupe-secret-pill');
     this.decoderPanel = this.overlay.querySelector('#codex-decoder-panel');
     this.decoderContent = this.overlay.querySelector('#decoder-content');
     this.resetZoomBtn = this.overlay.querySelector('#codex-reset-zoom');
+    this.toggleGuidesBtn = this.overlay.querySelector('#codex-toggle-guides');
+    this.toggleGuidesLabel = this.overlay.querySelector('#codex-guides-label');
 
     this.bindEvents();
   }
@@ -105,6 +117,8 @@ export class ManuscriptExplorer {
       if (e.key === 'Escape') {
         if (this.isZoomed) this.resetZoom();
         else this.close();
+      } else if ((e.key === 'h' || e.key === 'H') && this.mode === 'secrets') {
+        this.toggleGuides();
       }
     });
 
@@ -114,17 +128,24 @@ export class ManuscriptExplorer {
       });
     });
 
+    this.toggleGuidesBtn.addEventListener('click', () => this.toggleGuides());
     this.resetZoomBtn.addEventListener('click', () => this.resetZoom());
 
     // Clic en el fondo del pergamino cuando está con zoom restaura la vista general
     this.canvasWrapEl.addEventListener('click', (e) => {
+      if (this.mode === 'loupe' && this.detectedLoupeHotspotId) {
+        const detectedId = this.detectedLoupeHotspotId;
+        this.setMode('secrets', false);
+        this.selectHotspot(detectedId, true);
+        return;
+      }
       if (this.mode !== 'secrets') return;
       if (e.target === this.imgEl && this.isZoomed) {
         this.resetZoom();
       }
     });
 
-    // Movimiento de Lupa Óptica (Mouse + Touch)
+    // Movimiento de Lupa Óptica Reveladora (Mouse + Touch)
     const moveLoupe = (clientX, clientY) => {
       if (this.mode !== 'loupe') return;
       const rect = this.imgEl.getBoundingClientRect();
@@ -140,7 +161,7 @@ export class ManuscriptExplorer {
 
       this.loupeEl.hidden = false;
       const vpRect = this.viewportEl.getBoundingClientRect();
-      const loupeSize = 210;
+      const loupeSize = 216;
       const zoom = 2.6;
 
       this.loupeEl.style.left = `${clientX - vpRect.left - loupeSize / 2}px`;
@@ -151,11 +172,45 @@ export class ManuscriptExplorer {
       const bgX = -(relX * zoom - loupeSize / 2);
       const bgY = -(relY * zoom - loupeSize / 2);
       this.loupeEl.style.backgroundPosition = `${bgX}px ${bgY}px`;
+
+      // Detección mágica de proximidad sobre secretos del pergamino limpio
+      const pctX = (relX / rect.width) * 100;
+      const pctY = (relY / rect.height) * 100;
+      let nearest = null;
+      let nearestDist = 9.5; // radio en % del pergamino
+
+      for (const hs of (this.currentLetter?.hotspots || [])) {
+        const dx = pctX - hs.x;
+        const dy = pctY - hs.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < nearestDist) {
+          nearestDist = dist;
+          nearest = hs;
+        }
+      }
+
+      const nextDetectedId = nearest ? nearest.id : null;
+      this.loupeEl.classList.toggle('is-detecting-secret', Boolean(nearest));
+      if (nearest) {
+        this.loupePillEl.textContent = `✦ ${nearest.shortLabel}`;
+        this.loupePillEl.hidden = false;
+      } else {
+        this.loupePillEl.hidden = true;
+      }
+
+      if (nextDetectedId !== this.detectedLoupeHotspotId) {
+        this.detectedLoupeHotspotId = nextDetectedId;
+        this.updateLoupeSidebarDetection(nearest);
+      }
     };
 
     this.viewportEl.addEventListener('pointermove', (e) => moveLoupe(e.clientX, e.clientY));
     this.viewportEl.addEventListener('pointerleave', () => {
-      if (this.mode === 'loupe') this.loupeEl.hidden = true;
+      if (this.mode === 'loupe') {
+        this.loupeEl.hidden = true;
+        this.loupeEl.classList.remove('is-detecting-secret');
+        this.loupePillEl.hidden = true;
+      }
     });
     this.viewportEl.addEventListener('touchmove', (e) => {
       if (this.mode === 'loupe' && e.touches && e.touches[0]) {
@@ -163,6 +218,13 @@ export class ManuscriptExplorer {
         moveLoupe(e.touches[0].clientX, e.touches[0].clientY);
       }
     }, { passive: false });
+  }
+
+  toggleGuides(forceState = null) {
+    this.guidesVisible = forceState !== null ? Boolean(forceState) : !this.guidesVisible;
+    this.hotspotsLayer.classList.toggle('is-guides-hidden', !this.guidesVisible);
+    this.toggleGuidesBtn.classList.toggle('is-active', this.guidesVisible);
+    this.toggleGuidesLabel.textContent = this.guidesVisible ? 'Ocultar guías' : 'Mostrar guías';
   }
 
   open(letterIndex = 0, initialHotspotId = null, initialMode = 'secrets') {
@@ -173,8 +235,10 @@ export class ManuscriptExplorer {
     this.kickerEl.textContent = letter.kicker;
     this.titleEl.textContent = letter.title;
     this.imgEl.src = letter.image;
+    this.detectedLoupeHotspotId = null;
 
     this.renderHotspots(letter);
+    this.toggleGuides(true);
     this.setMode(initialMode, false);
 
     this.overlay.classList.add('active');
@@ -201,6 +265,7 @@ export class ManuscriptExplorer {
 
     this.overlay.setAttribute('data-explorer-mode', mode);
     this.hotspotsLayer.hidden = (mode !== 'secrets');
+    this.toggleGuidesBtn.hidden = (mode !== 'secrets');
 
     if (mode !== 'secrets') {
       this.bondsLayer.hidden = true;
@@ -212,6 +277,9 @@ export class ManuscriptExplorer {
 
     if (mode !== 'loupe') {
       this.loupeEl.hidden = true;
+      this.loupeEl.classList.remove('is-detecting-secret');
+      this.loupePillEl.hidden = true;
+      this.detectedLoupeHotspotId = null;
     }
 
     this.decoderPanel.hidden = (mode === 'clean');
@@ -219,20 +287,26 @@ export class ManuscriptExplorer {
   }
 
   renderHotspots(letter) {
+    // Anillos huecos (centro 100% transparente) con etiqueta externa solo al hover/selección
     this.hotspotsLayer.innerHTML = letter.hotspots.map((hs, idx) => `
       <button
         type="button"
-        class="codex-hotspot-pin ${hs.isMolecular ? 'is-molecular-pin' : ''}"
+        class="codex-hotspot-halo ${hs.isMolecular ? 'is-molecular-pin' : ''}"
         data-hs-id="${hs.id}"
         style="left: ${hs.x}%; top: ${hs.y}%;"
         title="${hs.title}"
+        aria-label="${idx + 1}. ${hs.title}"
       >
-        <span class="pin-pulse"></span>
-        <span class="pin-core">${idx + 1}</span>
+        <span class="halo-outer-pulse" aria-hidden="true"></span>
+        <span class="halo-reticle" aria-hidden="true"></span>
+        <span class="halo-callout-pill">
+          <span class="halo-callout-num">0${idx + 1}</span>
+          <span class="halo-callout-text">${hs.shortLabel}</span>
+        </span>
       </button>
     `).join('');
 
-    this.hotspotsLayer.querySelectorAll('.codex-hotspot-pin').forEach((pin) => {
+    this.hotspotsLayer.querySelectorAll('.codex-hotspot-halo').forEach((pin) => {
       pin.addEventListener('click', (e) => {
         e.stopPropagation();
         const id = pin.getAttribute('data-hs-id');
@@ -249,18 +323,23 @@ export class ManuscriptExplorer {
     }
 
     this.bondsLayer.hidden = false;
-    this.bondsLayer.innerHTML = hs.bonds.map((b, idx) => `
+    // Etiquetas desplazadas fuera del recuadro químico (arriba las superiores, abajo las inferiores) con línea guía larga
+    this.bondsLayer.innerHTML = hs.bonds.map((b, idx) => {
+      const placeAbove = b.y < 70;
+      return `
       <button
         type="button"
-        class="molecular-bond-node ${idx === this.activeBondIndex ? 'is-selected' : ''}"
+        class="molecular-bond-node ${idx === this.activeBondIndex ? 'is-selected' : ''} ${placeAbove ? 'is-label-above' : 'is-label-below'}"
         data-bond-idx="${idx}"
         style="left: ${b.x}%; top: ${b.y}%;"
         title="${b.group}"
       >
-        <span class="bond-ring"></span>
+        <span class="bond-ring" aria-hidden="true"></span>
+        <span class="bond-leader-line" aria-hidden="true"></span>
         <span class="bond-formula-tag">${b.formula}</span>
       </button>
-    `).join('');
+    `;
+    }).join('');
 
     this.bondsLayer.querySelectorAll('.molecular-bond-node').forEach((node) => {
       node.addEventListener('click', (e) => {
@@ -281,7 +360,7 @@ export class ManuscriptExplorer {
     this.activeHotspotId = id;
     this.activeBondIndex = 0;
 
-    this.hotspotsLayer.querySelectorAll('.codex-hotspot-pin').forEach((pin) => {
+    this.hotspotsLayer.querySelectorAll('.codex-hotspot-halo').forEach((pin) => {
       pin.classList.toggle('is-selected', pin.getAttribute('data-hs-id') === id);
     });
 
@@ -298,7 +377,6 @@ export class ManuscriptExplorer {
   zoomToPoint(xPct, yPct, scale = 2.15) {
     this.isZoomed = true;
     this.resetZoomBtn.hidden = false;
-    // Calcular traslación suave manteniendo el punto dentro de márgenes seguros
     const clampedX = Math.max(16, Math.min(84, xPct));
     const clampedY = Math.max(18, Math.min(82, yPct));
     const tx = (50 - clampedX) * (scale - 1);
@@ -316,6 +394,35 @@ export class ManuscriptExplorer {
     this.canvasWrapEl.classList.remove('is-zoomed');
   }
 
+  updateLoupeSidebarDetection(hs) {
+    const box = this.decoderContent.querySelector('#loupe-detected-card');
+    if (!box) return;
+    if (!hs) {
+      box.classList.remove('is-found');
+      box.innerHTML = `
+        <span class="decoder-sub-kicker">RADAR DE SECRETOS</span>
+        <p class="loupe-radar-hint">Desliza la lupa sobre los símbolos, fórmulas o dibujos del pergamino limpio; cuando pases por un detalle oculto, el lente brillará en oro.</p>
+      `;
+      return;
+    }
+    box.classList.add('is-found');
+    box.innerHTML = `
+      <span class="decoder-badge">✦ DETALLE DETECTADO BAJO LA LUPA</span>
+      <strong class="loupe-found-title">${hs.title}</strong>
+      <p class="loupe-found-desc">${hs.hiddenQuote ? `«${hs.hiddenQuote}»` : hs.description}</p>
+      <button type="button" class="decoder-focus-btn" id="btn-loupe-open-secret">
+        Abrir ficha completa y acercar →
+      </button>
+    `;
+    const btn = box.querySelector('#btn-loupe-open-secret');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        this.setMode('secrets', false);
+        this.selectHotspot(hs.id, true);
+      });
+    }
+  }
+
   renderDecoderSidebar() {
     const letter = this.currentLetter;
     if (!letter) return;
@@ -325,7 +432,11 @@ export class ManuscriptExplorer {
         <div class="decoder-intro-card">
           <span class="decoder-badge">MODO INSPECCIÓN ÓPTICA</span>
           <h4>Lente de Aumento 2.6×</h4>
-          <p>Desliza el cursor (o tu dedo en pantalla táctil) sobre cualquier rincón del pergamino original para examinar a detalle la caligrafía, los átomos de la cadena molecular, los matraces destilando y los grabados históricos.</p>
+          <p>El pergamino se muestra 100% libre de marcas. Desliza la lupa sobre la caligrafía, los átomos de la cadena molecular y los grabados; al pasar sobre un secreto, el aro brillará para revelarlo.</p>
+        </div>
+        <div class="loupe-detected-card" id="loupe-detected-card">
+          <span class="decoder-sub-kicker">RADAR DE SECRETOS</span>
+          <p class="loupe-radar-hint">Desliza la lupa sobre los símbolos, fórmulas o dibujos del pergamino limpio; cuando pases por un detalle oculto, el lente brillará en oro.</p>
         </div>
         <div class="decoder-transcript-box">
           <span class="decoder-badge">TRANSCRIPCIÓN ÍNTEGRA DEL ORIGINAL</span>

@@ -16,7 +16,15 @@ import { ChaptersModal } from './components/ChaptersModal.js';
 import { ManuscriptExplorer } from './components/ManuscriptExplorer.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-  new CosmicAlchemyEffect('petals-canvas');
+  // Inyectar rutas absolutas seguras (compatibles con Vite dev y GitHub Pages /mari/) para texturas físicas
+  const resolveAssetUrl = (relPath) => new URL(relPath, window.location.href).href;
+  const rootStyle = document.documentElement.style;
+  rootStyle.setProperty('--tex-desk', `url("${resolveAssetUrl('images/ambient_desk_mari.webp')}")`);
+  rootStyle.setProperty('--tex-paper', `url("${resolveAssetUrl('images/paper_cotton_tile.webp')}")`);
+  rootStyle.setProperty('--cover-front', `url("${resolveAssetUrl('images/cover_mari_front.webp')}")`);
+  rootStyle.setProperty('--cover-back', `url("${resolveAssetUrl('images/cover_mari_back.webp')}")`);
+
+  const alchemyEffect = new CosmicAlchemyEffect('petals-canvas');
 
   const audioController = new AudioController(bookMetadata.songDetails);
   const lightbox = new Lightbox();
@@ -26,17 +34,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const bookEl = document.getElementById('flipbook');
   const bookStageEl = document.getElementById('book-stage');
+  const bookChassisEl = document.getElementById('book-chassis');
+  const deskShadowEl = bookChassisEl?.querySelector('.book-desk-shadow');
+  const stackLeftEl = document.getElementById('stack-left');
+  const stackRightEl = document.getElementById('stack-right');
+  const silkRibbonEl = document.getElementById('silk-ribbon');
   const isMobileViewport = () => window.innerWidth <= 860;
   const mobileInit = isMobileViewport();
+
+  const updateChassisBounds = () => {
+    if (!bookChassisEl) return;
+    if (isMobileViewport()) {
+      bookChassisEl.style.maxWidth = '';
+      bookChassisEl.style.maxHeight = '';
+      return;
+    }
+    // Garantiza que el libro abierto + cinta de seda + barra inferior siempre quepan con 0 recorte
+    const availH = Math.max(460, window.innerHeight - 110);
+    const availW = Math.max(680, window.innerWidth - 64);
+    const spreadRatio = 920 / 640; // 1.4375
+    const fitW = Math.min(availW, availH * spreadRatio, 1080);
+    bookChassisEl.style.maxWidth = `${Math.floor(fitW)}px`;
+    bookChassisEl.style.maxHeight = `${Math.floor(availH)}px`;
+    if (bookEl) {
+      bookEl.style.maxHeight = `${Math.floor(availH)}px`;
+    }
+  };
+
+  updateChassisBounds();
 
   const pageFlip = new PageFlip(bookEl, {
     width: mobileInit ? 355 : 460,
     height: mobileInit ? 525 : 640,
     size: 'stretch',
-    minWidth: mobileInit ? 290 : 340,
+    minWidth: mobileInit ? 290 : 310,
     maxWidth: mobileInit ? 460 : 540,
-    minHeight: mobileInit ? 430 : 480,
-    maxHeight: mobileInit ? Math.min(680, window.innerHeight - 84) : Math.min(730, window.innerHeight - 92),
+    minHeight: mobileInit ? 430 : 430,
+    maxHeight: mobileInit ? Math.min(680, window.innerHeight - 84) : Math.min(730, window.innerHeight - 110),
     maxShadowOpacity: 0.42,
     showCover: true,
     mobileScrollSupport: false,
@@ -45,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
     drawShadow: true,
     flippingTime: mobileInit ? 620 : 820,
     useMouseEvents: false,
-    disableFlipByClick: true
+    disableFlipByClick: false
   });
 
   pageFlip.loadFromHTML(document.querySelectorAll('#flipbook .page'));
@@ -100,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
     pageFlip.flip(targetIndex);
   };
 
-  const INTERACTIVE_SELECTOR = 'button, a, [data-full-img], [data-open-codex], [data-inline-hs], .chapter-item-btn, #vinyl-progress-bar';
+  const INTERACTIVE_SELECTOR = 'button, a, [data-full-img], [data-open-codex], [data-inline-hs], #btn-toggle-inline-hints, .chapter-item-btn, #vinyl-progress-bar';
 
   let touchStartX = 0;
   let touchStartY = 0;
@@ -164,7 +198,25 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    // Pin en miniatura de la página 17: actualiza la tarjeta en vivo sin salir de la página
+    // Botón discreto en Página 17 para mostrar/ocultar anillos guía huecos
+    const toggleHintsBtn = e.target.closest('#btn-toggle-inline-hints');
+    if (toggleHintsBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const isNowVisible = toggleHintsBtn.getAttribute('aria-pressed') !== 'true';
+      document.querySelectorAll('#btn-toggle-inline-hints').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(isNowVisible));
+        btn.classList.toggle('is-active', isNowVisible);
+        const label = btn.querySelector('.hints-text');
+        if (label) label.textContent = isNowVisible ? 'Ocultar guías' : 'Mostrar guías';
+      });
+      document.querySelectorAll('#codex-inline-pins-layer').forEach((layer) => {
+        layer.classList.toggle('is-hints-visible', isNowVisible);
+      });
+      return;
+    }
+
+    // Anillo hueco en Página 17: actualiza la tarjeta en vivo y enfoca el detalle sin tapar el arte
     const inlinePin = e.target.closest('[data-inline-hs]');
     if (inlinePin) {
       e.preventDefault();
@@ -174,7 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const letter = pastLetters[letterIdx];
       const hs = letter?.hotspots.find((h) => h.id === hsId);
       if (hs) {
-        document.querySelectorAll('.inline-codex-pin').forEach((p) => {
+        document.querySelectorAll('.inline-codex-halo').forEach((p) => {
           p.classList.toggle('is-selected', p.getAttribute('data-inline-hs') === hsId);
         });
         document.querySelectorAll('#isp-tag').forEach((el) => { el.textContent = hs.tag; });
@@ -244,8 +296,81 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (clickX < rect.width * 0.38) safeFlipPrev();
   });
 
+  const syncPhysicalChassis = (pageIndex) => {
+    if (!bookChassisEl || !bookEl) return;
+    const isCoverFront = pageIndex === 0;
+    const isCoverBack = pageIndex >= totalPages - 1;
+    const isOpen = !isCoverFront && !isCoverBack;
+    const landscape = pageFlip.getOrientation() === 'landscape';
+
+    // Coordenadas exactas del bloque de libro dentro de .book-physical-chassis (sin depender de inline-flex)
+    const bx = bookEl.offsetLeft;
+    const by = bookEl.offsetTop;
+    const bw = bookEl.offsetWidth;
+    const bh = bookEl.offsetHeight;
+    if (!bw || !bh) return;
+
+    // Centrar cinematográficamente la cubierta cerrada bajo la lámpara en escritorio
+    let shiftX = 0;
+    if (landscape) {
+      if (isCoverFront) shiftX = -(bw * 0.25);
+      else if (isCoverBack) shiftX = bw * 0.25;
+    }
+    bookChassisEl.style.setProperty('--cover-shift-x', `${shiftX.toFixed(1)}px`);
+
+    const progress = Math.max(0, Math.min(1, pageIndex / Math.max(1, totalPages - 1)));
+    const minStack = 3;
+    const maxStack = 13;
+    const leftW = isCoverBack ? 10 : (minStack + progress * (maxStack - minStack));
+    const rightW = isCoverFront ? 10 : (minStack + (1 - progress) * (maxStack - minStack));
+    bookChassisEl.style.setProperty('--stack-left-w', `${leftW.toFixed(1)}px`);
+    bookChassisEl.style.setProperty('--stack-right-w', `${rightW.toFixed(1)}px`);
+
+    const stackTop = by + 5;
+    const stackHeight = Math.max(0, bh - 10);
+
+    if (stackLeftEl) {
+      const leftAnchor = (landscape && isCoverFront) ? (bx + bw * 0.5) : bx;
+      stackLeftEl.style.top = `${stackTop}px`;
+      stackLeftEl.style.height = `${stackHeight}px`;
+      stackLeftEl.style.left = `${(leftAnchor - leftW).toFixed(1)}px`;
+    }
+
+    if (stackRightEl) {
+      const rightAnchor = (landscape && isCoverBack) ? (bx + bw * 0.5) : (bx + bw);
+      stackRightEl.style.top = `${stackTop}px`;
+      stackRightEl.style.height = `${stackHeight}px`;
+      stackRightEl.style.left = `${rightAnchor.toFixed(1)}px`;
+    }
+
+    if (deskShadowEl) {
+      let shLeft = bx - leftW - 2;
+      let shWidth = bw + leftW + rightW + 4;
+      if (landscape && isCoverFront) {
+        shLeft = bx + bw * 0.5 - 2;
+        shWidth = bw * 0.5 + rightW + 6;
+      } else if (landscape && isCoverBack) {
+        shLeft = bx - leftW - 4;
+        shWidth = bw * 0.5 + leftW + 6;
+      }
+      deskShadowEl.style.left = `${shLeft.toFixed(1)}px`;
+      deskShadowEl.style.top = `${(by + 10).toFixed(1)}px`;
+      deskShadowEl.style.width = `${shWidth.toFixed(1)}px`;
+      deskShadowEl.style.height = `${(bh - 4).toFixed(1)}px`;
+    }
+
+    if (silkRibbonEl) {
+      silkRibbonEl.style.left = `${(bx + bw * 0.5).toFixed(1)}px`;
+      silkRibbonEl.style.top = `${(by + bh - 4).toFixed(1)}px`;
+    }
+  };
+
   window.addEventListener('resize', () => {
-    if (pageFlip) pageFlip.update();
+    updateChassisBounds();
+    if (pageFlip) {
+      pageFlip.update();
+      requestAnimationFrame(() => syncPhysicalChassis(pageFlip.getCurrentPageIndex()));
+    }
   });
 
   const chaptersModal = new ChaptersModal((targetPage) => safeFlipTo(targetPage));
@@ -271,12 +396,62 @@ document.addEventListener('DOMContentLoaded', () => {
     return `Pág. ${String(pageIndex).padStart(2, '0')} de ${totalPages - 2}`;
   };
 
+  let lastPageIndex = 0;
+
+  // Interacción Spotlight cruzada Página 18 ↔ Página 17 (hover en lista ilumina anillo hueco sin tapar el arte)
+  const applyInlineSpotlight = (hsId, letterIdx = 0) => {
+    const viewports = document.querySelectorAll('#codex-miniature-viewport');
+    const halos = document.querySelectorAll('.inline-codex-halo');
+    if (!hsId) {
+      viewports.forEach((v) => v.classList.remove('is-spotlight-active'));
+      halos.forEach((h) => h.classList.remove('is-spotlight-focus'));
+      return;
+    }
+    viewports.forEach((v) => v.classList.add('is-spotlight-active'));
+    halos.forEach((h) => {
+      h.classList.toggle('is-spotlight-focus', h.getAttribute('data-inline-hs') === hsId);
+    });
+    const letter = pastLetters[letterIdx];
+    const hs = letter?.hotspots.find((h) => h.id === hsId);
+    if (hs) {
+      document.querySelectorAll('#isp-tag').forEach((el) => { el.textContent = hs.tag; });
+      document.querySelectorAll('#isp-title').forEach((el) => { el.textContent = hs.title; });
+      document.querySelectorAll('#isp-desc').forEach((el) => { el.textContent = hs.hiddenQuote || hs.description; });
+      document.querySelectorAll('#isp-zoom-btn').forEach((el) => { el.setAttribute('data-codex-hs', hs.id); });
+    }
+  };
+
+  bookEl.addEventListener('pointerover', (e) => {
+    const card = e.target.closest('[data-spotlight-hs]');
+    if (!card) return;
+    const hsId = card.getAttribute('data-spotlight-hs');
+    const letterIdx = parseInt(card.getAttribute('data-letter-idx'), 10) || 0;
+    applyInlineSpotlight(hsId, letterIdx);
+  });
+
+  bookEl.addEventListener('pointerout', (e) => {
+    const card = e.target.closest('[data-spotlight-hs]');
+    if (!card) return;
+    if (e.relatedTarget && card.contains(e.relatedTarget)) return;
+    applyInlineSpotlight(null);
+  });
+
   const updateNav = (pageIndex) => {
-    const isOpen = pageIndex > 0 && pageIndex < totalPages - 1;
+    const isCoverFront = pageIndex === 0;
+    const isCoverBack = pageIndex >= totalPages - 1;
+    const isOpen = !isCoverFront && !isCoverBack;
+
     if (bookStageEl) bookStageEl.classList.toggle('is-open', isOpen);
+    if (bookChassisEl) {
+      bookChassisEl.classList.toggle('is-cover-front', isCoverFront);
+      bookChassisEl.classList.toggle('is-open', isOpen);
+      bookChassisEl.classList.toggle('is-cover-back', isCoverBack);
+      requestAnimationFrame(() => syncPhysicalChassis(pageIndex));
+    }
+
     if (pageIndicator) pageIndicator.textContent = formatSpreadLabel(pageIndex);
-    if (prevBtn) prevBtn.disabled = pageIndex === 0;
-    if (nextBtn) nextBtn.disabled = pageIndex >= totalPages - 1;
+    if (prevBtn) prevBtn.disabled = isCoverFront;
+    if (nextBtn) nextBtn.disabled = isCoverBack;
 
     if (pageIndex === 15 || pageIndex === 16) {
       audioController.triggerSongFadeIn();
@@ -287,10 +462,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
   pageFlip.on('flip', (e) => {
     const pageIndex = e.data;
+    const direction = pageIndex >= lastPageIndex ? 1 : -1;
+    lastPageIndex = pageIndex;
     isFlipping = false;
     flipLockUntil = Date.now() + 140;
     audioController.playFlipSound();
     updateNav(pageIndex);
+
+    // Brisa mágica de polvo dorado desde el lomo/borde al pasar página
+    const rect = bookEl.getBoundingClientRect();
+    alchemyEffect.emitPageTurnSparkles(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, direction);
+
+    // Balanceo pendular suave de la cinta marcapáginas de seda
+    if (silkRibbonEl) {
+      silkRibbonEl.classList.remove('is-swaying-next', 'is-swaying-prev');
+      void silkRibbonEl.offsetWidth;
+      silkRibbonEl.classList.add(direction >= 0 ? 'is-swaying-next' : 'is-swaying-prev');
+    }
+
+    // Revelación orgánica sutil de las ilustraciones y fotos de la página activa
+    bookEl.classList.remove('is-spread-revealing');
+    void bookEl.offsetWidth;
+    bookEl.classList.add('is-spread-revealing');
   });
 
   audioController.onStateChange(({ isPlaying }) => {
