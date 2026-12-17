@@ -21,6 +21,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const rootStyle = document.documentElement.style;
   rootStyle.setProperty('--tex-desk', `url("${resolveAssetUrl('images/ambient_desk_mari.webp')}")`);
   rootStyle.setProperty('--tex-paper', `url("${resolveAssetUrl('images/paper_cotton_tile.webp')}")`);
+  rootStyle.setProperty('--parchment-a-verso', `url("${resolveAssetUrl('images/parchment_a_verso.webp')}")`);
+  rootStyle.setProperty('--parchment-a-recto', `url("${resolveAssetUrl('images/parchment_a_recto.webp')}")`);
+  rootStyle.setProperty('--parchment-b-verso', `url("${resolveAssetUrl('images/parchment_b_verso.webp')}")`);
+  rootStyle.setProperty('--parchment-b-recto', `url("${resolveAssetUrl('images/parchment_b_recto.webp')}")`);
   rootStyle.setProperty('--cover-front', `url("${resolveAssetUrl('images/cover_mari_front.webp')}")`);
   rootStyle.setProperty('--cover-back', `url("${resolveAssetUrl('images/cover_mari_back.webp')}")`);
 

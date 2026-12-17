@@ -90,7 +90,9 @@ export class BookRenderer {
     const page = document.createElement('div');
     const sideClass = data.side === 'verso' ? 'page-verso' : 'page-recto';
     const kaguyaClass = `kaguya-theme-${data.kaguyaTheme || 'dawn'}`;
-    page.className = `page page-cotton ${sideClass} ${kaguyaClass} page-num-${data.pageNumber} tpl-${data.type}`;
+    const parchmentClass = `parchment-${data.parchmentVariant || 'a'}`;
+    const layoutClass = `layout-${data.spreadLayout || 'opening_arch'}`;
+    page.className = `page page-cotton page-parchment ${sideClass} ${parchmentClass} ${kaguyaClass} ${layoutClass} page-num-${data.pageNumber} tpl-${data.type}`;
     page.setAttribute('data-page-num', data.pageNumber);
     if (data.hasMusicTrigger) {
       page.setAttribute('data-music-trigger', 'true');
@@ -145,10 +147,12 @@ export class BookRenderer {
     }
 
     const folioStr = String(data.pageNumber).padStart(2, '0');
+    const kaguyaDecorHtml = this.renderKaguyaDecor(data);
 
     page.innerHTML = `
       <div class="cotton-paper-grain" aria-hidden="true"></div>
       <div class="kaguya-suisaiga-wash" aria-hidden="true"></div>
+      <div class="kaguya-art-stage" aria-hidden="true">${kaguyaDecorHtml}</div>
       <div class="spine-gutter-shadow" aria-hidden="true"></div>
       <div class="editorial-sheet">
         ${bodyHtml}
@@ -159,6 +163,205 @@ export class BookRenderer {
     `;
 
     return page;
+  }
+
+  renderKaguyaDecor(data) {
+    const layout = data.spreadLayout || 'opening_arch';
+    const isVerso = data.side === 'verso';
+    const fid = `wcBlur_${data.pageNumber}`;
+    const blurDefs = `<defs><filter id="${fid}" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="16"/></filter></defs>`;
+
+    switch (layout) {
+      case 'opening_arch':
+        return isVerso
+          ? `<svg class="kaguya-scene-svg" viewBox="0 0 460 640" fill="none">${blurDefs}
+              <g filter="url(#${fid})">
+                <ellipse cx="95" cy="90" rx="125" ry="82" fill="#e5a795" fill-opacity="0.28"/>
+                <ellipse cx="385" cy="545" rx="105" ry="78" fill="#e2be7d" fill-opacity="0.24"/>
+              </g>
+              <path d="M-8 148 Q58 102, 132 76 Q178 60, 224 44" stroke="#533d2e" stroke-width="1.6" stroke-linecap="round" opacity="0.44"/>
+              <path d="M62 106 Q78 66, 108 38 M124 78 Q154 96, 186 92" stroke="#533d2e" stroke-width="1.05" stroke-linecap="round" opacity="0.34"/>
+              <path d="M104 42 C96 28, 114 20, 120 36 C132 28, 138 46, 120 48 C118 58, 102 52, 104 42 Z" fill="#df9b94" fill-opacity="0.42"/>
+              <path d="M182 90 C176 80, 192 74, 194 86 C204 82, 206 96, 194 96 Z" fill="#df9b94" fill-opacity="0.36"/>
+              <path d="M352 544 C344 536, 358 528, 362 540 M392 508 C386 502, 396 495, 400 505" stroke="#8d5646" stroke-width="1" stroke-linecap="round" opacity="0.34"/>
+            </svg>`
+          : `<svg class="kaguya-scene-svg" viewBox="0 0 460 640" fill="none">${blurDefs}
+              <g filter="url(#${fid})">
+                <ellipse cx="385" cy="96" rx="120" ry="80" fill="#dfb388" fill-opacity="0.26"/>
+                <ellipse cx="75" cy="540" rx="105" ry="82" fill="#a8b89d" fill-opacity="0.22"/>
+              </g>
+              <path d="M468 122 Q396 92, 326 62 Q284 44, 248 28" stroke="#533d2e" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+              <path d="M362 78 Q336 106, 304 102 M310 56 Q296 26, 266 18" stroke="#533d2e" stroke-width="1" stroke-linecap="round" opacity="0.32"/>
+              <path d="M296 100 C286 92, 298 80, 308 92 C318 88, 320 102, 306 104 Z" fill="#e2a59a" fill-opacity="0.38"/>
+              <path d="M36 588 Q106 566, 178 584" stroke="#6f4e37" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.32"/>
+            </svg>`;
+
+      case 'courtyard_asymmetric':
+        return isVerso
+          ? `<svg class="kaguya-scene-svg" viewBox="0 0 460 640" fill="none">${blurDefs}
+              <g filter="url(#${fid})">
+                <ellipse cx="76" cy="92" rx="125" ry="85" fill="#9fb28f" fill-opacity="0.32"/>
+                <ellipse cx="388" cy="548" rx="120" ry="84" fill="#d9a679" fill-opacity="0.28"/>
+              </g>
+              <path d="M-6 96 Q54 78, 118 46 M28 74 Q42 118, 72 138" stroke="#4f4335" stroke-width="1.4" stroke-linecap="round" opacity="0.38"/>
+              <ellipse cx="64" cy="48" rx="13" ry="6" transform="rotate(-24 64 48)" fill="#8fa87e" fill-opacity="0.4"/>
+              <ellipse cx="106" cy="38" rx="11" ry="5" transform="rotate(14 106 38)" fill="#8fa87e" fill-opacity="0.35"/>
+              <ellipse cx="74" cy="134" rx="12" ry="5.5" transform="rotate(28 74 134)" fill="#c98e5b" fill-opacity="0.36"/>
+              <path d="M352 578 Q396 544, 444 516" stroke="#5b4636" stroke-width="1.05" stroke-linecap="round" opacity="0.34"/>
+              <ellipse cx="382" cy="552" rx="10" ry="4.5" transform="rotate(-18 382 552)" fill="#8fa87e" fill-opacity="0.34"/>
+            </svg>`
+          : `<svg class="kaguya-scene-svg" viewBox="0 0 460 640" fill="none">${blurDefs}
+              <g filter="url(#${fid})">
+                <ellipse cx="395" cy="96" rx="120" ry="78" fill="#9fb28f" fill-opacity="0.28"/>
+                <ellipse cx="80" cy="552" rx="120" ry="84" fill="#d9b27c" fill-opacity="0.26"/>
+              </g>
+              <path d="M466 86 Q408 70, 344 96 M402 78 Q386 42, 356 26" stroke="#4f4335" stroke-width="1.35" stroke-linecap="round" opacity="0.38"/>
+              <ellipse cx="352" cy="92" rx="11" ry="5" transform="rotate(16 352 92)" fill="#8fa87e" fill-opacity="0.38"/>
+              <ellipse cx="358" cy="28" rx="10" ry="4.5" transform="rotate(-28 358 28)" fill="#8fa87e" fill-opacity="0.34"/>
+              <path d="M412 248 Q426 268, 416 292" stroke="#7c6854" stroke-width="0.85" stroke-dasharray="2.5 3.5" opacity="0.34"/>
+              <ellipse cx="418" cy="296" rx="8" ry="4" transform="rotate(35 418 296)" fill="#c98e5b" fill-opacity="0.36"/>
+            </svg>`;
+
+      case 'recess_stepped':
+        return isVerso
+          ? `<svg class="kaguya-scene-svg" viewBox="0 0 460 640" fill="none">${blurDefs}
+              <g filter="url(#${fid})">
+                <ellipse cx="70" cy="542" rx="128" ry="86" fill="#e0a477" fill-opacity="0.3"/>
+                <ellipse cx="378" cy="112" rx="112" ry="76" fill="#e6c37c" fill-opacity="0.28"/>
+                <circle cx="96" cy="512" r="24" fill="#eec786" fill-opacity="0.35"/>
+                <circle cx="386" cy="110" r="20" fill="#e8aa82" fill-opacity="0.3"/>
+              </g>
+              <path d="M18 574 Q74 532, 134 552 T248 564" stroke="#6c4532" stroke-width="1.15" stroke-linecap="round" opacity="0.32"/>
+              <path d="M360 554 Q404 544, 448 568" stroke="#6c4532" stroke-width="0.95" stroke-dasharray="3 4" opacity="0.28"/>
+            </svg>`
+          : `<svg class="kaguya-scene-svg" viewBox="0 0 460 640" fill="none">${blurDefs}
+              <g filter="url(#${fid})">
+                <ellipse cx="390" cy="108" rx="120" ry="82" fill="#e6c37c" fill-opacity="0.3"/>
+                <ellipse cx="72" cy="548" rx="115" ry="80" fill="#dfa07a" fill-opacity="0.26"/>
+              </g>
+              <path d="M376 112 C370 96, 388 86, 382 70 M394 114 C388 98, 404 90, 400 76" stroke="#7d533d" stroke-width="1.1" stroke-linecap="round" opacity="0.34"/>
+              <path d="M364 118 H406 Q408 144, 385 146 Q362 144, 364 118 Z" stroke="#5b3b2b" stroke-width="1.2" fill="#e5b988" fill-opacity="0.24" opacity="0.46"/>
+              <path d="M406 123 C416 123, 416 137, 405 137" stroke="#5b3b2b" stroke-width="1.15" opacity="0.42"/>
+              <ellipse cx="420" cy="312" rx="7" ry="3.5" transform="rotate(-30 420 312)" fill="#df9b94" fill-opacity="0.36"/>
+              <ellipse cx="408" cy="338" rx="6" ry="3" transform="rotate(22 408 338)" fill="#e2b46e" fill-opacity="0.36"/>
+            </svg>`;
+
+      case 'sky_horizon':
+        return isVerso
+          ? `<svg class="kaguya-scene-svg" viewBox="0 0 460 640" fill="none">${blurDefs}
+              <g filter="url(#${fid})">
+                <ellipse cx="215" cy="96" rx="175" ry="64" fill="#92b4cb" fill-opacity="0.28"/>
+                <ellipse cx="365" cy="560" rx="125" ry="70" fill="#d9c09d" fill-opacity="0.26"/>
+              </g>
+              <path d="M32 104 Q76 82, 118 98 Q154 78, 198 96 Q234 90, 260 106" stroke="#587082" stroke-width="1.05" stroke-linecap="round" opacity="0.32"/>
+              <path d="M342 544 L388 532 L364 558 L360 546 Z" stroke="#4d3d32" stroke-width="1.2" fill="#e9dfd0" fill-opacity="0.58" opacity="0.56"/>
+              <path d="M276 576 Q312 562, 340 548" stroke="#6c5848" stroke-width="0.95" stroke-dasharray="3 3.5" opacity="0.4"/>
+            </svg>`
+          : `<svg class="kaguya-scene-svg" viewBox="0 0 460 640" fill="none">${blurDefs}
+              <g filter="url(#${fid})">
+                <ellipse cx="265" cy="94" rx="165" ry="66" fill="#92b4cb" fill-opacity="0.28"/>
+                <ellipse cx="86" cy="552" rx="120" ry="74" fill="#dec49c" fill-opacity="0.26"/>
+              </g>
+              <path d="M240 100 Q282 80, 326 96 Q364 78, 412 96" stroke="#587082" stroke-width="1.05" stroke-linecap="round" opacity="0.34"/>
+              <path d="M352 496 L402 480 L376 510 L371 497 Z" stroke="#4d3d32" stroke-width="1.2" fill="#efe4d2" fill-opacity="0.6" opacity="0.58"/>
+              <path d="M26 544 Q188 552, 348 500" stroke="#6c5848" stroke-width="0.9" stroke-dasharray="3.5 4" opacity="0.34"/>
+            </svg>`;
+
+      case 'reunion_trail':
+        return isVerso
+          ? `<svg class="kaguya-scene-svg" viewBox="0 0 460 640" fill="none">${blurDefs}
+              <g filter="url(#${fid})">
+                <ellipse cx="78" cy="100" rx="124" ry="76" fill="#dda5a2" fill-opacity="0.3"/>
+                <ellipse cx="386" cy="548" rx="120" ry="78" fill="#c9a57d" fill-opacity="0.28"/>
+              </g>
+              <path d="M-8 120 Q48 92, 108 62" stroke="#5a3f34" stroke-width="1.4" stroke-linecap="round" opacity="0.38"/>
+              <circle cx="84" cy="64" r="7.5" fill="#e2a6a3" fill-opacity="0.36"/>
+              <circle cx="52" cy="86" r="9.5" fill="#e2a6a3" fill-opacity="0.32"/>
+              <circle cx="110" cy="50" r="6" fill="#e2a6a3" fill-opacity="0.34"/>
+            </svg>`
+          : `<svg class="kaguya-scene-svg" viewBox="0 0 460 640" fill="none">${blurDefs}
+              <g filter="url(#${fid})">
+                <ellipse cx="382" cy="102" rx="124" ry="76" fill="#dda5a2" fill-opacity="0.3"/>
+                <ellipse cx="86" cy="548" rx="120" ry="76" fill="#d5b389" fill-opacity="0.26"/>
+              </g>
+              <path d="M468 112 Q408 82, 342 52" stroke="#5a3f34" stroke-width="1.4" stroke-linecap="round" opacity="0.38"/>
+              <circle cx="354" cy="58" r="7.5" fill="#e2a6a3" fill-opacity="0.36"/>
+              <circle cx="384" cy="76" r="9.5" fill="#e2a6a3" fill-opacity="0.32"/>
+              <circle cx="328" cy="48" r="5.5" fill="#e2a6a3" fill-opacity="0.32"/>
+              <path d="M24 584 Q78 548, 128 574" stroke="#6f4e37" stroke-width="0.95" stroke-dasharray="3 3.5" opacity="0.34"/>
+            </svg>`;
+
+      case 'alchemical_codex':
+        return isVerso
+          ? `<svg class="kaguya-scene-svg" viewBox="0 0 460 640" fill="none">${blurDefs}
+              <g filter="url(#${fid})">
+                <ellipse cx="82" cy="96" rx="115" ry="76" fill="#8fa2be" fill-opacity="0.24"/>
+                <ellipse cx="386" cy="548" rx="115" ry="76" fill="#cfa96b" fill-opacity="0.24"/>
+              </g>
+              <circle cx="48" cy="84" r="15" stroke="#6d573d" stroke-width="0.85" stroke-dasharray="2.5 3" opacity="0.34"/>
+              <path d="M48 65 V103 M29 84 H67" stroke="#6d573d" stroke-width="0.65" opacity="0.3"/>
+            </svg>`
+          : `<svg class="kaguya-scene-svg" viewBox="0 0 460 640" fill="none">${blurDefs}
+              <g filter="url(#${fid})">
+                <ellipse cx="386" cy="92" rx="115" ry="72" fill="#cfa96b" fill-opacity="0.24"/>
+                <ellipse cx="76" cy="548" rx="115" ry="74" fill="#8fa2be" fill-opacity="0.22"/>
+              </g>
+              <path d="M398 52 L401 60 L409 63 L401 66 L398 74 L395 66 L387 63 L395 60 Z" fill="#a87c3c" fill-opacity="0.36"/>
+              <circle cx="372" cy="82" r="2.2" fill="#6b543b" opacity="0.34"/>
+              <circle cx="416" cy="90" r="2.2" fill="#6b543b" opacity="0.34"/>
+              <path d="M372 82 L398 63 L416 90" stroke="#6b543b" stroke-width="0.7" opacity="0.28"/>
+            </svg>`;
+
+      case 'autumn_evermore':
+        return isVerso
+          ? `<svg class="kaguya-scene-svg" viewBox="0 0 460 640" fill="none">${blurDefs}
+              <g filter="url(#${fid})">
+                <ellipse cx="74" cy="96" rx="120" ry="80" fill="#cf8456" fill-opacity="0.28"/>
+                <ellipse cx="384" cy="552" rx="120" ry="78" fill="#dfb168" fill-opacity="0.28"/>
+              </g>
+              <path d="M24 548 Q84 522, 148 544" stroke="#6b442e" stroke-width="1" stroke-dasharray="2 3" opacity="0.3"/>
+              <ellipse cx="42" cy="110" rx="10" ry="5.5" transform="rotate(-20 42 110)" fill="#c9794c" fill-opacity="0.36"/>
+              <ellipse cx="70" cy="76" rx="9" ry="4.5" transform="rotate(24 70 76)" fill="#d6a056" fill-opacity="0.34"/>
+            </svg>`
+          : `<svg class="kaguya-scene-svg" viewBox="0 0 460 640" fill="none">${blurDefs}
+              <g filter="url(#${fid})">
+                <ellipse cx="386" cy="98" rx="126" ry="80" fill="#cf8456" fill-opacity="0.28"/>
+                <ellipse cx="76" cy="552" rx="120" ry="80" fill="#dfb168" fill-opacity="0.28"/>
+              </g>
+              <path d="M310 530 Q368 514, 434 536 M314 538 Q372 522, 438 544 M318 546 Q376 530, 442 552 M322 554 Q380 538, 446 560" stroke="#624634" stroke-width="0.7" opacity="0.34"/>
+              <ellipse cx="352" cy="544" rx="4.2" ry="2.8" transform="rotate(-20 352 544)" fill="#4d3426" fill-opacity="0.46"/>
+              <path d="M356 543 V518 L376 514 V538" stroke="#4d3426" stroke-width="1.1" opacity="0.46"/>
+              <ellipse cx="372" cy="539" rx="4.2" ry="2.8" transform="rotate(-20 372 539)" fill="#4d3426" fill-opacity="0.46"/>
+              <ellipse cx="420" cy="296" rx="9" ry="4.5" transform="rotate(30 420 296)" fill="#c9794c" fill-opacity="0.34"/>
+              <ellipse cx="404" cy="340" rx="7.5" ry="3.8" transform="rotate(-18 404 340)" fill="#d6a056" fill-opacity="0.34"/>
+            </svg>`;
+
+      case 'winter_starlight':
+      default:
+        return isVerso
+          ? `<svg class="kaguya-scene-svg" viewBox="0 0 460 640" fill="none">${blurDefs}
+              <g filter="url(#${fid})">
+                <ellipse cx="78" cy="100" rx="126" ry="78" fill="#89a594" fill-opacity="0.28"/>
+                <ellipse cx="384" cy="548" rx="120" ry="78" fill="#dfc07b" fill-opacity="0.28"/>
+              </g>
+              <path d="M12 128 Q56 96, 108 66" stroke="#4c6152" stroke-width="1.1" stroke-linecap="round" opacity="0.32"/>
+              <path d="M56 94 Q42 78, 36 62 M78 82 Q66 64, 64 50 M92 74 Q88 58, 92 44" stroke="#4c6152" stroke-width="0.85" stroke-linecap="round" opacity="0.3"/>
+              <circle cx="48" cy="126" r="2.2" fill="#c79e54" fill-opacity="0.48"/>
+              <circle cx="96" cy="102" r="2.6" fill="#c79e54" fill-opacity="0.42"/>
+            </svg>`
+          : `<svg class="kaguya-scene-svg" viewBox="0 0 460 640" fill="none">${blurDefs}
+              <g filter="url(#${fid})">
+                <ellipse cx="384" cy="96" rx="124" ry="78" fill="#89a594" fill-opacity="0.28"/>
+                <ellipse cx="82" cy="548" rx="126" ry="80" fill="#dfc07b" fill-opacity="0.3"/>
+              </g>
+              <path d="M448 118 Q402 88, 354 58" stroke="#4c6152" stroke-width="1.1" stroke-linecap="round" opacity="0.32"/>
+              <path d="M402 86 Q418 70, 424 54 M380 74 Q392 56, 396 42" stroke="#4c6152" stroke-width="0.85" stroke-linecap="round" opacity="0.3"/>
+              <path d="M126 538 Q138 524, 152 532 Q166 518, 178 530" stroke="#4f3b2c" stroke-width="1.25" stroke-linecap="round" opacity="0.45"/>
+              <path d="M150 532 Q178 514, 210 500" stroke="#b6893e" stroke-width="0.95" stroke-dasharray="2.5 3.5" opacity="0.4"/>
+              <path d="M358 556 L361 564 L369 567 L361 570 L358 578 L355 570 L347 567 L355 564 Z" fill="#c79e54" fill-opacity="0.4"/>
+              <circle cx="388" cy="534" r="2.4" fill="#c79e54" fill-opacity="0.42"/>
+            </svg>`;
+    }
   }
 
   renderExLibris(data) {
