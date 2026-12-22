@@ -167,7 +167,7 @@ export class BookRenderer {
 
   renderKaguyaDecor(data) {
     if (!data.kaguyaScene) return '';
-    const sideCls = data.side === 'verso' ? 'is-verso-mirror' : 'is-recto-scene';
+    const sideCls = data.side === 'verso' ? 'is-verso-scene' : 'is-recto-scene';
     const frameCls = (data.type === 'chapter_prose' || data.type === 'table_of_contents' || data.type === 'past_letters_guide')
       ? 'is-prose-frame'
       : 'is-plate-frame';
@@ -356,7 +356,7 @@ export class BookRenderer {
           <figure class="archival-passepartout is-compact-dual clean-photo-frame" data-full-img="${data.photo.src}" data-caption="${data.photo.caption}">
             <span class="washi-strip washi-warm" aria-hidden="true"></span>
             <div class="photo-mount-inner">
-              <img src="${data.photo.src}" alt="${data.photo.caption}" class="archival-img img-reunion-dual" loading="lazy" />
+              <img src="${data.photo.src}" alt="${data.photo.caption}" class="archival-img img-reunion-dual" loading="eager" />
               <div class="photo-emulsion-sheen"></div>
               <span class="photo-magnify-pill" aria-hidden="true">Ampliar</span>
             </div>
@@ -404,7 +404,7 @@ export class BookRenderer {
               <span class="archival-corner ac-tr"></span>
               <span class="archival-corner ac-bl"></span>
               <span class="archival-corner ac-br"></span>
-              <img src="${data.image}" alt="${data.caption}" class="archival-img img-square" loading="lazy" />
+              <img src="${data.image}" alt="${data.caption}" class="archival-img img-square" loading="eager" />
               <div class="photo-emulsion-sheen"></div>
               <span class="photo-magnify-pill" aria-hidden="true">Ampliar</span>
             </div>
@@ -474,7 +474,7 @@ export class BookRenderer {
               <span class="archival-corner ac-tr"></span>
               <span class="archival-corner ac-bl"></span>
               <span class="archival-corner ac-br"></span>
-              <img src="${data.image}" alt="${data.caption}" class="archival-img img-square" loading="lazy" />
+              <img src="${data.image}" alt="${data.caption}" class="archival-img img-square" loading="eager" />
               <div class="photo-emulsion-sheen"></div>
               <span class="photo-magnify-pill" aria-hidden="true">Ampliar</span>
             </div>

@@ -65,17 +65,17 @@ html, body {
   touch-action: pan-y;
 }
 
-/* Escritorio fotográfico real de nogal cálido en atardecer otoñal */
+/* Escenario de cabaña en acuarela con ventana abierta al bosque, mariposas y bodegón */
 .desk-surface-backdrop {
   position: fixed;
   inset: 0;
   z-index: 0;
-  background-color: #2c1e14;
+  background-color: #c8ad8c;
   background-image:
-    linear-gradient(180deg, rgba(255, 240, 220, 0.04) 0%, rgba(20, 12, 7, 0.24) 100%),
+    radial-gradient(ellipse 92% 84% at 50% 42%, rgba(255, 248, 232, 0.03) 0%, rgba(32, 20, 12, 0.14) 100%),
     var(--tex-desk, none);
   background-size: cover, cover;
-  background-position: center, center 62%;
+  background-position: center, center center;
   background-repeat: no-repeat;
   pointer-events: none;
 }
@@ -600,8 +600,8 @@ html, body {
   opacity: 0.88;
 }
 
-.kaguya-painted-scene.is-verso-mirror {
-  transform: scaleX(-1);
+.kaguya-painted-scene.is-verso-scene {
+  opacity: 0.9;
 }
 
 /* Lavados atmosféricos de acuarela estilo "La princesa Kaguya" (Suisaiga sobre papel) */
@@ -947,6 +947,12 @@ html, body {
   border-bottom: 1px solid rgba(212, 201, 184, 0.7);
   padding-bottom: 7px;
   flex-shrink: 0;
+}
+
+.page-num-11 .plate-top-meta {
+  background: rgba(245, 234, 210, 0.78);
+  padding: 4px 8px 5px;
+  border-radius: 2px;
 }
 
 .plate-ch-tag {
@@ -3722,6 +3728,34 @@ html, body {
 
   .ink-secret-line .isl-title {
     font-size: 0.96rem;
+  }
+
+  .page-num-12 .guide-intro-text {
+    font-size: 0.84rem;
+    line-height: 1.18;
+    margin-bottom: 4px;
+  }
+
+  .page-num-12 .ledger-kicker {
+    font-size: 0.82rem;
+    margin-bottom: 2px;
+  }
+
+  .page-num-12 .ink-secrets-list {
+    gap: 0px;
+  }
+
+  .page-num-12 .ink-secret-line {
+    padding: 0.5px 2px;
+  }
+
+  .page-num-12 .ink-secret-line .isl-title {
+    font-size: 0.86rem;
+    line-height: 1.08;
+  }
+
+  .page-num-12 .prose-footer-vignette.has-painted-scene {
+    min-height: 138px;
   }
 
   .prose-footer-vignette.has-painted-scene {
