@@ -754,7 +754,7 @@ html, body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 26px;
+  gap: 20px;
   padding: 12px 10px;
 }
 
@@ -807,14 +807,53 @@ html, body {
   color: var(--ink-primary);
 }
 
+.ex-libris-quote-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+}
+
 .ex-libris-epigraph {
   font-family: var(--font-hand-body);
-  font-size: clamp(1.26rem, 1.48vw, 1.38rem);
+  font-size: clamp(1.20rem, 1.42vw, 1.34rem);
   font-weight: 500;
-  line-height: 1.42;
+  line-height: 1.4;
   color: var(--ink-gall-warm);
   text-shadow: 0 0 0.4px rgba(42, 29, 21, 0.25);
-  max-width: 88%;
+  max-width: 84%;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.ex-libris-citation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.ex-libris-author {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-primary);
+}
+
+.ex-libris-award {
+  font-family: var(--font-meta);
+  font-size: 0.48rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  max-width: 90%;
+  line-height: 1.4;
+  text-wrap: balance;
 }
 
 /* ============================================================
@@ -3701,6 +3740,15 @@ html, body {
 
   .page-recto .editorial-sheet {
     padding: 18px 24px 12px 34px;
+  }
+
+  .ex-libris-layout {
+    gap: 13px;
+  }
+
+  .ex-libris-epigraph {
+    font-size: 1.08rem;
+    line-height: 1.3;
   }
 
   .toc-kinfolk-layout {
