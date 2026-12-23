@@ -988,7 +988,7 @@ html, body {
   flex-shrink: 0;
 }
 
-.page-num-11 .plate-top-meta {
+.page-num-13 .plate-top-meta {
   background: rgba(245, 234, 210, 0.78);
   padding: 4px 8px 5px;
   border-radius: 2px;
@@ -3778,31 +3778,31 @@ html, body {
     font-size: 0.96rem;
   }
 
-  .page-num-12 .guide-intro-text {
+  .page-num-14 .guide-intro-text {
     font-size: 0.84rem;
     line-height: 1.18;
     margin-bottom: 4px;
   }
 
-  .page-num-12 .ledger-kicker {
+  .page-num-14 .ledger-kicker {
     font-size: 0.82rem;
     margin-bottom: 2px;
   }
 
-  .page-num-12 .ink-secrets-list {
+  .page-num-14 .ink-secrets-list {
     gap: 0px;
   }
 
-  .page-num-12 .ink-secret-line {
+  .page-num-14 .ink-secret-line {
     padding: 0.5px 2px;
   }
 
-  .page-num-12 .ink-secret-line .isl-title {
+  .page-num-14 .ink-secret-line .isl-title {
     font-size: 0.86rem;
     line-height: 1.08;
   }
 
-  .page-num-12 .prose-footer-vignette.has-painted-scene {
+  .page-num-14 .prose-footer-vignette.has-painted-scene {
     min-height: 138px;
   }
 
@@ -3977,37 +3977,52 @@ html, body {
   shape-outside: polygon(10% 0, 100% 0, 100% 100%, 0 100%, 20% 76%, 46% 64%, 98% 56%, 98% 34%, 28% 24%);
 }
 
+/* Pág. 12 Navidad 2025: pino arriba-derecha + pinceladas de color abajo-derecha (izquierda 100% libre) */
 .page-num-12 .art-wrap-left { width: 0; }
 .page-num-12 .art-wrap-right {
-  width: 56%;
-  shape-outside: polygon(0 0, 100% 0, 100% 100%, 4% 100%, 16% 74%, 46% 58%, 40% 38%, 6% 18%);
+  width: 60%;
+  shape-outside: polygon(30% 0, 100% 0, 100% 100%, 14% 100%, 16% 80%, 42% 68%, 100% 58%, 100% 42%, 14% 36%, 0% 22%, 10% 10%);
 }
 
+/* Pág. 14 4 de agosto de 2026: carta de cumpleaños con manuscrito */
 .page-num-14 .art-wrap-left { width: 0; }
 .page-num-14 .art-wrap-right {
+  width: 58%;
+  shape-outside: polygon(0 0, 100% 0, 100% 100%, 6% 100%, 14% 74%, 44% 58%, 38% 38%, 2% 16%);
+}
+
+/* Pág. 16 Dorothea */
+.page-num-16 .art-wrap-left { width: 0; }
+.page-num-16 .art-wrap-right {
   width: 46%;
   shape-outside: polygon(16% 0, 100% 0, 100% 100%, 10% 100%, 26% 74%, 56% 56%, 58% 38%, 28% 20%);
 }
 
-/* Pág. 16 Navidad: TR + BL, cuadrante BR 100% libre para el 3er párrafo */
-.page-num-16 .art-wrap-right {
+/* Pág. 18 Navidad 2026: TR + BL, cuadrante BR 100% libre para el 3er párrafo */
+.page-num-18 .art-wrap-right {
   width: 53%;
   shape-outside: polygon(0 0, 100% 0, 100% 46%, 56% 42%, 34% 26%, 6% 12%);
 }
-.page-num-16 .art-wrap-left {
+.page-num-18 .art-wrap-left {
   width: 42%;
   shape-outside: polygon(0 60%, 34% 66%, 72% 80%, 100% 90%, 100% 100%, 0 100%);
 }
 
-/* Pág. 02 Índice: despejar folios 03 y 07 de la rama de cerezo superior derecha */
+/* Pág. 02 Índice: despejar folios 03..11 de la rama de cerezo superior derecha */
 .toc-editorial-item:nth-child(1) {
   padding-right: 152px;
 }
 .toc-editorial-item:nth-child(2) {
-  padding-right: 132px;
+  padding-right: 136px;
 }
 .toc-editorial-item:nth-child(3) {
-  padding-right: 108px;
+  padding-right: 112px;
+}
+.toc-editorial-item:nth-child(4) {
+  padding-right: 84px;
+}
+.toc-editorial-item:nth-child(5) {
+  padding-right: 72px;
 }
 
 /* Encabezado único y limpio */
@@ -4053,32 +4068,76 @@ html, body {
   color: var(--ink-carmine);
 }
 
-/* Pág. 12: carta completa de cumpleaños (4 párrafos sin scroll) */
-.page-num-12 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+/* Pág. 12: carta completa de Navidad 2025 desde España (4 párrafos densos sin scroll) */
+.page-num-12 .prose-editorial-layout.is-dense-letter .prose-title-group {
+  margin-top: 0;
+  margin-bottom: 5px;
+}
+.page-num-12 .prose-editorial-layout.is-dense-letter .prose-chapter-heading {
+  font-size: clamp(0.98rem, 1.18vw, 1.14rem);
+}
+.page-num-12 .prose-editorial-layout.is-dense-letter .prose-paragraph {
+  font-size: clamp(0.81rem, 0.91vw, 0.89rem);
+  line-height: 1.22;
+  margin-bottom: 5px;
+}
+.page-num-12 .prose-closing-signature {
+  margin-top: 5px;
+  font-size: 0.92rem;
+}
+
+/* Pág. 14: carta completa de cumpleaños 4 de agosto (4 párrafos sin scroll) */
+.page-num-14 .prose-editorial-layout.is-compact-prose .prose-paragraph {
   font-size: clamp(0.84rem, 0.94vw, 0.92rem);
   line-height: 1.24;
   margin-bottom: 5.5px;
 }
 
-.page-num-12 .prose-closing-signature {
+.page-num-14 .prose-closing-signature {
   margin-top: 6px;
   font-size: 0.98rem;
 }
 
 @media (max-height: 790px) and (min-width: 861px) {
-  .page-num-12 .prose-editorial-layout.is-compact-prose .prose-paragraph {
-    font-size: 0.77rem;
-    line-height: 1.18;
-    margin-bottom: 4px;
+  .page-num-12 .prose-editorial-layout.is-dense-letter .prose-paragraph {
+    font-size: 0.71rem;
+    line-height: 1.12;
+    margin-bottom: 3px;
   }
 
   .page-num-12 .prose-closing-signature {
-    font-size: 0.88rem;
-    margin-top: 4px;
+    font-size: 0.81rem;
+    margin-top: 2px;
+  }
+
+  .page-num-14 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+    font-size: 0.75rem;
+    line-height: 1.14;
+    margin-bottom: 3.5px;
+  }
+
+  .page-num-14 .prose-closing-signature {
+    font-size: 0.85rem;
+    margin-top: 3px;
   }
 }
 
-/* Pág. 11: lámina limpia de la carta original más protagonista */
+/* Cartas verticales (portrait) en miniatura del libro */
+.codex-parchment-mount.is-portrait-letter {
+  width: min(68%, 258px);
+  margin: 0 auto;
+}
+
+.codex-parchment-mount.is-portrait-letter .codex-miniature-viewport {
+  max-height: clamp(290px, 47vh, 385px);
+  margin: 0 auto;
+}
+
+.page-num-11 .codex-miniature-stage {
+  padding: 20px 0 24px;
+}
+
+/* Pág. 13: lámina limpia de la carta original más protagonista */
 .plate-codex-archive .codex-miniature-stage {
   justify-content: center;
   padding: 16px 0 36px;
@@ -4114,7 +4173,7 @@ html, body {
   padding-bottom: 6px;
 }
 
-.page-num-11 .plate-top-meta {
+.page-num-13 .plate-top-meta {
   width: 100%;
   margin-left: 0;
   justify-content: center;
@@ -4128,41 +4187,41 @@ html, body {
   text-transform: uppercase;
 }
 
-/* Ajuste Pág. 02 Índice en pantallas compactas (1280×700): ítem VII libre sobre el tintero */
+/* Ajuste Pág. 02 Índice en pantallas compactas (1280×700): 8 ítems libres sobre el tintero */
 @media (max-height: 790px) and (min-width: 861px) {
   .toc-kinfolk-layout {
-    padding-top: 30px;
-    padding-bottom: 118px;
-    gap: 2px;
+    padding-top: 22px;
+    padding-bottom: 112px;
+    gap: 1px;
   }
 
   .toc-header-block {
-    max-width: 60%;
-    padding-bottom: 4px;
+    max-width: 55%;
+    padding-bottom: 3px;
   }
 
   .toc-display-title {
-    font-size: 1.08rem;
+    font-size: 1.04rem;
     margin-top: 1px;
   }
 
   .toc-display-subtitle {
-    font-size: 0.92rem;
+    font-size: 0.88rem;
   }
 
   .toc-editorial-item {
-    padding: 1.5px 4px;
-    gap: 7px;
+    padding: 1px 4px;
+    gap: 6px;
   }
 
   .toc-ch-name {
-    font-size: 1rem;
-    line-height: 1.08;
+    font-size: 0.94rem;
+    line-height: 1.06;
   }
 
   .toc-ch-sub {
-    font-size: 0.55rem;
-    line-height: 1.1;
+    font-size: 0.52rem;
+    line-height: 1.06;
     margin-top: 0;
   }
 
@@ -4178,22 +4237,22 @@ html, body {
     margin-bottom: 5.5px;
   }
 
-  .page-num-12 .guide-intro-text {
+  .page-num-14 .guide-intro-text {
     font-size: 0.89rem;
     line-height: 1.24;
     margin-bottom: 8px;
   }
 
-  .page-num-12 .ink-secrets-list {
+  .page-num-14 .ink-secrets-list {
     gap: 2.5px;
     margin-top: 2px;
   }
 
-  .page-num-12 .ink-secret-line {
+  .page-num-14 .ink-secret-line {
     padding: 1.5px 2px;
   }
 
-  .page-num-12 .isl-title {
+  .page-num-14 .isl-title {
     font-size: 0.95rem;
   }
 }
@@ -4233,7 +4292,8 @@ html, body {
 .folio-secret-note[hidden],
 .folio-optical-loupe[hidden],
 .folio-loupe-pill[hidden],
-.folio-bonds-layer[hidden] {
+.folio-bonds-layer[hidden],
+.folio-dock-btn[hidden] {
   display: none !important;
 }
 
@@ -4325,6 +4385,12 @@ html, body {
   transform-origin: 50% 50%;
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
+}
+
+.folio-canvas-wrap.is-portrait {
+  height: calc(100vh - 132px);
+  width: auto;
+  max-width: min(88vw, 760px);
 }
 
 .folio-canvas-wrap.is-dragging {

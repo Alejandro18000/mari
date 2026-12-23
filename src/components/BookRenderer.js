@@ -611,39 +611,46 @@ export class BookRenderer {
   }
 
   renderPastLettersCodexPlate(data) {
-    const letter = pastLetters[data.letterIndex || 0];
+    const letterIndex = data.letterIndex || 0;
+    const letter = pastLetters[letterIndex];
     if (!letter) return '';
 
-    // Anillos de luz huecos (centro 100% transparente): se iluminan al pasar por la lista de Pág. 12
-    const inlineHalos = letter.hotspots.map((hs) => `
+    const hasSecrets = Array.isArray(letter.hotspots) && letter.hotspots.length > 0;
+    const mode = hasSecrets ? 'secrets' : 'clean';
+    const aspectRatio = letter.aspectRatio || '2816 / 1536';
+    const portraitClass = letter.isPortrait ? 'is-portrait-letter' : '';
+
+    // Anillos de luz huecos (centro 100% transparente): solo cuando la carta tiene secretos
+    const inlineHalos = hasSecrets ? letter.hotspots.map((hs) => `
       <button
         type="button"
         class="inline-codex-halo ${hs.isMolecular ? 'is-mol' : ''}"
         style="left: ${hs.x}%; top: ${hs.y}%;"
-        data-open-codex="${data.letterIndex || 0}"
+        data-open-codex="${letterIndex}"
         data-codex-hs="${hs.id}"
         data-inline-hs="${hs.id}"
-        data-letter-idx="${data.letterIndex || 0}"
+        data-letter-idx="${letterIndex}"
         title="${hs.title}"
         aria-label="${hs.title}"
       >
         <span class="halo-ring" aria-hidden="true"></span>
       </button>
-    `).join('');
+    `).join('') : '';
 
     return `
-      <div class="plate-layout plate-codex-archive">
+      <div class="plate-layout plate-codex-archive ${portraitClass}">
         <header class="plate-top-meta">
           <span class="plate-ch-tag">${data.plateLabel || data.chapterRoman}</span>
         </header>
 
         <div class="codex-miniature-stage">
-          <div class="codex-parchment-mount clean-photo-frame">
-            <div class="codex-miniature-viewport" id="codex-miniature-viewport">
-              <img src="${letter.image}" alt="${letter.title}" class="codex-miniature-img" data-open-codex="${data.letterIndex || 0}" data-codex-mode="secrets" />
+          <div class="codex-parchment-mount clean-photo-frame ${portraitClass}">
+            <div class="codex-miniature-viewport" ${hasSecrets ? 'id="codex-miniature-viewport"' : ''} style="aspect-ratio: ${aspectRatio};">
+              <img src="${letter.image}" alt="${letter.title}" class="codex-miniature-img" data-open-codex="${letterIndex}" data-codex-mode="${mode}" />
+              ${hasSecrets ? `
               <div class="codex-inline-pins-layer" id="codex-inline-pins-layer">
                 ${inlineHalos}
-              </div>
+              </div>` : ''}
               <span class="photo-magnify-pill" aria-hidden="true">Abrir</span>
             </div>
             <div class="codex-mount-caption-bar">
@@ -652,7 +659,7 @@ export class BookRenderer {
           </div>
 
           <div class="codex-ink-actions">
-            <button type="button" class="ink-action-link is-primary" data-open-codex="${data.letterIndex || 0}" data-codex-mode="secrets">
+            <button type="button" class="ink-action-link is-primary" data-open-codex="${letterIndex}" data-codex-mode="${mode}">
               <span>✦ ${data.ctaPrimary}</span>
             </button>
           </div>
@@ -718,9 +725,10 @@ export class BookRenderer {
     }).join('');
 
     const compactClass = data.isCompactProse ? 'is-compact-prose' : '';
+    const denseClass = data.isDenseLetter ? 'is-dense-letter' : '';
 
     return `
-      <article class="prose-editorial-layout ${compactClass}">
+      <article class="prose-editorial-layout ${compactClass} ${denseClass}">
         <div class="prose-flow-wrap">
           <div class="art-wrap-left" aria-hidden="true"></div>
           <div class="art-wrap-right" aria-hidden="true"></div>

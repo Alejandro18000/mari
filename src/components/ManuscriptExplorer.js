@@ -154,12 +154,15 @@ export class ManuscriptExplorer {
       this.hintEl.classList.add('is-hidden');
       return;
     }
+    const hasSecrets = Boolean(this.currentLetter && Array.isArray(this.currentLetter.hotspots) && this.currentLetter.hotspots.length > 0);
     if (this.loupeActive) {
-      this.hintEl.textContent = 'Desliza la lupa sobre los dibujos y fórmulas; brillará al hallar un secreto';
+      this.hintEl.textContent = hasSecrets
+        ? 'Desliza la lupa sobre los dibujos y fórmulas; brillará al hallar un secreto'
+        : 'Desliza la lupa sobre la carta para ver cada detalle';
       this.hintEl.classList.remove('is-hidden');
     } else if (this.scale > 1.05) {
       this.hintEl.classList.add('is-hidden');
-    } else if (this.secretsVisible) {
+    } else if (hasSecrets && this.secretsVisible) {
       this.hintEl.textContent = 'Toca un destello dorado para descubrir un secreto, o acerca libremente';
       this.hintEl.classList.remove('is-hidden');
     } else {
@@ -648,10 +651,19 @@ export class ManuscriptExplorer {
   }
 
   open(letterIndex = 0, initialHotspotId = null, initialMode = 'secrets') {
-    this.activeLetterIndex = letterIndex;
+    this.activeLetterIndex = Math.max(0, Math.min(this.letters.length - 1, letterIndex || 0));
     const letter = this.currentLetter;
     if (!letter || !this.overlay) return;
 
+    const hasSecrets = Array.isArray(letter.hotspots) && letter.hotspots.length > 0;
+    this.secretsBtn.hidden = !hasSecrets;
+    this.canvasEl.classList.toggle('is-portrait', Boolean(letter.isPortrait));
+    this.canvasEl.style.aspectRatio = letter.aspectRatio || '2816 / 1536';
+    this.imgEl.onload = () => {
+      if (this.imgEl.naturalWidth && this.imgEl.naturalHeight) {
+        this.canvasEl.style.aspectRatio = `${this.imgEl.naturalWidth} / ${this.imgEl.naturalHeight}`;
+      }
+    };
     this.imgEl.src = letter.image;
     this.imgEl.alt = letter.title || 'Carta original';
     this.renderHotspots(letter);
@@ -659,13 +671,13 @@ export class ManuscriptExplorer {
     this.setLoupe(false);
     this.closeNote();
     this.resetZoom();
-    this.setSecretsVisible(initialMode !== 'clean');
+    this.setSecretsVisible(hasSecrets && initialMode !== 'clean');
 
     this.overlay.classList.add('active');
 
     if (initialMode === 'loupe') {
       this.setLoupe(true);
-    } else if (initialHotspotId) {
+    } else if (hasSecrets && initialHotspotId) {
       // Esperar un frame para que el canvas mida su ancho/alto real antes de enfocar el zoom
       requestAnimationFrame(() => this.selectHotspot(initialHotspotId, true));
     }
