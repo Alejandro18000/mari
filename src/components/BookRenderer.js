@@ -247,8 +247,7 @@ export class BookRenderer {
     return `
       <div class="plate-layout plate-archival">
         <header class="plate-top-meta">
-          <span class="plate-ch-tag">${data.chapterRoman}</span>
-          <span class="plate-archive-id">${data.archiveCode}</span>
+          <span class="plate-ch-tag">${data.plateLabel || data.chapterRoman}</span>
         </header>
 
         <div class="plate-stage">
@@ -276,8 +275,7 @@ export class BookRenderer {
     return `
       <div class="plate-layout plate-diptych">
         <header class="plate-top-meta">
-          <span class="plate-ch-tag">${data.chapterRoman}</span>
-          <span class="plate-archive-id">${data.archiveCode}</span>
+          <span class="plate-ch-tag">${data.plateLabel || data.chapterRoman}</span>
         </header>
 
         <div class="diptych-polaroid-stage">
@@ -307,8 +305,7 @@ export class BookRenderer {
     return `
       <div class="plate-layout plate-ephemera">
         <header class="plate-top-meta">
-          <span class="plate-ch-tag">${data.chapterRoman}</span>
-          <span class="plate-archive-id">${data.archiveCode}</span>
+          <span class="plate-ch-tag">${data.plateLabel || data.chapterRoman}</span>
         </header>
 
         <div class="plate-stage ephemera-stage">
@@ -356,8 +353,7 @@ export class BookRenderer {
     return `
       <div class="plate-layout plate-reunion-dual">
         <header class="plate-top-meta">
-          <span class="plate-ch-tag">${data.chapterRoman}</span>
-          <span class="plate-archive-id">${data.archiveCode}</span>
+          <span class="plate-ch-tag">${data.plateLabel || data.chapterRoman}</span>
         </header>
 
         <div class="reunion-dual-stage">
@@ -401,8 +397,7 @@ export class BookRenderer {
     return `
       <div class="plate-layout plate-winter-closing">
         <header class="plate-top-meta">
-          <span class="plate-ch-tag">${data.chapterRoman}</span>
-          <span class="plate-archive-id">${data.archiveCode}</span>
+          <span class="plate-ch-tag">${data.plateLabel || data.chapterRoman}</span>
         </header>
 
         <div class="plate-stage winter-stage">
@@ -437,8 +432,7 @@ export class BookRenderer {
     return `
       <div class="plate-layout plate-gallery">
         <header class="plate-top-meta">
-          <span class="plate-ch-tag">${data.chapterRoman}</span>
-          <span class="plate-archive-id">${data.archiveCode}</span>
+          <span class="plate-ch-tag">${data.plateLabel || data.chapterRoman}</span>
         </header>
 
         <div class="plate-stage">
@@ -471,8 +465,7 @@ export class BookRenderer {
     return `
       <div class="plate-layout plate-maple">
         <header class="plate-top-meta">
-          <span class="plate-ch-tag">${data.chapterRoman}</span>
-          <span class="plate-archive-id">${data.archiveCode}</span>
+          <span class="plate-ch-tag">${data.plateLabel || data.chapterRoman}</span>
         </header>
 
         <div class="plate-stage">
@@ -510,8 +503,7 @@ export class BookRenderer {
     return `
       <div class="plate-layout plate-reserved">
         <header class="plate-top-meta">
-          <span class="plate-ch-tag">${data.chapterRoman}</span>
-          <span class="plate-archive-id">${data.archiveCode}</span>
+          <span class="plate-ch-tag">${data.plateLabel || data.chapterRoman}</span>
         </header>
 
         <div class="plate-stage">
@@ -554,8 +546,7 @@ export class BookRenderer {
     return `
       <div class="plate-layout plate-soundtrack">
         <header class="plate-top-meta">
-          <span class="plate-ch-tag">${data.chapterRoman}</span>
-          <span class="plate-archive-id">${data.archiveCode}</span>
+          <span class="plate-ch-tag">${data.plateLabel || data.chapterRoman}</span>
         </header>
 
         <div class="vinyl-liner-card">
@@ -622,14 +613,15 @@ export class BookRenderer {
   renderPastLettersCodexPlate(data) {
     const letter = pastLetters[data.letterIndex || 0];
     if (!letter) return '';
-    const firstHs = letter.hotspots[0];
 
-    // Anillos de luz huecos (centro 100% transparente): nunca tapan los trazos originales
+    // Anillos de luz huecos (centro 100% transparente): se iluminan al pasar por la lista de Pág. 12
     const inlineHalos = letter.hotspots.map((hs) => `
       <button
         type="button"
         class="inline-codex-halo ${hs.isMolecular ? 'is-mol' : ''}"
         style="left: ${hs.x}%; top: ${hs.y}%;"
+        data-open-codex="${data.letterIndex || 0}"
+        data-codex-hs="${hs.id}"
         data-inline-hs="${hs.id}"
         data-letter-idx="${data.letterIndex || 0}"
         title="${hs.title}"
@@ -642,46 +634,26 @@ export class BookRenderer {
     return `
       <div class="plate-layout plate-codex-archive">
         <header class="plate-top-meta">
-          <span class="plate-ch-tag">${data.chapterRoman}</span>
-          <span class="plate-archive-id">${data.archiveCode}</span>
+          <span class="plate-ch-tag">${data.plateLabel || data.chapterRoman}</span>
         </header>
 
         <div class="codex-miniature-stage">
-          <div class="codex-parchment-mount">
+          <div class="codex-parchment-mount clean-photo-frame">
             <div class="codex-miniature-viewport" id="codex-miniature-viewport">
               <img src="${letter.image}" alt="${letter.title}" class="codex-miniature-img" data-open-codex="${data.letterIndex || 0}" data-codex-mode="secrets" />
               <div class="codex-inline-pins-layer" id="codex-inline-pins-layer">
                 ${inlineHalos}
               </div>
+              <span class="photo-magnify-pill" aria-hidden="true">Abrir</span>
             </div>
             <div class="codex-mount-caption-bar">
               <span class="codex-date-label">${letter.dateLabel}</span>
-              <button type="button" class="codex-toggle-hints-link" id="btn-toggle-inline-hints" aria-pressed="false">
-                <span class="hints-glyph" aria-hidden="true">✦</span>
-                <span class="hints-text">Mostrar guías</span>
-              </button>
             </div>
-          </div>
-
-          <!-- Nota caligráfica sutil sincronizada con los secretos del manuscrito -->
-          <div class="codex-ink-whisper" id="inline-secret-preview">
-            <div class="isp-head">
-              <span class="isp-tag" id="isp-tag">${firstHs.tag}</span>
-              <button type="button" class="isp-zoom-link" data-open-codex="${data.letterIndex || 0}" data-codex-hs="${firstHs.id}" id="isp-zoom-btn">
-                Acercar detalle →
-              </button>
-            </div>
-            <strong class="isp-title" id="isp-title">${firstHs.title}</strong>
-            <p class="isp-desc" id="isp-desc">${firstHs.hiddenQuote || firstHs.description}</p>
           </div>
 
           <div class="codex-ink-actions">
             <button type="button" class="ink-action-link is-primary" data-open-codex="${data.letterIndex || 0}" data-codex-mode="secrets">
               <span>✦ ${data.ctaPrimary}</span>
-            </button>
-            <span class="ink-action-sep" aria-hidden="true">·</span>
-            <button type="button" class="ink-action-link" data-open-codex="${data.letterIndex || 0}" data-codex-mode="loupe">
-              <span>${data.ctaLoupe}</span>
             </button>
           </div>
         </div>
@@ -706,24 +678,19 @@ export class BookRenderer {
         >
           <span class="isl-roman">${romans[idx] || idx + 1}.</span>
           <span class="isl-title">${hs.shortLabel}</span>
-          ${hs.isMolecular ? `<span class="isl-note">— 4 enlaces ocultos</span>` : ''}
+          ${hs.isMolecular ? `<span class="isl-note">— 4 enlaces</span>` : ''}
         </button>
       </li>
     `).join('');
 
     return `
       <article class="prose-editorial-layout guide-archive-layout">
-        <header class="prose-running-head">
-          <span>${data.runningHead}</span>
-        </header>
-
         <div class="prose-flow-wrap">
-          <div class="kaguya-corner-wrap" aria-hidden="true"></div>
+          <div class="art-wrap-left" aria-hidden="true"></div>
+          <div class="art-wrap-right" aria-hidden="true"></div>
 
           <div class="prose-title-group is-compact">
-            <span class="prose-chapter-label">${data.roman}</span>
-            <h2 class="prose-chapter-heading">${data.title}</h2>
-            <p class="prose-chapter-song-sub">${data.subtitle}</p>
+            <h2 class="prose-chapter-heading"><span class="prose-roman-inline">${data.roman} ·</span> ${data.title}</h2>
             <div class="kaguya-charcoal-divider" aria-hidden="true">
               <svg viewBox="0 0 110 12" fill="none" preserveAspectRatio="none">
                 <path d="M2 7.5 Q24 3.8, 48 6.4 T94 5.2 Q103 4.8, 108 6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" opacity="0.65"/>
@@ -734,15 +701,10 @@ export class BookRenderer {
 
           <p class="prose-paragraph has-dropcap guide-intro-text">${data.intro}</p>
 
-          <div class="ink-secrets-ledger">
-            <p class="ledger-kicker">✦ Secretos en el pergamino (toca uno para revelarlo):</p>
-            <ol class="ink-secrets-list">
-              ${secretsLedger}
-            </ol>
-          </div>
+          <ol class="ink-secrets-list">
+            ${secretsLedger}
+          </ol>
         </div>
-
-        <div class="prose-footer-vignette ${data.kaguyaScene ? 'has-painted-scene' : ''}"></div>
       </article>
     `;
   }
@@ -759,16 +721,12 @@ export class BookRenderer {
 
     return `
       <article class="prose-editorial-layout ${compactClass}">
-        <header class="prose-running-head">
-          <span>${data.runningHead}</span>
-        </header>
-
         <div class="prose-flow-wrap">
-          <div class="kaguya-corner-wrap" aria-hidden="true"></div>
+          <div class="art-wrap-left" aria-hidden="true"></div>
+          <div class="art-wrap-right" aria-hidden="true"></div>
 
           <div class="prose-title-group">
-            <span class="prose-chapter-label">${data.roman}</span>
-            <h2 class="prose-chapter-heading">${data.title}</h2>
+            <h2 class="prose-chapter-heading"><span class="prose-roman-inline">${data.roman} ·</span> ${data.title}</h2>
             ${data.subtitle ? `<p class="prose-chapter-song-sub">${data.subtitle}</p>` : ''}
             <div class="kaguya-charcoal-divider" aria-hidden="true">
               <svg viewBox="0 0 110 12" fill="none" preserveAspectRatio="none">
@@ -779,13 +737,7 @@ export class BookRenderer {
           </div>
 
           ${paragraphsHtml}
-        </div>
-
-        <div class="prose-footer-vignette ${data.artPlacement === 'fore_edge' ? 'is-fore-edge' : 'is-cul-de-lampe'} ${data.kaguyaScene ? 'has-painted-scene' : ''}">
           ${data.closingSign ? `<p class="prose-closing-signature">${data.closingSign}</p>` : ''}
-          ${data.watercolorArt
-            ? `<img src="${data.watercolorArt}" alt="" class="wc-spot-art ${data.artPlacement === 'fore_edge' ? 'is-fore-edge-art' : 'is-tailpiece-art'}" loading="lazy" />`
-            : (data.kaguyaScene ? '' : this.renderFineLineOrnament(data.ornament))}
         </div>
       </article>
     `;

@@ -406,28 +406,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let lastPageIndex = 0;
 
-  // Interacción Spotlight cruzada Página 18 ↔ Página 17 (hover en lista ilumina anillo hueco sin tapar el arte)
-  const applyInlineSpotlight = (hsId, letterIdx = 0) => {
-    const viewports = document.querySelectorAll('#codex-miniature-viewport');
-    const halos = document.querySelectorAll('.inline-codex-halo');
-    if (!hsId) {
-      viewports.forEach((v) => v.classList.remove('is-spotlight-active'));
-      halos.forEach((h) => h.classList.remove('is-spotlight-focus'));
-      return;
-    }
-    viewports.forEach((v) => v.classList.add('is-spotlight-active'));
-    halos.forEach((h) => {
-      h.classList.toggle('is-spotlight-focus', h.getAttribute('data-inline-hs') === hsId);
-    });
-    const letter = pastLetters[letterIdx];
-    const hs = letter?.hotspots.find((h) => h.id === hsId);
-    if (hs) {
-      document.querySelectorAll('#isp-tag').forEach((el) => { el.textContent = hs.tag; });
-      document.querySelectorAll('#isp-title').forEach((el) => { el.textContent = hs.title; });
-      document.querySelectorAll('#isp-desc').forEach((el) => { el.textContent = hs.hiddenQuote || hs.description; });
-      document.querySelectorAll('#isp-zoom-btn').forEach((el) => { el.setAttribute('data-codex-hs', hs.id); });
-    }
-  };
+    // Hover cruzado Pág. 12 ↔ Pág. 11: ilumina el anillo hueco sobre la miniatura sin tapar trazos
+    const applyInlineSpotlight = (hsId) => {
+      const viewports = document.querySelectorAll('#codex-miniature-viewport');
+      const halos = document.querySelectorAll('.inline-codex-halo');
+      if (!hsId) {
+        viewports.forEach((v) => v.classList.remove('is-spotlight-active'));
+        halos.forEach((h) => h.classList.remove('is-spotlight-focus'));
+        return;
+      }
+      viewports.forEach((v) => v.classList.add('is-spotlight-active'));
+      halos.forEach((h) => {
+        h.classList.toggle('is-spotlight-focus', h.getAttribute('data-inline-hs') === hsId);
+      });
+    };
 
   bookEl.addEventListener('pointerover', (e) => {
     const card = e.target.closest('[data-spotlight-hs]');
@@ -522,7 +514,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (toggleMusicBtn) toggleMusicBtn.addEventListener('click', () => audioController.toggleMusic());
 
   document.addEventListener('keydown', (e) => {
-    if (document.querySelector('.lightbox-overlay.active, .chapters-modal-overlay.active, .codex-explorer-overlay.active')) return;
+    if (document.querySelector('.lightbox-overlay.active, .chapters-modal-overlay.active, .folio-desk-overlay.active')) return;
     if (e.key === 'ArrowRight') safeFlipNext();
     if (e.key === 'ArrowLeft') safeFlipPrev();
   });

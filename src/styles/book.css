@@ -3884,16 +3884,968 @@ html, body {
   }
 }
 
+/* ============================================================
+   OVERRIDES EDITORIALES: CERO SCROLL, SHAPE-OUTSIDE DUAL Y
+   NUEVO VISOR «FOLIO SOBRE EL ESCRITORIO»
+   ============================================================ */
+
+/* 1. Páginas de prosa y guía: sin running-head, sin scroll interno y altura determinista */
+.prose-editorial-layout {
+  position: relative;
+  flex: 1 1 auto;
+  display: block;
+  min-height: 0;
+  height: 100%;
+}
+
+.prose-flow-wrap {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: visible;
+  padding: 2px 2px 0;
+  scrollbar-width: none;
+}
+
+.prose-flow-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.art-wrap-left {
+  float: left;
+  width: 0;
+  height: 100%;
+  pointer-events: none;
+  shape-margin: 10px;
+}
+
+.art-wrap-right {
+  float: right;
+  width: 0;
+  height: 100%;
+  pointer-events: none;
+  shape-margin: 10px;
+}
+
+/* Capitular inline: jamás colisiona con floats de exclusión lateral */
+.prose-paragraph.has-dropcap::first-letter {
+  float: none;
+  font-family: var(--font-hand-title);
+  font-weight: 400;
+  font-size: 1.52em;
+  line-height: 1;
+  padding: 0 2px 0 0;
+  color: var(--ink-carmine);
+}
+
+.prose-editorial-layout.is-compact-prose .prose-paragraph.has-dropcap::first-letter {
+  font-size: 1.44em;
+  padding: 0 2px 0 0;
+}
+
+/* Siluetas calibradas al canal alfa real (10 bandas RGBA) de kaguya_scene_02..08 */
+.page-num-4 .art-wrap-left {
+  width: 24%;
+  shape-outside: polygon(0 78%, 100% 84%, 100% 100%, 0 100%);
+}
+.page-num-4 .art-wrap-right {
+  width: 58%;
+  shape-outside: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 70%, 42% 62%, 68% 48%, 28% 34%, 10% 16%);
+}
+
+.page-num-6 .art-wrap-left { width: 0; }
+.page-num-6 .art-wrap-right {
+  width: 52%;
+  shape-outside: polygon(6% 0, 100% 0, 100% 100%, 6% 100%, 16% 72%, 52% 56%, 46% 36%, 14% 16%);
+}
+
+.page-num-8 .art-wrap-left {
+  width: 18%;
+  shape-outside: polygon(0 82%, 100% 88%, 100% 100%, 0 100%);
+}
+.page-num-8 .art-wrap-right {
+  width: 48%;
+  shape-outside: polygon(10% 0, 100% 0, 100% 100%, 6% 100%, 14% 72%, 42% 56%, 52% 40%, 16% 20%);
+}
+
+.page-num-10 .art-wrap-left {
+  width: 20%;
+  shape-outside: polygon(0 84%, 100% 90%, 100% 100%, 0 100%);
+}
+.page-num-10 .art-wrap-right {
+  width: 50%;
+  shape-outside: polygon(10% 0, 100% 0, 100% 100%, 0 100%, 20% 76%, 46% 64%, 98% 56%, 98% 34%, 28% 24%);
+}
+
+.page-num-12 .art-wrap-left { width: 0; }
+.page-num-12 .art-wrap-right {
+  width: 52%;
+  shape-outside: polygon(6% 0, 100% 0, 100% 100%, 6% 100%, 14% 74%, 48% 58%, 40% 40%, 12% 18%);
+}
+
+.page-num-14 .art-wrap-left { width: 0; }
+.page-num-14 .art-wrap-right {
+  width: 46%;
+  shape-outside: polygon(16% 0, 100% 0, 100% 100%, 10% 100%, 26% 74%, 56% 56%, 58% 38%, 28% 20%);
+}
+
+/* Pág. 16 Navidad: TR + BL, cuadrante BR 100% libre para el 3er párrafo */
+.page-num-16 .art-wrap-right {
+  width: 53%;
+  shape-outside: polygon(0 0, 100% 0, 100% 46%, 56% 42%, 34% 26%, 6% 12%);
+}
+.page-num-16 .art-wrap-left {
+  width: 42%;
+  shape-outside: polygon(0 60%, 34% 66%, 72% 80%, 100% 90%, 100% 100%, 0 100%);
+}
+
+/* Pág. 02 Índice: despejar folios 03 y 07 de la rama de cerezo superior derecha */
+.toc-editorial-item:nth-child(1) {
+  padding-right: 152px;
+}
+.toc-editorial-item:nth-child(2) {
+  padding-right: 132px;
+}
+.toc-editorial-item:nth-child(3) {
+  padding-right: 108px;
+}
+
+/* Encabezado único y limpio */
+.prose-title-group {
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+
+.prose-roman-inline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--ink-carmine);
+  margin-right: 4px;
+}
+
+.prose-chapter-heading {
+  font-family: var(--font-hand-title);
+  font-weight: 400;
+  font-size: clamp(1.06rem, 1.38vw, 1.28rem);
+  line-height: 1.28;
+  color: var(--ink-gall-dark);
+}
+
+.prose-paragraph {
+  font-size: clamp(1.02rem, 1.18vw, 1.14rem);
+  line-height: 1.38;
+  margin-bottom: 10px;
+}
+
+.prose-editorial-layout.is-compact-prose .prose-paragraph {
+  font-size: clamp(0.95rem, 1.08vw, 1.04rem);
+  line-height: 1.31;
+  margin-bottom: 8px;
+}
+
+.prose-closing-signature {
+  margin-top: 10px;
+  text-align: left;
+  font-family: var(--font-hand-body);
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--ink-carmine);
+}
+
+/* Pág. 12: guía limpia y espaciada */
+.page-num-12 .guide-intro-text {
+  font-size: clamp(0.95rem, 1.06vw, 1.04rem);
+  line-height: 1.32;
+  margin-bottom: 12px;
+}
+
+.page-num-12 .ink-secrets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-left: 0;
+  padding-right: 0;
+  margin-top: 6px;
+}
+
+.page-num-12 .ink-secret-line {
+  padding: 2.5px 2px;
+}
+
+.page-num-12 .isl-title {
+  font-size: clamp(1rem, 1.12vw, 1.08rem);
+}
+
+/* Pág. 11: lámina limpia de la carta original más protagonista */
+.plate-codex-archive .codex-miniature-stage {
+  justify-content: center;
+  padding: 16px 0 36px;
+  gap: 14px;
+}
+
+.plate-codex-archive .codex-parchment-mount {
+  padding: 10px 10px 8px;
+}
+
+.plate-codex-archive .codex-mount-caption-bar {
+  justify-content: center;
+  margin-top: 7px;
+}
+
+.plate-codex-archive .codex-ink-actions {
+  justify-content: center;
+  padding-left: 0;
+}
+
+.plate-codex-archive .ink-action-link {
+  font-size: 1.08rem;
+  padding: 3px 6px;
+}
+
+/* Encabezado único de láminas: alineado a la derecha en páginas verso para despejar acuarela TL */
+.plate-top-meta {
+  justify-content: flex-end;
+  margin-left: auto;
+  width: 58%;
+  text-align: right;
+  border-bottom: 1px solid rgba(212, 201, 184, 0.55);
+  padding-bottom: 6px;
+}
+
+.page-num-11 .plate-top-meta {
+  width: 100%;
+  margin-left: 0;
+  justify-content: center;
+  text-align: center;
+  background: rgba(245, 234, 210, 0.84);
+}
+
+.plate-ch-tag {
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Ajuste Pág. 02 Índice en pantallas compactas (1280×700): ítem VII libre sobre el tintero */
+@media (max-height: 790px) and (min-width: 861px) {
+  .toc-kinfolk-layout {
+    padding-top: 30px;
+    padding-bottom: 118px;
+    gap: 2px;
+  }
+
+  .toc-header-block {
+    max-width: 60%;
+    padding-bottom: 4px;
+  }
+
+  .toc-display-title {
+    font-size: 1.08rem;
+    margin-top: 1px;
+  }
+
+  .toc-display-subtitle {
+    font-size: 0.92rem;
+  }
+
+  .toc-editorial-item {
+    padding: 1.5px 4px;
+    gap: 7px;
+  }
+
+  .toc-ch-name {
+    font-size: 1rem;
+    line-height: 1.08;
+  }
+
+  .toc-ch-sub {
+    font-size: 0.55rem;
+    line-height: 1.1;
+    margin-top: 0;
+  }
+
+  .prose-paragraph {
+    font-size: 0.93rem;
+    line-height: 1.29;
+    margin-bottom: 7px;
+  }
+
+  .prose-editorial-layout.is-compact-prose .prose-paragraph {
+    font-size: 0.87rem;
+    line-height: 1.24;
+    margin-bottom: 5.5px;
+  }
+
+  .page-num-12 .guide-intro-text {
+    font-size: 0.89rem;
+    line-height: 1.24;
+    margin-bottom: 8px;
+  }
+
+  .page-num-12 .ink-secrets-list {
+    gap: 2.5px;
+    margin-top: 2px;
+  }
+
+  .page-num-12 .ink-secret-line {
+    padding: 1.5px 2px;
+  }
+
+  .page-num-12 .isl-title {
+    font-size: 0.95rem;
+  }
+}
+
+/* Móvil: flujo vertical natural sin cajas con scroll atrapado */
+@media (max-width: 860px) {
+  .prose-editorial-layout {
+    height: auto;
+    min-height: 100%;
+  }
+
+  .prose-flow-wrap {
+    position: relative;
+    overflow: visible;
+    padding: 4px 2px 12px;
+  }
+
+  .art-wrap-left,
+  .art-wrap-right {
+    display: none;
+  }
+
+  .prose-paragraph {
+    font-size: 0.96rem;
+    line-height: 1.36;
+  }
+
+  .prose-editorial-layout.is-compact-prose .prose-paragraph {
+    font-size: 0.84rem;
+    line-height: 1.26;
+    margin-bottom: 6px;
+  }
+}
+
+/* Garantizar que el atributo HTML [hidden] nunca sea anulado por display: flex */
+.folio-transcript-backdrop[hidden],
+.folio-secret-note[hidden],
+.folio-optical-loupe[hidden],
+.folio-loupe-pill[hidden],
+.folio-bonds-layer[hidden] {
+  display: none !important;
+}
+
+/* ============================================================
+   NUEVO VISOR: «FOLIO SOBRE EL ESCRITORIO» (MARI)
+   ============================================================ */
+.folio-desk-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, rgba(56, 40, 29, 0.72) 0%, rgba(22, 15, 11, 0.86) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+  touch-action: none;
+  user-select: none;
+}
+
+.folio-desk-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.folio-close-orb {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 175;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(235, 206, 148, 0.45);
+  background: rgba(246, 238, 222, 0.92);
+  color: #3a261b;
+  font-size: 1.45rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.folio-close-orb:hover {
+  transform: scale(1.06);
+  background: #fff9ee;
+}
+
+.folio-stage-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 28px 92px;
+  overflow: hidden;
+  cursor: default;
+}
+
+.folio-stage-viewport.is-pannable {
+  cursor: grab;
+}
+
+.folio-stage-viewport.is-pannable:active {
+  cursor: grabbing;
+}
+
+.folio-desk-overlay.is-loupe-mode .folio-stage-viewport {
+  cursor: crosshair;
+}
+
+.folio-canvas-wrap {
+  position: relative;
+  max-width: min(92vw, 1280px);
+  max-height: calc(100vh - 128px);
+  aspect-ratio: 2816 / 1536;
+  border-radius: 4px;
+  box-shadow:
+    0 28px 75px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(240, 220, 182, 0.22);
+  transform-origin: 50% 50%;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.folio-canvas-wrap.is-dragging {
+  transition: none;
+}
+
+.folio-manuscript-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 4px;
+}
+
+/* Destellos dorados huecos sobre el manuscrito */
+.folio-hotspots-layer,
+.folio-bonds-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.folio-hotspots-layer.is-hidden {
+  opacity: 0;
+}
+
+.folio-hotspots-layer.is-hidden .folio-hotspot-halo {
+  pointer-events: none;
+}
+
+.folio-hotspot-halo {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.folio-halo-ring {
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1.8px solid rgba(245, 214, 148, 0.92);
+  box-shadow:
+    0 0 0 1px rgba(32, 18, 12, 0.45),
+    0 0 12px rgba(245, 214, 148, 0.55);
+}
+
+.folio-hotspot-halo.is-molecular-pin .folio-halo-ring {
+  border-color: rgba(232, 134, 96, 0.95);
+  box-shadow:
+    0 0 0 1px rgba(32, 18, 12, 0.45),
+    0 0 14px rgba(232, 134, 96, 0.6);
+}
+
+.folio-halo-pulse {
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 214, 148, 0.65);
+  animation: codexPulse 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+.folio-hotspot-halo:hover,
+.folio-hotspot-halo.is-selected {
+  transform: translate(-50%, -50%) scale(1.22);
+  z-index: 6;
+}
+
+.folio-desk-overlay.is-zoomed .folio-hotspot-halo:not(.is-selected) {
+  opacity: 0.28;
+}
+
+/* Nodos de cadena molecular dentro del nuevo visor */
+.folio-bond-node {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(0.56);
+  width: 18px;
+  height: 18px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.folio-bond-node .bond-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--foil-gold);
+  box-shadow: 0 0 10px rgba(222, 196, 146, 0.65);
+}
+
+.folio-bond-node .bond-leader-line {
+  position: absolute;
+  left: 50%;
+  width: 1.5px;
+  transform: translateX(-50%);
+  background: rgba(240, 210, 150, 0.92);
+}
+
+.folio-bond-node.is-label-above .bond-leader-line { bottom: 100%; height: 42px; }
+.folio-bond-node.is-label-below .bond-leader-line { top: 100%; height: 48px; }
+
+.folio-bond-node .bond-formula-tag {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(34, 24, 18, 0.92);
+  border: 1px solid var(--foil-gold);
+  color: var(--foil-gold);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-family: var(--font-meta);
+  font-size: 0.62rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.folio-bond-node.is-label-above .bond-formula-tag { bottom: calc(100% + 41px); }
+.folio-bond-node.is-label-below .bond-formula-tag { top: calc(100% + 47px); }
+
+.folio-bond-node.is-selected .bond-ring {
+  border-color: #ffe8b5;
+  transform: scale(1.22);
+}
+
+.folio-bond-node.is-selected .bond-formula-tag {
+  background: var(--ink-terracotta);
+  border-color: #ffe8b5;
+  color: #fff;
+}
+
+/* Lupa óptica circular 2.6× */
+.folio-optical-loupe {
+  position: absolute;
+  border-radius: 50%;
+  border: 3px solid #ecd4a2;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.65),
+    inset 0 0 18px rgba(255, 242, 210, 0.28);
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.folio-optical-loupe.is-detecting-secret {
+  border-color: #ffe8ad;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.72),
+    0 0 26px rgba(255, 214, 130, 0.56);
+}
+
+.folio-loupe-pill {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(247, 238, 221, 0.96);
+  color: #3a261b;
+  border: 1px solid rgba(156, 83, 63, 0.45);
+  font-family: var(--font-meta);
+  font-size: 0.64rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Postilla flotante de pergamino (solo cuando se selecciona un secreto) */
+.folio-secret-note {
+  position: fixed;
+  left: 24px;
+  bottom: 78px;
+  z-index: 172;
+  width: min(360px, calc(100vw - 48px));
+  max-height: min(58vh, 420px);
+  overflow-y: auto;
+  padding: 16px 18px 18px;
+  border-radius: 8px;
+  background: linear-gradient(165deg, #fbf4e6 0%, #f1e4cb 100%);
+  border: 1px solid rgba(156, 83, 63, 0.36);
+  box-shadow:
+    0 20px 50px rgba(14, 9, 6, 0.48),
+    inset 0 1px 0 rgba(255, 252, 244, 0.9);
+  color: #2f2119;
+  animation: noteFloatIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes noteFloatIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.folio-note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.folio-note-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.folio-step-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(126, 46, 36, 0.32);
+  background: rgba(255, 250, 240, 0.8);
+  color: var(--ink-carmine);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.folio-step-btn:hover {
+  background: var(--ink-carmine);
+  color: #fff8f0;
+}
+
+.folio-step-count {
+  font-family: var(--font-meta);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.folio-note-close {
+  background: none;
+  border: none;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.folio-note-tag {
+  display: block;
+  font-family: var(--font-meta);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--ink-terracotta);
+  margin-bottom: 4px;
+}
+
+.folio-note-title {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.22;
+  color: #2b1d15;
+  margin-bottom: 6px;
+}
+
+.folio-note-desc {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #4b392d;
+}
+
+.folio-note-quote {
+  margin: 10px 0 0;
+  padding: 7px 11px;
+  border-left: 2px solid var(--ink-terracotta);
+  background: rgba(255, 250, 240, 0.55);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.94rem;
+  color: #2f2119;
+}
+
+.folio-note-bonds {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(156, 83, 63, 0.22);
+}
+
+.folio-bond-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.folio-bond-chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(156, 83, 63, 0.34);
+  background: rgba(255, 252, 245, 0.85);
+  font-family: var(--font-meta);
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: #3a261b;
+  cursor: pointer;
+}
+
+.folio-bond-chip.is-active {
+  background: var(--ink-terracotta);
+  border-color: var(--ink-terracotta);
+  color: #fff;
+}
+
+.folio-bond-copy strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: #2b1d15;
+}
+
+.folio-bond-copy p {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #4b392d;
+  margin-top: 2px;
+}
+
+/* Hoja translúcida de transcripción legible */
+.folio-transcript-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 173;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px 92px;
+  background: rgba(24, 17, 12, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+.folio-transcript-sheet {
+  position: relative;
+  width: min(600px, 100%);
+  max-height: 74vh;
+  overflow-y: auto;
+  padding: 30px 32px;
+  border-radius: 8px;
+  background: linear-gradient(170deg, #fcf6ea 0%, #f3e8d2 100%);
+  border: 1px solid rgba(156, 83, 63, 0.3);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+  color: #2b1d15;
+}
+
+.folio-sheet-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.55rem;
+  line-height: 1;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.folio-sheet-kicker {
+  font-family: var(--font-meta);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--ink-terracotta);
+}
+
+.folio-sheet-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  margin: 4px 0 14px;
+}
+
+.folio-sheet-body p {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+
+/* Susurro transitorio y cápsula flotante inferior */
+.folio-whisper-hint {
+  position: fixed;
+  bottom: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 170;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: rgba(247, 236, 214, 0.92);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.folio-whisper-hint.is-hidden {
+  opacity: 0;
+}
+
+.folio-dock {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 174;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(44, 31, 23, 0.9) 0%, rgba(26, 18, 13, 0.94) 100%);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(235, 206, 148, 0.34);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52);
+}
+
+.folio-dock-btn,
+.folio-dock-zoom-readout {
+  background: transparent;
+  border: none;
+  color: #efe4d3;
+  font-family: var(--font-meta);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.folio-dock-btn.is-icon {
+  padding: 5px 10px;
+  font-size: 0.96rem;
+}
+
+.folio-dock-zoom-readout {
+  min-width: 50px;
+  justify-content: center;
+  color: var(--foil-gold);
+  padding: 5px 6px;
+}
+
+.folio-dock-btn:hover,
+.folio-dock-zoom-readout:hover {
+  background: rgba(235, 206, 148, 0.16);
+  color: #fff5e0;
+}
+
+.folio-dock-btn.is-active {
+  background: rgba(235, 206, 148, 0.24);
+  color: #ffe9b8;
+}
+
+.folio-dock-sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(235, 206, 148, 0.22);
+  margin: 0 3px;
+}
+
+@media (max-width: 680px) {
+  .folio-stage-viewport {
+    padding: 18px 10px 88px;
+  }
+
+  .folio-secret-note {
+    left: 12px;
+    right: 12px;
+    bottom: 74px;
+    width: auto;
+    max-height: 46vh;
+  }
+
+  .folio-whisper-hint {
+    font-size: 0.78rem;
+    max-width: 92vw;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .folio-dock-btn {
+    padding: 6px 9px;
+    font-size: 0.62rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .book-silk-ribbon,
   #flipbook.is-spread-revealing .wc-spot-art,
   #flipbook.is-spread-revealing .archival-passepartout,
   #flipbook.is-spread-revealing .gallery-museum-mat,
   #flipbook.is-spread-revealing .instant-polaroid,
-  .halo-outer-pulse {
+  .halo-outer-pulse,
+  .folio-halo-pulse {
     animation: none !important;
     transition: none !important;
   }
 }
+
 
 
