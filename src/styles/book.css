@@ -4972,7 +4972,7 @@ html, body {
   }
 
   /* Acuarelas de fondo como marca de agua suave en páginas de texto e índice */
-  .page-recto .kaguya-painted-scene {
+  .has-prose-content .kaguya-painted-scene {
     opacity: 0.2 !important;
   }
 
@@ -5157,5 +5157,345 @@ html, body {
 @media (max-width: 560px) {
   .nav-btn-text {
     display: none !important;
+  }
+}
+
+/* ============================================================
+   EXPANSIÓN 22 PÁGINAS & TIPOGRAFÍA AMPLIADA (MARI)
+   ============================================================ */
+
+/* Mejor aprovechamiento del pergamino en escritorio */
+@media (min-width: 861px) {
+  .page-verso .editorial-sheet {
+    padding: 22px 28px 16px 22px;
+  }
+  .page-recto .editorial-sheet {
+    padding: 22px 22px 16px 28px;
+  }
+}
+
+/* Nueva escala tipográfica ampliada y legible (+22% a +45%) */
+.prose-chapter-heading {
+  font-size: clamp(1.2rem, 1.5vw, 1.42rem);
+  line-height: 1.24;
+}
+
+.prose-title-group.is-continuation {
+  margin-top: 2px;
+  margin-bottom: 10px;
+}
+
+.prose-cont-kicker {
+  display: block;
+  font-family: var(--font-meta);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-carmine);
+  margin-bottom: 3px;
+}
+
+.kaguya-charcoal-divider.is-thin {
+  width: 86px;
+  height: 8px;
+  margin-top: 2px;
+}
+
+.prose-paragraph {
+  font-size: clamp(1.16rem, 1.34vw, 1.3rem);
+  line-height: 1.37;
+  margin-bottom: 11px;
+}
+
+.prose-editorial-layout.is-split-letter .prose-paragraph {
+  font-size: clamp(1.1rem, 1.24vw, 1.22rem);
+  line-height: 1.33;
+  margin-bottom: 9px;
+}
+
+.prose-closing-signature {
+  margin-top: 10px;
+  font-size: clamp(1.14rem, 1.28vw, 1.24rem);
+  line-height: 1.24;
+}
+
+/* Resetear selectores antiguos de páginas que cambiaron de función */
+.page-num-13 .plate-top-meta {
+  background: transparent;
+  width: 58%;
+  margin-left: auto;
+  justify-content: flex-end;
+  text-align: right;
+}
+.page-num-14 .plate-top-meta {
+  width: 100%;
+  margin-left: 0;
+  justify-content: center;
+  text-align: center;
+  background: rgba(245, 234, 210, 0.84);
+  padding: 4px 8px 5px;
+  border-radius: 2px;
+}
+
+/* Remapeo 22 páginas · Mari shape-outside calibrado por perfil RGBA de 10 bandas */
+/* Pág. 12: Nav25 P1+P2 (kaguya_scene_09.webp) — mantiene polígono derecho */
+/* Pág. 13: Nav25 P3+P4 (kaguya_nav25_cont.webp, TL pine + BR wax letter) */
+.page-num-13 .art-wrap-left {
+  width: 32%;
+  shape-outside: polygon(0 0, 100% 0, 100% 21%, 76% 31%, 0 32%);
+}
+.page-num-13 .art-wrap-right {
+  width: 30%;
+  shape-outside: polygon(100% 72%, 52% 77%, 0 85%, 0 100%, 100% 100%);
+}
+
+/* Pág. 14: Lámina 4 de agosto (reemplaza antigua 13) */
+.page-num-14 .art-wrap-left,
+.page-num-14 .art-wrap-right {
+  width: 0 !important;
+}
+
+/* Pág. 15: Cumpleaños P1+P2 (kaguya_cumple_p1.webp, TR jasmine + BL teacup/candle) */
+.page-num-15 .art-wrap-right {
+  width: 42%;
+  shape-outside: polygon(28% 0, 100% 0, 100% 33%, 0 31%, 0 13%);
+}
+.page-num-15 .art-wrap-left {
+  width: 43%;
+  shape-outside: polygon(0 72%, 82% 74%, 92% 84%, 100% 100%, 0 100%);
+}
+
+/* Pág. 16: Cumpleaños P3+P4 (kaguya_scene_06.webp, movido de antigua Pág. 14) */
+.page-num-16 .art-wrap-left { width: 0; }
+.page-num-16 .art-wrap-right {
+  width: 56%;
+  shape-outside: polygon(0 0, 100% 0, 100% 100%, 6% 100%, 14% 74%, 44% 58%, 38% 38%, 2% 16%);
+}
+
+/* Pág. 18: Dorothea (kaguya_scene_07.webp, movido de antigua Pág. 16) */
+.page-num-18 .art-wrap-left { width: 0; }
+.page-num-18 .art-wrap-right {
+  width: 46%;
+  shape-outside: polygon(16% 0, 100% 0, 100% 100%, 10% 100%, 26% 74%, 56% 56%, 58% 38%, 28% 20%);
+}
+
+/* Pág. 20: Navidad 2026 P1+P2 (kaguya_scene_08.webp, movido de antigua Pág. 18) */
+.page-num-20 .art-wrap-right {
+  width: 53%;
+  shape-outside: polygon(0 0, 100% 0, 100% 46%, 56% 42%, 34% 26%, 6% 12%);
+}
+.page-num-20 .art-wrap-left {
+  width: 42%;
+  shape-outside: polygon(0 60%, 34% 66%, 72% 80%, 100% 90%, 100% 100%, 0 100%);
+}
+
+/* Pág. 21: Navidad 2026 cierre (kaguya_nav26_cont.webp, TL bamboo+crane + BR lantern) */
+.page-num-21 .art-wrap-left {
+  width: 39%;
+  shape-outside: polygon(0 0, 96% 0, 100% 20%, 66% 30%, 48% 41%, 0 42%);
+}
+.page-num-21 .art-wrap-right {
+  width: 47%;
+  shape-outside: polygon(100% 66%, 68% 71%, 20% 80%, 0 100%, 100% 100%);
+}
+
+/* Pág. 22: Colofón de cierre (kaguya_colophon.webp — centro 30%–70% 100% libre) */
+.colophon-closing-layout {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 28% 26px 28%;
+}
+
+.colophon-page-kicker {
+  font-family: var(--font-meta);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--ink-terracotta);
+}
+
+.colophon-page-monogram {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 2.8vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--ink-gall-dark);
+  line-height: 1.05;
+}
+
+.colophon-page-rule {
+  width: 64px;
+  height: 1px;
+  background: rgba(156, 83, 63, 0.45);
+}
+
+.colophon-page-dedication {
+  font-family: var(--font-hand-body);
+  font-size: clamp(1.16rem, 1.38vw, 1.32rem);
+  line-height: 1.32;
+  color: var(--ink-gall-warm);
+  max-width: 88%;
+}
+
+.colophon-page-route {
+  font-family: var(--font-meta);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--ink-carmine);
+  margin-top: 4px;
+}
+
+.colophon-page-year {
+  font-family: var(--font-meta);
+  font-size: 0.5rem;
+  letter-spacing: 0.18em;
+  color: var(--ink-muted);
+}
+
+/* Escritorio compacto (1280×700) */
+@media (max-height: 790px) and (min-width: 861px) {
+  .page-verso .editorial-sheet {
+    padding: 16px 24px 12px 18px;
+  }
+  .page-recto .editorial-sheet {
+    padding: 16px 18px 12px 24px;
+  }
+  .prose-chapter-heading {
+    font-size: 1.1rem;
+  }
+  .prose-paragraph {
+    font-size: 1.08rem;
+    line-height: 1.31;
+    margin-bottom: 8px;
+  }
+  .prose-editorial-layout.is-split-letter .prose-paragraph {
+    font-size: 1.0rem;
+    line-height: 1.26;
+    margin-bottom: 6.5px;
+  }
+  .prose-closing-signature {
+    font-size: 1.02rem;
+    margin-top: 7px;
+  }
+  .colophon-closing-layout {
+    padding: 25% 20px 25%;
+    gap: 7px;
+  }
+
+  /* Correcciones de auditoría visual 1280×700: cero solapes y cero desbordes en Págs. 02, 04, 08 y 12 */
+  .page-num-2 .toc-kinfolk-layout {
+    padding-top: 44px;
+  }
+  .page-num-2 .toc-header-block {
+    max-width: 44%;
+  }
+  .page-num-2 .toc-display-title {
+    font-size: 0.9rem;
+  }
+  .page-num-2 .toc-editorial-item:nth-child(1) { padding-right: 198px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(2) { padding-right: 162px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(3) { padding-right: 138px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(4) { padding-right: 112px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(5) { padding-right: 88px !important; }
+
+  .page-num-4 .art-wrap-right {
+    width: 45%;
+    shape-outside: polygon(16% 0, 100% 0, 100% 100%, 10% 100%, 14% 72%, 52% 60%, 74% 46%, 40% 32%, 22% 14%);
+  }
+  .page-num-4 .art-wrap-left {
+    width: 18%;
+  }
+  .page-num-4 .prose-paragraph {
+    font-size: 0.98rem;
+    line-height: 1.24;
+    margin-bottom: 6px;
+  }
+
+  .page-num-8 .art-wrap-right {
+    width: 40%;
+    shape-outside: polygon(16% 0, 100% 0, 100% 100%, 12% 100%, 20% 72%, 48% 56%, 56% 40%, 24% 20%);
+  }
+  .page-num-8 .prose-paragraph {
+    font-size: 0.99rem;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+
+  .page-num-12 .art-wrap-right {
+    width: 44%;
+    shape-outside: polygon(26% 0, 100% 0, 100% 100%, 18% 100%, 22% 80%, 52% 68%, 100% 58%, 100% 40%, 24% 34%, 10% 20%, 18% 8%);
+  }
+  .page-num-12 .prose-editorial-layout.is-split-letter .prose-paragraph {
+    font-size: 0.91rem;
+    line-height: 1.19;
+    margin-bottom: 5px;
+  }
+}
+
+/* Pág. 15 comienza con «¡»: evitar capitular gigante en signo de apertura */
+.page-num-15 .prose-paragraph.has-dropcap::first-letter {
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  padding: 0;
+  color: inherit;
+}
+
+/* Móvil y tablet (<= 860px) */
+@media (max-width: 860px) {
+  .prose-paragraph.has-dropcap::first-letter {
+    font-size: 1.32em;
+    line-height: 0.95;
+  }
+  .prose-chapter-heading {
+    font-size: 1.12rem;
+    line-height: 1.2;
+  }
+  .prose-paragraph {
+    font-size: 1.02rem;
+    line-height: 1.33;
+    margin-bottom: 8px;
+  }
+  .prose-editorial-layout.is-split-letter .prose-paragraph {
+    font-size: 0.96rem;
+    line-height: 1.29;
+    margin-bottom: 6.5px;
+  }
+  .prose-closing-signature {
+    font-size: 1.02rem;
+    margin-top: 6px;
+  }
+  .page-num-14 .codex-miniature-stage {
+    padding: 12px 0 6px;
+    justify-content: center;
+  }
+  .colophon-closing-layout {
+    padding: 22% 16px 22%;
+  }
+}
+
+/* Móvil compacto (375×667) */
+@media (max-width: 860px) and (max-height: 700px) {
+  .prose-paragraph {
+    font-size: 0.94rem;
+    line-height: 1.28;
+    margin-bottom: 6px;
+  }
+  .prose-editorial-layout.is-split-letter .prose-paragraph {
+    font-size: 0.89rem;
+    line-height: 1.24;
+    margin-bottom: 5px;
+  }
+  .prose-closing-signature {
+    font-size: 0.94rem;
+    margin-top: 5px;
   }
 }

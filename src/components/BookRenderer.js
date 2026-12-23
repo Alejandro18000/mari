@@ -92,7 +92,8 @@ export class BookRenderer {
     const kaguyaClass = `kaguya-theme-${data.kaguyaTheme || 'dawn'}`;
     const parchmentClass = `parchment-${data.parchmentVariant || 'a'}`;
     const layoutClass = `layout-${data.spreadLayout || 'opening_arch'}`;
-    page.className = `page page-cotton page-parchment ${sideClass} ${parchmentClass} ${kaguyaClass} ${layoutClass} page-num-${data.pageNumber} tpl-${data.type}`;
+    const hasProseClass = ['chapter_prose', 'table_of_contents', 'past_letters_guide', 'colophon_closing'].includes(data.type) ? 'has-prose-content' : '';
+    page.className = `page page-cotton page-parchment ${sideClass} ${parchmentClass} ${kaguyaClass} ${layoutClass} ${hasProseClass} page-num-${data.pageNumber} tpl-${data.type}`;
     page.setAttribute('data-page-num', data.pageNumber);
     if (data.hasMusicTrigger) {
       page.setAttribute('data-music-trigger', 'true');
@@ -142,6 +143,9 @@ export class BookRenderer {
       case 'chapter_prose':
         bodyHtml = this.renderChapterProse(data);
         break;
+      case 'colophon_closing':
+        bodyHtml = this.renderColophonClosing(data);
+        break;
       default:
         bodyHtml = `<div class="editorial-sheet"></div>`;
     }
@@ -168,7 +172,7 @@ export class BookRenderer {
   renderKaguyaDecor(data) {
     if (!data.kaguyaScene) return '';
     const sideCls = data.side === 'verso' ? 'is-verso-scene' : 'is-recto-scene';
-    const frameCls = (data.type === 'chapter_prose' || data.type === 'table_of_contents' || data.type === 'past_letters_guide')
+    const frameCls = (data.type === 'chapter_prose' || data.type === 'table_of_contents' || data.type === 'past_letters_guide' || data.type === 'colophon_closing')
       ? 'is-prose-frame'
       : 'is-plate-frame';
     return `<img src="${data.kaguyaScene}" alt="" class="kaguya-painted-scene ${sideCls} ${frameCls}" loading="eager" />`;
@@ -717,8 +721,9 @@ export class BookRenderer {
   }
 
   renderChapterProse(data) {
+    const isCont = Boolean(data.isContinuation);
     const paragraphsHtml = data.paragraphs.map((text, idx) => {
-      const cls = idx === 0
+      const cls = (idx === 0 && !isCont)
         ? 'prose-paragraph has-dropcap'
         : `prose-paragraph${idx === 1 ? ' is-second-para' : ''}`;
       return `<p class="${cls}">${text}</p>`;
@@ -726,13 +731,20 @@ export class BookRenderer {
 
     const compactClass = data.isCompactProse ? 'is-compact-prose' : '';
     const denseClass = data.isDenseLetter ? 'is-dense-letter' : '';
+    const splitClass = data.isSplitLetter ? 'is-split-letter' : '';
+    const contClass = isCont ? 'is-continuation-page' : '';
 
-    return `
-      <article class="prose-editorial-layout ${compactClass} ${denseClass}">
-        <div class="prose-flow-wrap">
-          <div class="art-wrap-left" aria-hidden="true"></div>
-          <div class="art-wrap-right" aria-hidden="true"></div>
-
+    const headerHtml = isCont
+      ? `
+          <div class="prose-title-group is-continuation">
+            <span class="prose-cont-kicker">${data.roman} · ${data.title}</span>
+            <div class="kaguya-charcoal-divider is-thin" aria-hidden="true">
+              <svg viewBox="0 0 110 12" fill="none" preserveAspectRatio="none">
+                <path d="M2 7 Q30 5.5, 58 6.5 T108 6" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.48"/>
+              </svg>
+            </div>
+          </div>`
+      : `
           <div class="prose-title-group">
             <h2 class="prose-chapter-heading"><span class="prose-roman-inline">${data.roman} ·</span> ${data.title}</h2>
             ${data.subtitle ? `<p class="prose-chapter-song-sub">${data.subtitle}</p>` : ''}
@@ -742,12 +754,33 @@ export class BookRenderer {
                 <path d="M12 9.2 Q36 7.8, 66 8.4" stroke="currentColor" stroke-width="0.65" stroke-linecap="round" opacity="0.32"/>
               </svg>
             </div>
-          </div>
+          </div>`;
+
+    return `
+      <article class="prose-editorial-layout ${compactClass} ${denseClass} ${splitClass} ${contClass}">
+        <div class="prose-flow-wrap">
+          <div class="art-wrap-left" aria-hidden="true"></div>
+          <div class="art-wrap-right" aria-hidden="true"></div>
+
+          ${headerHtml}
 
           ${paragraphsHtml}
           ${data.closingSign ? `<p class="prose-closing-signature">${data.closingSign}</p>` : ''}
         </div>
       </article>
+    `;
+  }
+
+  renderColophonClosing(data) {
+    return `
+      <div class="colophon-closing-layout">
+        <span class="colophon-page-kicker">${data.kicker}</span>
+        <strong class="colophon-page-monogram">${data.monogram}</strong>
+        <div class="colophon-page-rule" aria-hidden="true"></div>
+        <p class="colophon-page-dedication">${data.dedication}</p>
+        <span class="colophon-page-route">${data.route}</span>
+        <span class="colophon-page-year">${data.yearStamp}</span>
+      </div>
     `;
   }
 
