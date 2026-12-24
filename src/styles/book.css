@@ -4133,7 +4133,7 @@ html, body {
   margin: 0 auto;
 }
 
-.page-num-11 .codex-miniature-stage {
+.page-num-9 .codex-miniature-stage {
   padding: 20px 0 24px;
 }
 
@@ -5428,19 +5428,19 @@ html, body {
     margin-bottom: 6px;
   }
 
-  .page-num-12 .art-wrap-right {
+  .page-num-10 .art-wrap-right {
     width: 44%;
     shape-outside: polygon(26% 0, 100% 0, 100% 100%, 18% 100%, 22% 80%, 52% 68%, 100% 58%, 100% 40%, 24% 34%, 10% 20%, 18% 8%);
   }
-  .page-num-12 .prose-editorial-layout.is-split-letter .prose-paragraph {
+  .page-num-10 .prose-editorial-layout.is-split-letter .prose-paragraph {
     font-size: 0.91rem;
     line-height: 1.19;
     margin-bottom: 5px;
   }
 }
 
-/* Pág. 15 comienza con «¡»: evitar capitular gigante en signo de apertura */
-.page-num-15 .prose-paragraph.has-dropcap::first-letter {
+/* Pág. 13 comienza con «¡»: evitar capitular gigante en signo de apertura */
+.page-num-13 .prose-paragraph.has-dropcap::first-letter {
   font-family: inherit;
   font-weight: inherit;
   font-size: inherit;
@@ -5473,7 +5473,7 @@ html, body {
     font-size: 1.02rem;
     margin-top: 6px;
   }
-  .page-num-14 .codex-miniature-stage {
+  .page-num-12 .codex-miniature-stage {
     padding: 12px 0 6px;
     justify-content: center;
   }
@@ -5559,14 +5559,15 @@ html, body {
     margin-top: clamp(6px, 1.1vh, 10px) !important;
   }
 
-  /* Rótulos de lámina de carta (Pág. 14 = 4 de agosto) */
-  .page-num-13 .plate-top-meta {
+  /* Rótulos de lámina de carta (Pág. 12 = 4 de agosto) */
+  .page-num-13 .plate-top-meta,
+  .page-num-14 .plate-top-meta {
     background: transparent !important;
     width: auto !important;
     margin-left: 0 !important;
     padding: 0 !important;
   }
-  .page-num-14 .plate-top-meta {
+  .page-num-12 .plate-top-meta {
     width: 100% !important;
     margin-left: 0 !important;
     justify-content: center !important;
@@ -5575,8 +5576,12 @@ html, body {
     padding: 4px 8px 5px !important;
     border-radius: 2px !important;
   }
-  .page-num-14 .art-wrap-left,
-  .page-num-14 .art-wrap-right,
+  .page-num-9 .art-wrap-left,
+  .page-num-9 .art-wrap-right,
+  .page-num-12 .art-wrap-left,
+  .page-num-12 .art-wrap-right,
+  .page-num-15 .art-wrap-left,
+  .page-num-15 .art-wrap-right,
   .page-num-17 .art-wrap-left,
   .page-num-17 .art-wrap-right,
   .page-num-19 .art-wrap-left,
@@ -5588,15 +5593,38 @@ html, body {
 
   /* === 6 ESCENAS C-FRAME: piso geométrico estricto ENCIMA del arte inferior === */
 
-  /* Pág. 02 (TOC): despejar folios 05/11 de la rama y subtítulo VIII del tintero */
+  /* Pág. 02 (TOC): mantener 8 capítulos sobre el tintero y folio 02 alineado al folio 01 */
   .page-num-2 .toc-kinfolk-layout {
-    padding-bottom: 122px !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    padding-top: clamp(28px, 5.8vh, 60px) !important;
+    padding-bottom: clamp(78px, 12.8vh, 108px) !important;
+    gap: clamp(2px, 0.45vh, 4px) !important;
+    overflow: hidden !important;
   }
-  .page-num-2 .toc-editorial-item:nth-child(1) { padding-right: 204px !important; }
-  .page-num-2 .toc-editorial-item:nth-child(2) { padding-right: 178px !important; }
-  .page-num-2 .toc-editorial-item:nth-child(4) { padding-right: 122px !important; }
-  .page-num-2 .toc-editorial-item:nth-child(5) { padding-right: 112px !important; }
-  .page-num-2 .toc-editorial-item:nth-child(6) { padding-right: 84px !important; }
+  .page-num-2 .toc-header-block {
+    padding-bottom: clamp(3px, 0.6vh, 6px) !important;
+    margin-bottom: clamp(1px, 0.3vh, 3px) !important;
+  }
+  .page-num-2 .toc-editorial-item {
+    padding-top: clamp(1px, 0.28vh, 2.5px) !important;
+    padding-bottom: clamp(1px, 0.28vh, 2.5px) !important;
+  }
+  .page-num-2 .toc-ch-name {
+    font-size: clamp(0.92rem, min(1.12vw, 1.85vh), 1.12rem) !important;
+    line-height: 1.08 !important;
+  }
+  .page-num-2 .toc-ch-sub {
+    font-size: clamp(0.51rem, min(0.60vw, 1.0vh), 0.60rem) !important;
+    line-height: 1.08 !important;
+    margin-top: 0 !important;
+  }
+  .page-num-2 .toc-editorial-item:nth-child(1) { padding-right: 192px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(2) { padding-right: 162px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(3) { padding-right: 122px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(4) { padding-right: 112px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(5) { padding-right: 102px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(6) { padding-right: 78px !important; }
 
   /* Pág. 04 (kaguya_scene_02: copa arriba-derecha + piedras/libreta en el 29% inferior) */
   .page-num-4 .prose-flow-wrap { bottom: 29% !important; }
@@ -5627,65 +5655,63 @@ html, body {
     shape-outside: polygon(6% 0, 100% 0, 100% 72%, 72% 58%, 48% 42%, 14% 22%) !important;
   }
 
-  /* Pág. 10 (kaguya_scene_05: cerezos TR + sendero/boletos en el 28% inferior) */
-  .page-num-10 .prose-flow-wrap { bottom: 28% !important; }
+  /* Pág. 10 (IV · Navidad 2025 P1+P2 — kaguya_scene_09, pino TR + acuarela BR) */
+  .page-num-10 .prose-flow-wrap { bottom: 3% !important; }
   .page-num-10 .art-wrap-left { width: 0 !important; }
   .page-num-10 .art-wrap-right {
-    width: 64% !important;
-    shape-outside: polygon(22% 0, 100% 0, 100% 56%, 56% 42%, 0 28%, 14% 10%) !important;
+    width: 62% !important;
+    shape-outside: polygon(32% 0, 100% 0, 100% 100%, 24% 100%, 30% 80%, 62% 72%, 100% 64%, 100% 36%, 0 28%, 10% 12%) !important;
   }
 
-  /* Pág. 16 (kaguya_scene_06: constelación TR + frascos en el 29% inferior — P3+P4+firma) */
-  .page-num-16 .prose-flow-wrap { bottom: 29% !important; }
-  .page-num-16 .art-wrap-left { width: 0 !important; }
-  .page-num-16 .art-wrap-right {
-    width: 66% !important;
-    shape-outside: polygon(0 0, 100% 0, 100% 100%, 72% 100%, 70% 60%, 44% 44%, 14% 28%, 0 18%) !important;
+  /* Pág. 11 (IV · Navidad 2025 P3+P4+firma — kaguya_nav25_cont, pino TL + carta lacrada BR) */
+  .page-num-11 .prose-flow-wrap { bottom: 4% !important; }
+  .page-num-11 .art-wrap-left {
+    width: 32% !important;
+    shape-outside: polygon(0 0, 100% 0, 100% 21%, 76% 31%, 0 32%) !important;
   }
-  .page-num-16 .prose-editorial-layout.is-split-letter .prose-paragraph {
+  .page-num-11 .art-wrap-right {
+    width: 30% !important;
+    shape-outside: polygon(100% 72%, 52% 77%, 0 85%, 0 100%, 100% 100%) !important;
+  }
+
+  /* Pág. 13 (V · 4 de agosto P1+P2 — kaguya_cumple_p1, TR jazmín + BL taza/vela) */
+  .page-num-13 .prose-flow-wrap { bottom: 4% !important; }
+  .page-num-13 .art-wrap-right {
+    width: 42% !important;
+    shape-outside: polygon(28% 0, 100% 0, 100% 33%, 0 31%, 0 13%) !important;
+  }
+  .page-num-13 .art-wrap-left {
+    width: 43% !important;
+    shape-outside: polygon(0 72%, 82% 74%, 92% 84%, 100% 100%, 0 100%) !important;
+  }
+
+  /* Pág. 14 (V · 4 de agosto P3+P4+firma — kaguya_scene_06, constelación TR + frascos 29% inf.) */
+  .page-num-14 .prose-flow-wrap { bottom: 29% !important; }
+  .page-num-14 .art-wrap-left { width: 0 !important; }
+  .page-num-14 .art-wrap-right {
+    width: 66% !important;
+    shape-outside: polygon(0 0, 100% 0, 100% 100%, 72% 100%, 66% 60%, 34% 44%, 4% 28%, 0 18%) !important;
+  }
+  .page-num-14 .prose-editorial-layout.is-split-letter .prose-paragraph {
     font-size: clamp(0.89rem, min(1.08vw, 1.88vh), 1.09rem) !important;
     line-height: 1.24 !important;
     margin-bottom: clamp(4px, 0.7vh, 7px) !important;
   }
 
-  /* Pág. 18 (kaguya_scene_07: guitarra y pentagrama ocupan el 31% inferior — Dorothea) */
-  .page-num-18 .prose-flow-wrap { bottom: 31% !important; }
+  /* Pág. 16 (VI · Dorothea — kaguya_scene_07, guitarra y pentagrama en el 31% inf.) */
+  .page-num-16 .prose-flow-wrap { bottom: 31% !important; }
+  .page-num-16 .art-wrap-left { width: 0 !important; }
+  .page-num-16 .art-wrap-right {
+    width: 45% !important;
+    shape-outside: polygon(16% 0, 100% 0, 100% 72%, 74% 60%, 48% 38%, 22% 20%) !important;
+  }
+
+  /* Pág. 18 (VII · De vuelta en casa — kaguya_scene_05, cerezos TR + sendero/boletos 28% inf.) */
+  .page-num-18 .prose-flow-wrap { bottom: 28% !important; }
   .page-num-18 .art-wrap-left { width: 0 !important; }
   .page-num-18 .art-wrap-right {
-    width: 42% !important;
-    shape-outside: polygon(16% 0, 100% 0, 100% 72%, 74% 60%, 48% 38%, 24% 20%) !important;
-  }
-
-  /* === PÁGINAS DE ESQUINAS COMPACTAS (22 PÁGINAS) === */
-
-  /* Pág. 12: V · Navidad 2025 P1+P2 (kaguya_scene_09, pino TR + acuarela BR — centro 100% libre) */
-  .page-num-12 .prose-flow-wrap { bottom: 3% !important; }
-  .page-num-12 .art-wrap-left { width: 0 !important; }
-  .page-num-12 .art-wrap-right {
-    width: 62% !important;
-    shape-outside: polygon(32% 0, 100% 0, 100% 100%, 24% 100%, 30% 80%, 62% 72%, 100% 64%, 100% 36%, 0 28%, 10% 12%) !important;
-  }
-
-  /* Pág. 13: V · Navidad 2025 P3+P4+firma (kaguya_nav25_cont, pino TL + carta lacrada BR) */
-  .page-num-13 .prose-flow-wrap { bottom: 4% !important; }
-  .page-num-13 .art-wrap-left {
-    width: 32% !important;
-    shape-outside: polygon(0 0, 100% 0, 100% 21%, 76% 31%, 0 32%) !important;
-  }
-  .page-num-13 .art-wrap-right {
-    width: 30% !important;
-    shape-outside: polygon(100% 72%, 52% 77%, 0 85%, 0 100%, 100% 100%) !important;
-  }
-
-  /* Pág. 15: VI · 4 de agosto P1+P2 (kaguya_cumple_p1, TR jazmín + BL taza/vela) */
-  .page-num-15 .prose-flow-wrap { bottom: 4% !important; }
-  .page-num-15 .art-wrap-right {
-    width: 42% !important;
-    shape-outside: polygon(28% 0, 100% 0, 100% 33%, 0 31%, 0 13%) !important;
-  }
-  .page-num-15 .art-wrap-left {
-    width: 43% !important;
-    shape-outside: polygon(0 72%, 82% 74%, 92% 84%, 100% 100%, 0 100%) !important;
+    width: 64% !important;
+    shape-outside: polygon(22% 0, 100% 0, 100% 56%, 56% 42%, 0 28%, 14% 10%) !important;
   }
 
   /* Pág. 20: VIII · Navidad 2026 P1 (kaguya_scene_08, TR pino + BL faroles) */
@@ -5711,16 +5737,36 @@ html, body {
   }
 }
 
-/* Evitar capitular gigante en signo «¡» de apertura en Pág. 15 */
-.page-num-15 .prose-paragraph.has-dropcap::first-letter {
-  font-family: inherit !important;
-  font-weight: inherit !important;
-  font-size: inherit !important;
-  line-height: inherit !important;
-  padding: 0 !important;
-  color: inherit !important;
+/* Barra de título centrada para la lámina del 4 de agosto (Pág. 12) en escritorio y móvil */
+.page-num-12 .plate-top-meta {
+  width: 100% !important;
+  margin-left: 0 !important;
+  justify-content: center !important;
+  text-align: center !important;
+  background: rgba(245, 234, 210, 0.88) !important;
+  padding: 4px 8px 5px !important;
+  border-radius: 2px !important;
 }
-.page-num-16 .prose-paragraph.has-dropcap::first-letter {
+
+/* Ajuste extra TOC en portátiles compactos (<= 790px alto) para que VIII quede libre sobre el tintero */
+@media (max-height: 790px) and (min-width: 861px) {
+  .page-num-2 .toc-kinfolk-layout {
+    padding-top: 24px !important;
+    padding-bottom: 96px !important;
+    gap: 1px !important;
+  }
+  .page-num-2 .toc-ch-name {
+    font-size: 0.90rem !important;
+    line-height: 1.05 !important;
+  }
+  .page-num-2 .toc-ch-sub {
+    font-size: 0.49rem !important;
+    line-height: 1.05 !important;
+  }
+}
+
+/* Evitar capitular gigante en signo «¡» de apertura en Pág. 13 (4 de agosto P1) */
+.page-num-13 .prose-paragraph.has-dropcap::first-letter {
   font-family: inherit !important;
   font-weight: inherit !important;
   font-size: inherit !important;

@@ -454,7 +454,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (prevBtn) prevBtn.disabled = isCoverFront;
     if (nextBtn) nextBtn.disabled = isCoverBack;
 
-    if (pageIndex === 17 || pageIndex === 18) {
+    if (pageIndex === 15 || pageIndex === 16) {
       audioController.triggerSongFadeIn();
     }
   };

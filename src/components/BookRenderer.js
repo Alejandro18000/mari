@@ -368,7 +368,7 @@ export class BookRenderer {
           <figure class="archival-passepartout is-compact-dual clean-photo-frame" data-full-img="${data.photo.src}" data-caption="${data.photo.caption}">
             <span class="washi-strip washi-warm" aria-hidden="true"></span>
             <div class="photo-mount-inner">
-              <img src="${data.photo.src}" alt="${data.photo.caption}" class="archival-img img-reunion-dual" loading="eager" />
+              <img src="${data.photo.src}" alt="${data.photo.caption}" class="archival-img img-reunion-dual" style="object-position: ${data.photo.objectPos || '50% 22%'};" loading="eager" />
               <div class="photo-emulsion-sheen"></div>
               <span class="photo-magnify-pill" aria-hidden="true">Ampliar</span>
             </div>
