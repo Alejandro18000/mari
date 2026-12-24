@@ -732,6 +732,9 @@ export class BookRenderer {
     const compactClass = data.isCompactProse ? 'is-compact-prose' : '';
     const denseClass = data.isDenseLetter ? 'is-dense-letter' : '';
     const splitClass = data.isSplitLetter ? 'is-split-letter' : '';
+    const denseSplitClass = data.isDenseSplit ? 'is-dense-split' : '';
+    const airyClass = data.isAiryProse ? 'is-airy-prose' : '';
+    const shortClass = data.isShortProse ? 'is-short-prose' : '';
     const contClass = isCont ? 'is-continuation-page' : '';
 
     const headerHtml = isCont
@@ -757,7 +760,7 @@ export class BookRenderer {
           </div>`;
 
     return `
-      <article class="prose-editorial-layout ${compactClass} ${denseClass} ${splitClass} ${contClass}">
+      <article class="prose-editorial-layout ${compactClass} ${denseClass} ${splitClass} ${denseSplitClass} ${airyClass} ${shortClass} ${contClass}">
         <div class="prose-flow-wrap">
           <div class="art-wrap-left" aria-hidden="true"></div>
           <div class="art-wrap-right" aria-hidden="true"></div>
@@ -766,6 +769,12 @@ export class BookRenderer {
 
           ${paragraphsHtml}
           ${data.closingSign ? `<p class="prose-closing-signature">${data.closingSign}</p>` : ''}
+          ${data.codexLetterIndex !== undefined ? `
+          <div class="prose-codex-reopen">
+            <button type="button" class="ink-action-link is-primary" data-open-codex="${data.codexLetterIndex}" data-codex-mode="secrets">
+              <span>✦ ${data.codexCtaLabel || 'Explorar el manuscrito'}</span>
+            </button>
+          </div>` : ''}
         </div>
       </article>
     `;

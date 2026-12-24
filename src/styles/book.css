@@ -5499,3 +5499,239 @@ html, body {
     margin-top: 5px;
   }
 }
+
+
+/* ============================================================
+   PARCHE DEFINITIVO 22 PÁGINAS EQUILIBRADAS · 4 NIVELES FLUIDOS
+   min(vw, vh) + PISO GEOMÉTRICO ANTI-SOLAPE EN C-FRAMES (MARI)
+   ============================================================ */
+
+/* 1. Escritorio (>= 861px): 4 niveles tipográficos según densidad real de cada hoja */
+@media (min-width: 861px) {
+  .page-verso .editorial-sheet {
+    padding: clamp(14px, 2.2vh, 22px) clamp(20px, 2.1vw, 28px) clamp(10px, 1.8vh, 16px) clamp(16px, 1.8vw, 22px);
+  }
+  .page-recto .editorial-sheet {
+    padding: clamp(14px, 2.2vh, 22px) clamp(16px, 1.8vw, 22px) clamp(10px, 1.8vh, 16px) clamp(20px, 2.1vw, 28px);
+  }
+
+  .prose-chapter-heading {
+    font-size: clamp(1.08rem, min(1.42vw, 2.38vh), 1.40rem) !important;
+    line-height: 1.22 !important;
+  }
+
+  /* Nivel 1 · Estándar / cartas divididas (101–123w: Págs. 08, 13, 15, 16, 18, 21) */
+  .prose-paragraph,
+  .prose-editorial-layout.is-split-letter .prose-paragraph {
+    font-size: clamp(1.00rem, min(1.25vw, 2.12vh), 1.24rem) !important;
+    line-height: 1.33 !important;
+    margin-bottom: clamp(6px, 1.05vh, 10px) !important;
+  }
+
+  /* Nivel 2 · Aireado (72–93w: Págs. 04, 10, 20) */
+  .prose-editorial-layout.is-airy-prose .prose-paragraph {
+    font-size: clamp(1.08rem, min(1.36vw, 2.30vh), 1.34rem) !important;
+    line-height: 1.40 !important;
+    margin-bottom: clamp(9px, 1.5vh, 14px) !important;
+  }
+
+  /* Nivel 3 · Breve (60w: Pág. 06) — llena armónicamente el espacio sobre las tazas */
+  .prose-editorial-layout.is-short-prose .prose-title-group {
+    margin-top: clamp(10px, 2.4vh, 24px) !important;
+    margin-bottom: clamp(10px, 1.8vh, 16px) !important;
+  }
+  .prose-editorial-layout.is-short-prose .prose-paragraph {
+    font-size: clamp(1.16rem, min(1.48vw, 2.52vh), 1.44rem) !important;
+    line-height: 1.46 !important;
+    margin-bottom: clamp(12px, 1.8vh, 18px) !important;
+  }
+
+  /* Nivel 4 · Denso equilibrado (168w: Pág. 12 Navidad 2025 P1+P2) */
+  .prose-editorial-layout.is-dense-split .prose-paragraph {
+    font-size: clamp(0.92rem, min(1.13vw, 1.92vh), 1.12rem) !important;
+    line-height: 1.27 !important;
+    margin-bottom: clamp(5px, 0.85vh, 8px) !important;
+  }
+
+  .prose-closing-signature {
+    font-size: clamp(1.00rem, min(1.22vw, 2.10vh), 1.20rem) !important;
+    line-height: 1.24 !important;
+    margin-top: clamp(6px, 1.1vh, 10px) !important;
+  }
+
+  /* Rótulos de lámina de carta (Pág. 14 = 4 de agosto) */
+  .page-num-13 .plate-top-meta {
+    background: transparent !important;
+    width: auto !important;
+    margin-left: 0 !important;
+    padding: 0 !important;
+  }
+  .page-num-14 .plate-top-meta {
+    width: 100% !important;
+    margin-left: 0 !important;
+    justify-content: center !important;
+    text-align: center !important;
+    background: rgba(245, 234, 210, 0.86) !important;
+    padding: 4px 8px 5px !important;
+    border-radius: 2px !important;
+  }
+  .page-num-14 .art-wrap-left,
+  .page-num-14 .art-wrap-right,
+  .page-num-17 .art-wrap-left,
+  .page-num-17 .art-wrap-right,
+  .page-num-19 .art-wrap-left,
+  .page-num-19 .art-wrap-right,
+  .page-num-22 .art-wrap-left,
+  .page-num-22 .art-wrap-right {
+    width: 0 !important;
+  }
+
+  /* === 6 ESCENAS C-FRAME: piso geométrico estricto ENCIMA del arte inferior === */
+
+  /* Pág. 02 (TOC): despejar folios 05/11 de la rama y subtítulo VIII del tintero */
+  .page-num-2 .toc-kinfolk-layout {
+    padding-bottom: 122px !important;
+  }
+  .page-num-2 .toc-editorial-item:nth-child(1) { padding-right: 204px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(2) { padding-right: 178px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(4) { padding-right: 122px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(5) { padding-right: 112px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(6) { padding-right: 84px !important; }
+
+  /* Pág. 04 (kaguya_scene_02: copa arriba-derecha + piedras/libreta en el 29% inferior) */
+  .page-num-4 .prose-flow-wrap { bottom: 29% !important; }
+  .page-num-4 .art-wrap-left { width: 0 !important; }
+  .page-num-4 .art-wrap-right {
+    width: 62% !important;
+    shape-outside: polygon(8% 0, 100% 0, 100% 100%, 76% 100%, 76% 58%, 42% 44%, 0 28%) !important;
+  }
+  .page-num-4 .prose-editorial-layout.is-airy-prose .prose-paragraph {
+    font-size: clamp(0.93rem, min(1.16vw, 1.98vh), 1.16rem) !important;
+    line-height: 1.28 !important;
+    margin-bottom: clamp(4px, 0.85vh, 9px) !important;
+  }
+
+  /* Pág. 06 (kaguya_scene_03: rama cerezo TR + tazas en el 28% inferior) */
+  .page-num-6 .prose-flow-wrap { bottom: 28% !important; }
+  .page-num-6 .art-wrap-left { width: 0 !important; }
+  .page-num-6 .art-wrap-right {
+    width: 58% !important;
+    shape-outside: polygon(0 0, 100% 0, 100% 100%, 74% 100%, 68% 60%, 34% 40%, 6% 18%) !important;
+  }
+
+  /* Pág. 08 (kaguya_scene_04: avioncitos, taza y ventana ocupan el 31% inferior) */
+  .page-num-8 .prose-flow-wrap { bottom: 31% !important; }
+  .page-num-8 .art-wrap-left { width: 0 !important; }
+  .page-num-8 .art-wrap-right {
+    width: 44% !important;
+    shape-outside: polygon(6% 0, 100% 0, 100% 72%, 72% 58%, 48% 42%, 14% 22%) !important;
+  }
+
+  /* Pág. 10 (kaguya_scene_05: cerezos TR + sendero/boletos en el 28% inferior) */
+  .page-num-10 .prose-flow-wrap { bottom: 28% !important; }
+  .page-num-10 .art-wrap-left { width: 0 !important; }
+  .page-num-10 .art-wrap-right {
+    width: 64% !important;
+    shape-outside: polygon(22% 0, 100% 0, 100% 56%, 56% 42%, 0 28%, 14% 10%) !important;
+  }
+
+  /* Pág. 16 (kaguya_scene_06: constelación TR + frascos en el 29% inferior — P3+P4+firma) */
+  .page-num-16 .prose-flow-wrap { bottom: 29% !important; }
+  .page-num-16 .art-wrap-left { width: 0 !important; }
+  .page-num-16 .art-wrap-right {
+    width: 66% !important;
+    shape-outside: polygon(0 0, 100% 0, 100% 100%, 72% 100%, 70% 60%, 44% 44%, 14% 28%, 0 18%) !important;
+  }
+  .page-num-16 .prose-editorial-layout.is-split-letter .prose-paragraph {
+    font-size: clamp(0.89rem, min(1.08vw, 1.88vh), 1.09rem) !important;
+    line-height: 1.24 !important;
+    margin-bottom: clamp(4px, 0.7vh, 7px) !important;
+  }
+
+  /* Pág. 18 (kaguya_scene_07: guitarra y pentagrama ocupan el 31% inferior — Dorothea) */
+  .page-num-18 .prose-flow-wrap { bottom: 31% !important; }
+  .page-num-18 .art-wrap-left { width: 0 !important; }
+  .page-num-18 .art-wrap-right {
+    width: 42% !important;
+    shape-outside: polygon(16% 0, 100% 0, 100% 72%, 74% 60%, 48% 38%, 24% 20%) !important;
+  }
+
+  /* === PÁGINAS DE ESQUINAS COMPACTAS (22 PÁGINAS) === */
+
+  /* Pág. 12: V · Navidad 2025 P1+P2 (kaguya_scene_09, pino TR + acuarela BR — centro 100% libre) */
+  .page-num-12 .prose-flow-wrap { bottom: 3% !important; }
+  .page-num-12 .art-wrap-left { width: 0 !important; }
+  .page-num-12 .art-wrap-right {
+    width: 62% !important;
+    shape-outside: polygon(32% 0, 100% 0, 100% 100%, 24% 100%, 30% 80%, 62% 72%, 100% 64%, 100% 36%, 0 28%, 10% 12%) !important;
+  }
+
+  /* Pág. 13: V · Navidad 2025 P3+P4+firma (kaguya_nav25_cont, pino TL + carta lacrada BR) */
+  .page-num-13 .prose-flow-wrap { bottom: 4% !important; }
+  .page-num-13 .art-wrap-left {
+    width: 32% !important;
+    shape-outside: polygon(0 0, 100% 0, 100% 21%, 76% 31%, 0 32%) !important;
+  }
+  .page-num-13 .art-wrap-right {
+    width: 30% !important;
+    shape-outside: polygon(100% 72%, 52% 77%, 0 85%, 0 100%, 100% 100%) !important;
+  }
+
+  /* Pág. 15: VI · 4 de agosto P1+P2 (kaguya_cumple_p1, TR jazmín + BL taza/vela) */
+  .page-num-15 .prose-flow-wrap { bottom: 4% !important; }
+  .page-num-15 .art-wrap-right {
+    width: 42% !important;
+    shape-outside: polygon(28% 0, 100% 0, 100% 33%, 0 31%, 0 13%) !important;
+  }
+  .page-num-15 .art-wrap-left {
+    width: 43% !important;
+    shape-outside: polygon(0 72%, 82% 74%, 92% 84%, 100% 100%, 0 100%) !important;
+  }
+
+  /* Pág. 20: VIII · Navidad 2026 P1 (kaguya_scene_08, TR pino + BL faroles) */
+  .page-num-20 .prose-flow-wrap { bottom: 4% !important; }
+  .page-num-20 .art-wrap-right {
+    width: 56% !important;
+    shape-outside: polygon(0 0, 100% 0, 100% 44%, 56% 40%, 34% 26%, 6% 12%) !important;
+  }
+  .page-num-20 .art-wrap-left {
+    width: 40% !important;
+    shape-outside: polygon(0 64%, 34% 70%, 72% 82%, 100% 90%, 100% 100%, 0 100%) !important;
+  }
+
+  /* Pág. 21: VIII · Navidad 2026 P2+P3+firma (kaguya_nav26_cont, TL bambú + BR farol) */
+  .page-num-21 .prose-flow-wrap { bottom: 4% !important; }
+  .page-num-21 .art-wrap-left {
+    width: 39% !important;
+    shape-outside: polygon(0 0, 96% 0, 100% 20%, 66% 30%, 48% 41%, 0 42%) !important;
+  }
+  .page-num-21 .art-wrap-right {
+    width: 47% !important;
+    shape-outside: polygon(100% 66%, 68% 71%, 20% 80%, 0 100%, 100% 100%) !important;
+  }
+}
+
+/* Evitar capitular gigante en signo «¡» de apertura en Pág. 15 */
+.page-num-15 .prose-paragraph.has-dropcap::first-letter {
+  font-family: inherit !important;
+  font-weight: inherit !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  padding: 0 !important;
+  color: inherit !important;
+}
+.page-num-16 .prose-paragraph.has-dropcap::first-letter {
+  font-family: inherit !important;
+  font-weight: inherit !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  padding: 0 !important;
+  color: inherit !important;
+}
+
+/* En móvil, el texto ocupa la hoja completa limpia sobre la marca de agua 0.2 */
+@media (max-width: 860px) {
+  .prose-flow-wrap {
+    bottom: auto !important;
+  }
+}
