@@ -276,6 +276,8 @@ export class BookRenderer {
   }
 
   renderPhotoPlateDiptych(data) {
+    const posA = data.photoA.objectPos || '50% 18%';
+    const posB = data.photoB.objectPos || '50% 18%';
     return `
       <div class="plate-layout plate-diptych">
         <header class="plate-top-meta">
@@ -286,8 +288,9 @@ export class BookRenderer {
           <figure class="instant-polaroid pol-a clean-photo-frame" data-full-img="${data.photoA.src}" data-caption="${data.photoA.caption}">
             <span class="washi-strip washi-warm" aria-hidden="true"></span>
             <div class="polaroid-window">
-              <img src="${data.photoA.src}" alt="${data.photoA.caption}" class="archival-img" loading="lazy" />
+              <img src="${data.photoA.src}" alt="${data.photoA.caption}" class="archival-img" style="object-position: ${posA};" loading="eager" />
               <div class="photo-emulsion-sheen"></div>
+              <span class="photo-magnify-pill" aria-hidden="true">Ampliar</span>
             </div>
             <figcaption class="polaroid-hand-caption">${data.photoA.handNote}</figcaption>
           </figure>
@@ -295,8 +298,9 @@ export class BookRenderer {
           <figure class="instant-polaroid pol-b clean-photo-frame" data-full-img="${data.photoB.src}" data-caption="${data.photoB.caption}">
             <span class="washi-strip washi-sage" aria-hidden="true"></span>
             <div class="polaroid-window">
-              <img src="${data.photoB.src}" alt="${data.photoB.caption}" class="archival-img" loading="lazy" />
+              <img src="${data.photoB.src}" alt="${data.photoB.caption}" class="archival-img" style="object-position: ${posB};" loading="eager" />
               <div class="photo-emulsion-sheen"></div>
+              <span class="photo-magnify-pill" aria-hidden="true">Ampliar</span>
             </div>
             <figcaption class="polaroid-hand-caption">${data.photoB.handNote}</figcaption>
           </figure>
@@ -776,6 +780,16 @@ export class BookRenderer {
             </button>
           </div>` : ''}
         </div>
+        ${data.polaroidPhoto ? `
+        <figure class="instant-polaroid prose-inline-polaroid clean-photo-frame" data-full-img="${data.polaroidPhoto.src}" data-caption="${data.polaroidPhoto.caption}">
+          <span class="washi-strip washi-warm" aria-hidden="true"></span>
+          <div class="polaroid-window">
+            <img src="${data.polaroidPhoto.src}" alt="${data.polaroidPhoto.caption}" class="archival-img" style="object-position: ${data.polaroidPhoto.objectPos || '50% 24%'};" loading="eager" />
+            <div class="photo-emulsion-sheen"></div>
+            <span class="photo-magnify-pill" aria-hidden="true">Ampliar</span>
+          </div>
+          <figcaption class="polaroid-hand-caption">${data.polaroidPhoto.handNote}</figcaption>
+        </figure>` : ''}
       </article>
     `;
   }
